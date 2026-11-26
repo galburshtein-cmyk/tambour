@@ -4,281 +4,212 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>טמבור הזמנת דוגמאות</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;900&family=Montserrat:wght@700;800&display=swap">
+<!-- The drawer uses Tambour's own production stylesheets, so it renders 1:1 with tambour.co.il -->
+<link rel="stylesheet" href="https://tambour.co.il/wp-content/themes/moveo-theme/dist/global/scss/style.css">
+<link rel="stylesheet" href="https://tambour.co.il/wp-content/themes/moveo-theme/dist/global/template-parts/order-samples-drawer/order-samples-drawer.css">
 <style>
-/* Layout: the Tambour order-samples drawer pinned left over a dimmed page; a presenter card on the right switches between the new and current flow. */
-:root{
-  --ink:#333032;          /* Tambour text */
-  --black:#000;
-  --line:#d9d8d8;
-  --muted:#9a9899;
-  --red:#DB0032;          /* Tambour red */
-  --disabled:#c9c8c8;
-  --page:#8b8a88;
-  --white:#fff;
-  --mark:#DB0032;
-  --font:"Simpler","Heebo",Arial,sans-serif;
-  --latin:"Nexa","Montserrat","Simpler","Heebo",sans-serif;
-  color-scheme:light;
-}
-*{box-sizing:border-box}
-html,body{height:100%}
-body{margin:0;font-family:var(--font);color:var(--ink);background:var(--page);-webkit-font-smoothing:antialiased}
-button{font-family:inherit;color:inherit;cursor:pointer}
-button:focus-visible,[tabindex]:focus-visible{outline:2px solid #2b6bd6;outline-offset:2px}
-
-/* backdrop page */
-.page{position:fixed;inset:0;background:
-  linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-  repeating-linear-gradient(90deg,transparent 0 127px,rgba(255,255,255,.18) 127px 128px),
-  repeating-linear-gradient(0deg,transparent 0 127px,rgba(255,255,255,.18) 127px 128px),
+/* Presenter card only. Everything inside .order-samples-drawer comes from Tambour's CSS. */
+html,body{margin:0}
+body{background:#5f5c58}
+.stage{position:fixed;inset:0;background:
+  repeating-linear-gradient(90deg,transparent 0 127px,rgba(255,255,255,.14) 127px 128px),
+  repeating-linear-gradient(0deg,transparent 0 127px,rgba(255,255,255,.14) 127px 128px),
   linear-gradient(160deg,#d7d1c8,#b9b2a7 60%,#a39b8f)}
+.order-samples-overlay.active{z-index:1}
+.order-samples-drawer.active{z-index:3}
+.hue-plaster-texture{background-size:cover;background-position:center}
 
-/* ===== drawer (mirrors .order-samples-drawer) ===== */
-.drawer{position:fixed;top:0;left:0;height:100dvh;width:43%;min-width:460px;max-width:680px;background:var(--white);
-  display:flex;flex-direction:column;box-shadow:2px 0 10px rgba(0,0,0,.1);z-index:2}
-.d-close{position:absolute;top:22px;left:22px;width:40px;height:40px;border:0;background:none;padding:2px}
-.d-head{padding:44px 52px 18px;border-bottom:1px solid var(--line)}
-.d-title{display:flex;align-items:flex-start;gap:4px;font-weight:900;font-size:30px;line-height:1}
-.d-title sup{font-size:12px;font-weight:400;line-height:1}
-.d-swatches{margin-top:28px;display:flex;gap:8px}
-.d-swatch{width:26px;height:26px;border-radius:0 0 0 9px}
-.d-body{flex:1;overflow-y:auto;padding:26px 52px 40px}
-.item-head{display:flex;justify-content:space-between;align-items:center;padding-bottom:24px;border-bottom:1px solid var(--line);margin-bottom:30px}
-.item-right{display:flex;align-items:center;gap:16px}
-.item-sw{width:52px;height:52px}
-.item-name{font-family:var(--latin);font-weight:800;font-size:19px;line-height:1.3;text-transform:uppercase;letter-spacing:.01em}
-.remove{background:none;border:0;font-size:18px;text-decoration:underline;text-underline-offset:3px;padding:0}
+.pp{position:fixed;top:32px;right:32px;z-index:2;width:min(400px,calc(57% - 64px));max-height:calc(100dvh - 64px);overflow:auto;
+  background:#f6f5f3;color:#333032;padding:26px 26px 22px;box-shadow:0 18px 40px rgba(0,0,0,.25);font-family:"Simpler",Arial,sans-serif;font-size:14px;line-height:1.5;box-sizing:border-box}
+.pp *{box-sizing:border-box}
+.pp-eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:#DB0032;margin:0 0 6px}
+.pp-title{font-size:22px;font-weight:900;margin:0 0 18px;line-height:1.2}
+.pp-seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid #000;margin-bottom:14px}
+.pp-seg button{height:42px;border:0;background:transparent;font:inherit;font-size:15px;color:#333032;cursor:pointer}
+.pp-seg button[aria-pressed="true"]{background:#000;color:#fff;font-weight:700}
+.pp-chk{display:flex;align-items:center;gap:8px;margin-bottom:20px;cursor:pointer}
+.pp-chk input{width:16px;height:16px;accent-color:#DB0032;margin:0}
+.pp-h{font-size:13px;font-weight:700;color:#6b696a;margin:0 0 10px}
+.pp-path{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
+.pp-path li{display:flex;justify-content:space-between;gap:12px;background:#fff;padding:9px 12px;border-inline-start:3px solid #000}
+.pp-path li span:first-child{color:#6b696a}
+.pp-path li span:last-child{font-weight:700;text-align:left}
+.pp-path li.pending{border-inline-start-color:#c9c8c8}
+.pp-path li.pending span:last-child{color:#9a9899;font-weight:400}
+.pp-changes{margin:0;padding-inline-start:18px;display:grid;gap:6px}
+.pp-hide{display:none!important}
 
-.group{margin-bottom:34px;position:relative}
-.g-label{font-weight:700;font-size:17px;margin:0 0 14px}
-.opts{display:flex;flex-wrap:wrap;gap:12px}
-.opt{min-width:118px;height:50px;padding:0 28px;border:1px solid #b9b8b8;background:var(--white);font-size:17px;border-radius:2px;transition:background .15s,color .15s}
-.opt:hover{border-color:var(--black)}
-.opt[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black);font-weight:500}
+.marks .is-new{outline:2px dashed #DB0032;outline-offset:8px;position:relative}
+.marks .is-new::before{content:"חדש";position:absolute;top:-1.4rem;left:0;background:#DB0032;color:#fff;font-size:12px;font-weight:700;padding:1px 8px;line-height:1.5;z-index:1}
 
-.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:16px}
-.tab{background:none;border:0;padding:0 0 12px;font-size:22px;border-bottom:3px solid transparent;margin-bottom:-1px}
-.tab[aria-selected="true"]{font-weight:700;border-bottom-color:var(--black)}
-
-.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 14px}
-.tile{background:none;border:0;padding:0;text-align:center;font-size:14px}
-.tile .img{display:block;aspect-ratio:1;max-width:100%;border:1px solid var(--line);background-size:cover;background-position:center;transition:box-shadow .15s}
-.tile:hover .img{box-shadow:inset 0 0 0 1px var(--black)}
-.tile[aria-pressed="true"] .img{box-shadow:inset 0 0 0 3px var(--black);border-color:var(--black)}
-.tile .cap{display:block;margin-top:8px;line-height:1.3}
-.tile[aria-pressed="true"] .cap{font-weight:700}
-.tile .cap b{font-family:var(--latin);font-weight:700}
-
-.note{font-size:15px;line-height:1.55;margin:0 0 18px}
-.samples{display:grid;grid-template-columns:repeat(2,minmax(0,190px));gap:14px}
-.scard{display:flex;align-items:center;justify-content:space-between;gap:10px;height:86px;padding:0 20px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--muted);text-align:right}
-.scard .t{font-family:var(--latin);font-weight:700;font-size:18px}
-.scard .s{display:block;font-size:13px;margin-top:4px;font-family:var(--font);font-weight:400}
-.scard[aria-pressed="true"]{background:var(--black);color:var(--white);border-color:var(--black)}
-.scard svg{flex:none}
-
-.d-foot{display:flex;align-items:center;gap:24px;padding:20px 52px;border-top:1px solid var(--line)}
-.count{font-size:16px;color:#6b696a;margin:0}
-.addmore{display:flex;align-items:center;gap:8px;background:none;border:0;font-size:17px;font-weight:700;text-decoration:underline;text-underline-offset:3px;padding:0}
-.cart{margin-inline-start:auto;display:flex;align-items:center;gap:10px;height:56px;padding:0 26px;background:var(--red);color:var(--white);border:0;font-size:18px;font-weight:700}
-.cart:disabled{background:var(--disabled);color:#f3f3f3;cursor:not-allowed}
-
-/* change markers (presenter toggle) */
-.marks .group.is-new{outline:2px dashed var(--mark);outline-offset:10px}
-.tag{display:none;position:absolute;top:-22px;left:0;background:var(--mark);color:#fff;font-size:12px;font-weight:700;padding:2px 8px}
-.marks .is-new>.tag{display:block}
-
-/* ===== presenter card ===== */
-.panel{position:fixed;top:32px;right:32px;width:min(400px,calc(57% - 64px));max-height:calc(100dvh - 64px);overflow:auto;background:#f6f5f3;padding:26px 26px 22px;z-index:1;box-shadow:0 18px 40px rgba(0,0,0,.25)}
-.p-eyebrow{font-size:12px;font-weight:700;letter-spacing:.06em;color:var(--red);margin:0 0 6px}
-.p-title{font-size:22px;font-weight:900;margin:0 0 18px;line-height:1.2;text-wrap:balance}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--black);margin-bottom:14px}
-.seg button{height:42px;border:0;background:transparent;font-size:15px;font-weight:500}
-.seg button[aria-pressed="true"]{background:var(--black);color:#fff}
-.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:20px;cursor:pointer}
-.chk input{width:16px;height:16px;accent-color:var(--red)}
-.p-h{font-size:13px;font-weight:700;color:#6b696a;margin:0 0 10px}
-.path{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:6px}
-.path li{display:flex;justify-content:space-between;gap:12px;background:#fff;padding:9px 12px;font-size:14px;border-inline-start:3px solid var(--black)}
-.path li span:first-child{color:#6b696a}
-.path li span:last-child{font-weight:700;text-align:left}
-.path li.pending{border-inline-start-color:var(--disabled)}
-.path li.pending span:last-child{color:var(--muted);font-weight:400}
-.changes{margin:0;padding-inline-start:18px;font-size:14px;line-height:1.55;display:grid;gap:6px}
-.changes b{font-weight:700}
-
-.count,.addmore,.cart{white-space:nowrap}
-@media (max-width:1280px) and (min-width:861px){
-  .d-head{padding:40px 32px 16px}
-  .d-body{padding:22px 32px 32px}
-  .d-foot{padding:16px 32px;gap:16px}
-  .addmore{font-size:15px}
-  .cart{height:50px;padding:0 18px;font-size:16px}
-}
-@media (max-width:1100px){
-  .panel{width:calc(57% - 48px);right:24px;top:24px}
-}
-@media (max-width:860px){
-  html,body{height:auto}
-  .page{display:none}
+@media (max-width:768px){
   body{background:#f6f5f3}
-  .panel{position:static;width:auto;max-height:none;box-shadow:none;padding:20px 16px}
-  .drawer{position:relative;width:100%;min-width:0;max-width:none;height:auto;min-height:100dvh;box-shadow:none}
-  .d-head{padding:40px 16px 16px}
-  .d-close{top:12px;left:12px}
-  .d-body{padding:22px 16px 32px;overflow:visible}
-  .d-foot{position:sticky;bottom:0;background:#fff;padding:12px 16px;gap:12px;flex-wrap:wrap}
-  .d-title{font-size:24px}
-  .tab{font-size:18px}
-  .opt{min-width:0;padding:0 18px;flex:1 1 calc(50% - 12px)}
-  .samples{grid-template-columns:1fr 1fr}
-  .scard{padding:0 12px;height:76px}
-  .addmore{font-size:15px}
-  .cart{height:48px;padding:0 18px;font-size:16px}
+  .stage,.order-samples-overlay{display:none}
+  .pp{position:static;width:auto;max-height:none;box-shadow:none;padding:20px 16px}
+  .order-samples-drawer.active{position:relative;height:auto;min-height:100dvh}
+  .order-samples-drawer-body{overflow:visible}
+  .order-samples-drawer-footer{position:sticky;bottom:0;background:#fff;z-index:2}
 }
-@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="page" aria-hidden="true"></div>
+<div class="stage" aria-hidden="true"></div>
+<div class="order-samples-overlay active"></div>
 
-<aside class="panel" aria-label="הצגת הפלואו">
-  <p class="p-eyebrow">MOVEO × TAMBOUR</p>
-  <h1 class="p-title">פלואו הזמנת דוגמאות: מבנה מעודכן למוצרים חדשים</h1>
-  <div class="seg" role="group" aria-label="בחירת גרסה">
+<aside class="pp" aria-label="הצגת הפלואו">
+  <p class="pp-eyebrow">MOVEO × TAMBOUR</p>
+  <h1 class="pp-title">פלואו הזמנת דוגמאות: מבנה מעודכן למוצרים חדשים</h1>
+  <div class="pp-seg" role="group" aria-label="בחירת גרסה">
     <button id="v-new" type="button" aria-pressed="true">הפלואו החדש</button>
     <button id="v-old" type="button" aria-pressed="false">הפלואו הנוכחי</button>
   </div>
-  <label class="chk" id="marks-wrap"><input id="marks" type="checkbox"> סימון השלבים שהשתנו</label>
-  <p class="p-h">המסלול שנבחר</p>
-  <ol class="path" id="path"></ol>
+  <label class="pp-chk" id="marks-wrap"><input id="marks" type="checkbox"> סימון השלבים שהשתנו</label>
+  <p class="pp-h">המסלול שנבחר</p>
+  <ol class="pp-path" id="path"></ol>
   <div id="changes-wrap">
-    <p class="p-h">מה השתנה</p>
-    <ul class="changes">
+    <p class="pp-h">מה השתנה</p>
+    <ul class="pp-changes">
       <li><b>"בחירת גימור"</b> הוחלף ב<b>"סביבת היישום"</b>: פנים | חוץ. שלב אחד שיתאים גם למוצרים שיושקו בהמשך.</li>
       <li><b>פנים:</b> "סוג סופרקריל" הוחלף ב<b>"סדרות צבע"</b>: יוניק, 2000, משי, מט.</li>
       <li><b>חוץ &gt; שליכט:</b> הטאבים הם עכשיו <b>שליכט טמבור | שליכט טרנו</b>.</li>
-      <li>"בחירת מרקם" הוחלף ב<b>"רמות גרגור"</b>, עם שם הדרגה (עדין, בינוני, גס) על כל מרקם.</li>
+      <li>מתחת לטאבים נוספה הכותרת <b>"רמות גרגור"</b>, עם שם הדרגה (עדין, בינוני, גס) על כל מרקם.</li>
       <li>סוג הדוגמה והמשך התהליך לא משתנים.</li>
     </ul>
   </div>
 </aside>
 
-<div class="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title">
-  <button class="d-close" type="button" aria-label="סגירת חלונית הזמנת דוגמאות">
-    <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M9.1 27 27.1 9M9.4 9l18 18" stroke="#333032" stroke-width="2"/></svg>
+<div class="order-samples-drawer active" id="order-samples-drawer" role="dialog" aria-modal="true" aria-labelledby="order-samples-dialog-title">
+  <button class="order-samples-close" type="button" aria-label="סגירת חלונית הזמנת דוגמאות">
+    <svg width="36" height="36" viewBox="0 0 36 36" fill="none"><path d="M9.11523 27.0005L27.1152 9.00049" stroke="#DB0032" stroke-width="2" stroke-linejoin="round"></path><path d="M9.36572 9L27.3657 27" stroke="#DB0032" stroke-width="2" stroke-linejoin="round"></path></svg>
   </button>
-  <div class="d-head">
-    <div class="d-title" id="d-title">הזמנת דוגמאות גוונים<sup>1</sup></div>
-    <div class="d-swatches"><span class="d-swatch" style="background:#A34B6B"></span></div>
+  <div class="order-samples-drawer-header">
+    <div class="order-samples-header-content">
+      <div class="order-samples-order-info">
+        <div class="order-samples-title-wrapper">
+          <div class="order-samples-title" id="order-samples-dialog-title">הזמנת דוגמאות גוונים</div>
+          <span class="order-samples-count-number">1</span>
+        </div>
+      </div>
+      <div class="order-samples-hue-swatches">
+        <div class="order-samples-hue-swatch active" style="background-color: rgb(201,203,204);"></div>
+      </div>
+    </div>
+    <div class="hue-swatch-indicator active" id="sw-ind" style="width:24px;opacity:1"></div>
   </div>
-  <div class="d-body" id="body"></div>
-  <div class="d-foot">
-    <p class="count">1 מתוך 1</p>
-    <button class="addmore" type="button">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#333032" stroke-width="1.3"><rect x="5.5" y="1.5" width="13" height="13"/><path d="M3 5v12.5h12.5M12 4.5v7M8.5 8h7"/></svg>
-      דוגמה נוספת מאותו גוון
+  <div class="order-samples-drawer-body" id="order-samples-body"></div>
+  <div class="order-samples-drawer-footer">
+    <p class="order-samples-title"><span class="current-hue-index">1</span> מתוך <span class="total-hue-count">1</span></p>
+    <button type="button" class="btn-add-another-sample-text">
+      <span class="btn-add-sample-text">דוגמה נוספת מאותו גוון</span>
+      <span class="btn-refresh-icon"><svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M6.17073 2.5C5.44866 2.5 4.85366 3.095 4.85366 3.81707V5.35366H3.31707C2.59501 5.35366 2 5.94867 2 6.67073V19.1829C2 19.905 2.59501 20.5 3.31707 20.5H15.8293C16.5513 20.5 17.1463 19.905 17.1463 19.1829V17.6463H18.6829C19.405 17.6463 20 17.0513 20 16.3293V3.81707C20 3.095 19.405 2.5 18.6829 2.5H6.17073ZM6.17073 3.37805H18.6829C18.9337 3.37805 19.122 3.56625 19.122 3.81707V16.3293C19.122 16.5801 18.9337 16.7683 18.6829 16.7683H6.17073C5.91991 16.7683 5.73171 16.5801 5.73171 16.3293V3.81707C5.73171 3.56625 5.91991 3.37805 6.17073 3.37805ZM12.3788 6.11509C12.2697 6.1270 12.169 6.17951 12.0967 6.26204C12.0243 6.34458 11.9854 6.45123 11.9878 6.56098V9.63415H8.91463C8.90092 9.6335 8.88719 9.6335 8.87348 9.63415C8.81581 9.63684 8.75925 9.65086 8.70701 9.67542C8.65477 9.69997 8.60787 9.73458 8.56901 9.77726C8.53014 9.81994 8.50006 9.86985 8.48049 9.92416C8.46092 9.97846 8.45224 10.0361 8.45494 10.0938C8.45765 10.1514 8.47168 10.208 8.49625 10.2602C8.52081 10.3125 8.55543 10.3593 8.59811 10.3982C8.6408 10.4371 8.69073 10.4671 8.74503 10.4867C8.79934 10.5062 8.85697 10.5149 8.91463 10.5122H11.9878V13.5854C11.987 13.6435 11.9977 13.7013 12.0194 13.7553C12.0411 13.8093 12.0733 13.8584 12.1142 13.8998C12.155 13.9413 12.2037 13.9742 12.2574 13.9966C12.311 14.0191 12.3686 14.0306 12.4268 14.0306C12.485 14.0306 12.5426 14.0191 12.5963 13.9966C12.65 13.9742 12.6986 13.9413 12.7395 13.8998C12.7803 13.8584 12.8125 13.8093 12.8342 13.7553C12.8559 13.7013 12.8667 13.6435 12.8659 13.5854V10.5122H15.939C15.9972 10.513 16.055 10.5023 16.1089 10.4806C16.1629 10.4589 16.2121 10.4267 16.2535 10.3858C16.2949 10.345 16.3278 10.2963 16.3503 10.2426C16.3727 10.189 16.3843 10.1314 16.3843 10.0732C16.3843 10.015 16.3727 9.95739 16.3503 9.90371C16.3278 9.85004 16.2949 9.80136 16.2535 9.76051C16.2121 9.71967 16.1629 9.68746 16.1089 9.66576C16.055 9.64407 15.9972 9.63332 15.939 9.63415H12.8659V6.56098C12.8672 6.49848 12.8552 6.43641 12.8306 6.37893C12.806 6.32145 12.7695 6.26988 12.7234 6.22767C12.6773 6.18546 12.6227 6.15358 12.5633 6.13416C12.5038 6.11475 12.4409 6.10825 12.3788 6.11509ZM3.31707 6.23171H4.85366V16.3293C4.85366 17.0513 5.44866 17.6463 6.17073 17.6463H16.2683V19.1829C16.2683 19.4337 16.0801 19.622 15.8293 19.622H3.31707C3.06625 19.622 2.87805 19.4337 2.87805 19.1829V6.67073C2.87805 6.4199 3.06625 6.23171 3.31707 6.23171Z" fill="black"></path></svg></span>
     </button>
-    <button class="cart" id="cart" type="button">לסל הקניות
-      <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 3 3 13M3 6v7h7"/></svg>
+    <button type="button" class="btn-proceed-to-next" id="cart">
+      <span class="btn-proceed-text">לסל הקניות</span>
+      <span class="btn-proceed-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M16 7L7 16" stroke="#333032" stroke-width="2" stroke-linecap="square" stroke-linejoin="round"></path><path d="M15 17H6V8" stroke="#333032" stroke-width="2" stroke-linecap="square"></path></svg></span>
     </button>
   </div>
 </div>
 
 <script>
-const TEX={"tm50": "https://tambour.co.il/wp-content/uploads/2026/03/TM50-Mask.png", "tm40": "https://tambour.co.il/wp-content/uploads/2025/12/TM40-Mask-1.png", "tm70": "https://tambour.co.il/wp-content/uploads/2025/12/TM70-Mask-3.png", "t70": "https://tambour.co.il/wp-content/uploads/2025/12/TERANO-70-Mask-4.png", "t50": "https://tambour.co.il/wp-content/uploads/2025/12/TERANO-50-Mask-5.png", "t90": "https://tambour.co.il/wp-content/uploads/2025/12/TERANO-90-Mask-3.png", "t30": "https://tambour.co.il/wp-content/uploads/2025/12/TERANO-30-Tambour-Mask-6.png"};
-const NOTE='עבור צבע חלק ניתן לקבלו כ Sample - יישום על דופלקס בגודל A5 או כ Sticker - מדבקה רב פעמית בגודל A5.<br>עבור אפקטים, שליכטים או ערבה ניתן לקבל כ sample - יישום על דופלקס בגודל A4.';
+const U='https://tambour.co.il/wp-content/uploads/';
+const TEX={tm50:U+'2026/03/TM50-Mask.png',tm40:U+'2025/12/TM40-Mask-1.png',tm70:U+'2025/12/TM70-Mask-3.png',t70:U+'2025/12/TERANO-70-Mask-4.png',t50:U+'2025/12/TERANO-50-Mask-5.png',t90:U+'2025/12/TERANO-90-Mask-3.png',t30:U+'2025/12/TERANO-30-Tambour-Mask-6.png'};
+const NOTE='עבור צבע חלק ניתן לקבלו כ - Sample יישום על דופלקס בגודל A5 או כ Sticker - מדבקה רב פעמית בגודל A5.<br>עבור אפקטים, שליכטים או ערבה ניתן לקבל כ sample - יישום על דופלקס בגודל A4.';
+const SC='stroke="#333032"', FC='fill="#333032"', SL='stroke-linecap="square"', SJ='stroke-linejoin="round"', W='stroke-width="1.59687"';
+const ICON={
+ Samples:`<svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M23.948 28.5087H6.05859L8.49997 25.0391H21.5066L23.948 28.5087Z" ${SC} ${W} ${SL} ${SJ}/><path d="M24.0652 6.11416H6.01953L8.47894 2.64453H21.5998L24.0652 6.11416Z" ${SC} ${W} ${SL} ${SJ}/><path d="M5.97656 28.5047V6.64062" ${SC} ${W} ${SL}/><path d="M24.0234 6.64062V28.5047" ${SC} ${W} ${SL}/><path d="M14.1917 15.9664H12.502L12.2554 16.5677H11.2031L12.8327 12.9297H13.873L15.4966 16.5677H14.4322L14.1917 15.9664ZM13.3498 13.8557L12.8327 15.1365H13.8489L13.3498 13.8557Z" ${FC}/><path d="M18.7966 15.9483H18.4057V16.5737H17.4616V15.9483H15.5915L15.5254 15.0944L17.4616 12.9297H18.4057V15.1365H18.7966V15.9483ZM16.5537 15.1546H17.4677V14.1143L16.5537 15.1546Z" ${FC}/><path d="M15.0352 3.94958V1.33984" ${SC} ${W}/></svg>`,
+ Stickers:`<svg width="30" height="30" viewBox="0 0 30 30" fill="none"><path d="M13.5 28.0762H5.93945V3.72266H16.9136H23.011V28.0762H15.5" ${SC} ${W}/><path d="M22.6226 25.588H25.9359V1.23438H20.0129H9.35742V3.72385" ${SC} ${W}/><path d="M8.1875 10.2363H10.6349C11.597 10.2363 12.3787 9.44856 12.3787 8.48043V6.03906H9.60662V7.42211H11.0017V8.84724H9.57656V7.4642H8.1875V10.2363Z" ${FC}/></svg>`,
+ Tester:`<svg width="28" height="28" viewBox="0 0 28 28" fill="none"><path d="M25.4663 3.0625H23.9907V5.0293H25.4663V6.23145H23.9907V26.5615H14.3179V25.3594H22.7339C22.7159 23.1593 22.6978 20.9592 22.6792 18.6924C22.4268 18.7825 22.1746 18.873 21.9146 18.9658C21.3842 19.1139 20.8953 19.1587 20.3462 19.1533C20.3079 19.1531 20.2694 19.1526 20.23 19.1523C18.7709 19.1398 17.6579 18.6485 16.4927 17.7803C15.3541 16.9414 14.1491 16.6789 12.7573 16.8711C11.9942 17.0288 11.3439 17.4128 10.7212 17.8652C10.1668 18.2664 9.62009 18.6122 8.97607 18.8525C8.93486 18.8679 8.89353 18.8835 8.85107 18.8994C8.26605 19.1058 7.70087 19.1465 7.0835 19.1426C7.01662 19.143 6.94927 19.1441 6.88037 19.1445C6.31588 19.1433 5.75346 19.1036 5.21826 18.9111C5.16706 18.8931 5.11574 18.875 5.06299 18.8564C4.92292 18.8037 4.78398 18.748 4.64502 18.6924V25.3594H13.061V26.5615H3.38818V6.23145H1.9126V4.97461H3.38818V3.0625H1.9126V1.85938H25.4663V3.0625ZM4.61084 11.7314C4.60587 12.3046 4.60034 12.8782 4.59521 13.4688C4.59339 13.9816 4.59338 13.982 4.59229 14.4951C4.59177 14.7239 4.59038 14.9528 4.5874 15.1816C4.58366 15.4733 4.58272 15.7649 4.5835 16.0566C4.58333 16.1638 4.5817 16.2718 4.57959 16.3789C4.54639 16.9289 4.54616 16.9292 4.76318 17.4053C4.90452 17.4922 5.03349 17.5478 5.19092 17.5986C5.25884 17.6305 5.32748 17.6627 5.39502 17.6953C6.38215 18.0654 7.53373 18.0421 8.5249 17.708C8.57858 17.6914 8.63268 17.6753 8.68799 17.6582C9.20795 17.4719 9.64195 17.1287 10.0903 16.8145C11.4999 15.8337 13.0261 15.3787 14.7603 15.6709C14.9821 15.7169 15.1953 15.7803 15.4106 15.8506C15.4711 15.8697 15.5319 15.8885 15.5942 15.9082C16.3022 16.1565 16.9264 16.5524 17.5229 17C18.5967 17.8027 19.6955 18.0231 21.019 17.9102C21.6602 17.8141 22.1623 17.5832 22.7339 17.2715V6.23145H4.64502C4.63375 8.04618 4.62245 9.86172 4.61084 11.7314ZM4.64502 3.06152V4.97461H22.7339V3.06152H4.64502Z" ${FC}/><path d="M13.8813 19.7266C14.1879 19.7266 14.4945 19.7266 14.8104 19.7266C14.8104 20.5742 14.8104 21.4218 14.8104 22.2951C15.3514 22.2951 15.8925 22.2951 16.4499 22.2951C16.4499 22.5837 16.4499 22.8722 16.4499 23.1695C15.6023 23.1695 14.7547 23.1695 13.8813 23.1695C13.8813 22.0334 13.8813 20.8972 13.8813 19.7266Z" ${FC}/><path d="M12.9521 19.7266C12.9521 20.6103 12.9521 21.494 12.9521 22.4044C13.1144 22.4044 13.2767 22.4044 13.444 22.4044C13.444 22.6569 13.444 22.9094 13.444 23.1695C12.7947 23.1695 12.1455 23.1695 11.4766 23.1695C11.4766 22.9171 11.4766 22.6646 11.4766 22.4044C11.6569 22.4044 11.8373 22.4044 12.0231 22.4044C12.0231 21.8814 12.0231 21.3584 12.0231 20.8196C11.8608 20.8556 11.6984 20.8917 11.5312 20.9289C11.5312 20.6764 11.5312 20.4239 11.5312 20.1638C11.7269 20.0905 11.9227 20.0177 12.1187 19.9452C12.1742 19.9243 12.2297 19.9035 12.2869 19.882C12.3672 19.8524 12.3672 19.8524 12.4492 19.8222C12.4984 19.8039 12.5476 19.7856 12.5983 19.7667C12.7335 19.7266 12.7335 19.7266 12.9521 19.7266Z" ${FC}/></svg>`
+};
 
 const FLOWS={
   new:{
     l1:'סביבת היישום', a:'פנים', b:'חוץ',
-    aLabel:'סדרות צבע', aOpts:['יוניק','2000','משי','מט'], aDefault:null,
+    aLabel:'סדרות צבע', aOpts:['יוניק','2000','משי','מט'],
     bLabel:'שליכט', gLabel:'רמות גרגור',
     tabs:[
-      {name:'שליכט טמבור',tiles:[['tm40','<b>TM40</b> עדין'],['tm50','<b>TM50</b> בינוני'],['tm70','<b>TM70</b> גס']]},
+      {name:'שליכט טמבור',tiles:[['tm40','TM40 עדין'],['tm50','TM50 בינוני'],['tm70','TM70 גס']]},
       {name:'שליכט טרנו',tiles:[['t30','30 עדין'],['t50','50 בינוני'],['t70','70 בינוני-גס'],['t90','90 גס']]}
-    ],
-    isNew:{l1:true,a:true,b:true,g:true}
+    ], isNew:true
   },
   old:{
     l1:'בחירת גימור', a:'צבע חלק', b:'שליכט',
-    aLabel:'סוג סופרקריל', aOpts:['סופרקריל מט+'], aDefault:0,
-    bLabel:'בחירת מרקם', gLabel:null,
+    aLabel:'סוג סופרקריל', aOpts:['סופרקריל מט+'],
+    bLabel:'בחירת מרקם', gLabel:'',
     tabs:[
       {name:'שליכט אקרילי צבעוני',tiles:[['tm50','שליכט אקרילי TM50'],['tm40','שליכט אקרילי TM40'],['tm70','שליכט 70']]},
       {name:'שליכט אקרילי טרנו',tiles:[['t70','שליכט טרנו 70'],['t50','שליכט טרנו בינוני 50'],['t90','שליכט טרנו גס 90'],['t30','שליכט טרנו עדין 30']]}
-    ],
-    isNew:{}
+    ], isNew:false
   }
-};
-const SAMPLE_ICONS={
-  Samples:'<svg width="26" height="34" viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M7 4V1.5h12V4"/><rect x="1.5" y="4" width="23" height="28.5" rx="1"/><text x="13" y="22" font-size="7" font-family="Arial" font-weight="700" fill="currentColor" stroke="none" text-anchor="middle">A4</text></svg>',
-  Stickers:'<svg width="26" height="32" viewBox="0 0 26 32" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="1.5" width="18" height="24"/><rect x="2" y="6" width="18" height="24" fill="#fff"/></svg>',
-  Tester:'<svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="1.5" width="27" height="29"/><path d="M1.5 7h27M6 30.5V18c3-3 6 2 9-1s6 1 9-1v14.5"/></svg>'
 };
 const S={v:'new',env:{new:'a',old:'a'},a:{new:null,old:0},tab:{new:0,old:0},tile:{new:null,old:null},sample:{new:'Samples',old:'Samples'},marks:false};
-
 const $=s=>document.querySelector(s);
-const esc=s=>s;
-function group(key,label,inner,isNew){
-  return `<section class="group${isNew?' is-new':''}"><span class="tag">חדש</span><h3 class="g-label">${label}</h3>${inner}</section>`;
+const act=c=>c?' active':'';
+
+function group(label,inner,cls,isNew){
+  return `<div class="hue-variant-group${cls?' '+cls:''}${isNew?' is-new':''}"><div class="hue-variant-header">${label?`<span class="hue-variant-label">${label}</span>`:''}</div>${inner}</div>`;
 }
 function render(){
-  const v=S.v,F=FLOWS[v],env=S.env[v];
-  let h=`<div class="item-head"><div class="item-right"><div class="item-sw" style="background:#A34B6B"></div>
-    <div class="item-name">Mystic Tulip<br>0035A</div></div><button class="remove" type="button">הסרה</button></div>`;
-  h+=group('l1',F.l1,`<div class="opts">${['a','b'].map(k=>`<button type="button" class="opt" data-env="${k}" aria-pressed="${env===k}">${F[k]}</button>`).join('')}</div>`,F.isNew.l1);
-  if(env==='a'){
-    h+=group('a',F.aLabel,`<div class="opts">${F.aOpts.map((o,i)=>`<button type="button" class="opt" data-a="${i}" aria-pressed="${S.a[v]===i}">${o}</button>`).join('')}</div>`,F.isNew.a);
+  const v=S.v,F=FLOWS[v],env=S.env[v],plaster=env==='b';
+  let h=`<div class="hue-order-items"><div class="hue-order-item" style="display:block">
+   <div class="hue-order-item-header"><div class="hue-order-item-right">
+     <div class="hue-order-item-swatch-wrapper"><div class="hue-order-item-swatch" style="background-color: rgb(201,203,204)"></div></div>
+     <div class="hue-order-item-info"><div class="hue-order-item-name">Promenade</div><div class="hue-order-item-code">1521P</div></div></div>
+     <button type="button" class="hue-order-item-remove"><span class="remove-text-mobile">הסרה</span><span class="remove-text-desktop">הסרה </span></button></div>
+   <div class="hue-order-item-variants">`;
+  h+=group(F.l1,`<div class="hue-variant-options hue-finish-category-options">${['a','b'].map(k=>`<button type="button" class="hue-variant-btn hue-finish-category-btn${act(env===k)}" data-env="${k}">${F[k]}</button>`).join('')}</div>`,'',F.isNew);
+  if(!plaster){
+    h+=`<div class="smooth-sections-wrapper">`+group(F.aLabel,`<div class="hue-variant-options hue-smooth-options">${F.aOpts.map((o,i)=>`<button type="button" class="hue-variant-btn${act(S.a[v]===i)}" data-a="${i}">${o}</button>`).join('')}</div>`,'',F.isNew)+`</div>`;
   }else{
-    const tabs=`<div class="tabs" role="tablist">${F.tabs.map((t,i)=>`<button type="button" role="tab" class="tab" data-tab="${i}" aria-selected="${S.tab[v]===i}">${t.name}</button>`).join('')}</div>`;
-    const tiles=`<div class="tiles">${F.tabs[S.tab[v]].tiles.map(([k,cap])=>`<button type="button" class="tile" data-tile="${k}" aria-pressed="${S.tile[v]===k}"><span class="img" style="background-image:url('${TEX[k]}')"></span><span class="cap">${cap}</span></button>`).join('')}</div>`;
-    if(F.gLabel){
-      h+=group('b',F.bLabel,tabs,F.isNew.b);
-      h+=group('g',F.gLabel,tiles,F.isNew.g);
-    }else{
-      h+=group('b',F.bLabel,tabs+tiles,false);
-    }
+    const tabs=`<div class="hue-plaster-tabs-container"><div class="hue-plaster-tabs">${F.tabs.map((t,i)=>`<button type="button" class="hue-plaster-tab${act(S.tab[v]===i)}" data-tab="${i}">${t.name}</button>`).join('')}</div><div class="hue-plaster-tabs-underline" id="uline"></div></div>`;
+    const tiles=`<div class="hue-variant-options"><div class="hue-plaster-options">${F.tabs[S.tab[v]].tiles.map(([k,cap])=>`<button type="button" class="hue-plaster-btn${act(S.tile[v]===k)}" data-tile="${k}"><div class="hue-plaster-texture" style="background-image:url('${TEX[k]}')"></div><span class="hue-plaster-label">${cap}</span></button>`).join('')}</div></div>`;
+    h+=`<div class="plaster-sections-wrapper">`+group(F.bLabel,tabs,'',F.isNew)+group(F.gLabel,tiles,'',F.isNew)+`</div>`;
   }
-  h+=group('s','סוג דוגמה',`<p class="note">${NOTE}</p><div class="samples">${[['Samples',''],['Stickers',''],['Tester','פחית צבע קטנה']].map(([n,sub])=>`<button type="button" class="scard" data-sample="${n}" aria-pressed="${S.sample[v]===n}"><span class="t">${n}${sub?`<span class="s">${sub}</span>`:''}</span>${SAMPLE_ICONS[n]}</button>`).join('')}</div>`,false);
-  $('#body').innerHTML=h;
+  const cards=[['Samples',''],['Stickers',''],['Tester','פחית צבע קטנה']].map(([n,sub])=>{
+    const dis=plaster&&n!=='Samples';
+    return `<button type="button" class="hue-variant-btn hue-variant-btn-large${act(S.sample[v]===n)}${dis&&n==='Tester'?' shlict-disabled':''}" data-sample="${n}"${dis?' disabled':''}><span class="hue-variant-icon-large">${ICON[n]}</span><div class="hue-variant-text-wrapper"><span class="hue-variant-label-large">${n}</span>${sub?`<span class="hue-variant-sublabel">${sub}</span>`:''}</div></button>`;
+  }).join('');
+  h+=group('סוג דוגמה',`<p class="hue-variant-description">${NOTE}</p><div class="hue-variant-options">${cards}</div>`,'hue-variant-group--sample-type',false);
+  h+=`</div></div></div>`;
+  $('#order-samples-body').innerHTML=h;
+  placeUnderline();
 
-  // completeness + path
-  const rows=[[F.l1,F[env]]];
-  let done;
-  if(env==='a'){const a=S.a[v];rows.push([F.aLabel,a==null?null:F.aOpts[a]]);done=a!=null;}
-  else{
-    const tab=F.tabs[S.tab[v]];
-    rows.push([F.bLabel,tab.name]);
-    const t=tab.tiles.find(x=>x[0]===S.tile[v]);
-    rows.push([F.gLabel||'מרקם',t?t[1].replace(/<\/?b>/g,''):null]);
-    done=!!t;
-  }
+  const rows=[[F.l1,F[env]]]; let done;
+  if(!plaster){const a=S.a[v];rows.push([F.aLabel,a==null?null:F.aOpts[a]]);done=a!=null;}
+  else{const tab=F.tabs[S.tab[v]];rows.push([F.bLabel,tab.name]);const t=tab.tiles.find(x=>x[0]===S.tile[v]);rows.push([F.gLabel||'מרקם',t?t[1]:null]);done=!!t;}
   rows.push(['סוג דוגמה',S.sample[v]]);
   $('#path').innerHTML=rows.map(([k,val])=>`<li class="${val?'':'pending'}"><span>${k}</span><span>${val||'טרם נבחר'}</span></li>`).join('');
-  $('#cart').disabled=!done;
-  $('#v-new').setAttribute('aria-pressed',v==='new');
-  $('#v-old').setAttribute('aria-pressed',v==='old');
-  $('#changes-wrap').hidden=v!=='new';
-  $('#marks-wrap').hidden=v!=='new';
+  const cart=$('#cart'); cart.disabled=!done; cart.classList.toggle('disabled',!done);
+  $('#v-new').setAttribute('aria-pressed',v==='new'); $('#v-old').setAttribute('aria-pressed',v==='old');
+  $('#changes-wrap').classList.toggle('pp-hide',v!=='new'); $('#marks-wrap').classList.toggle('pp-hide',v!=='new');
   document.body.classList.toggle('marks',S.marks&&v==='new');
 }
-$('#body').addEventListener('click',e=>{
-  const b=e.target.closest('button');if(!b)return;const v=S.v,d=b.dataset;
-  if(d.env){if(S.env[v]!==d.env){S.env[v]=d.env;}}
+function placeUnderline(){
+  const u=$('#uline'); if(!u) return; const a=document.querySelector('.hue-plaster-tab.active'); if(!a) return;
+  const p=u.parentElement.getBoundingClientRect(), r=a.getBoundingClientRect();
+  u.style.left=(r.left-p.left)+'px'; u.style.width=r.width+'px';
+}
+function placeIndicator(){
+  const sw=document.querySelector('.order-samples-hue-swatch.active'), ind=$('#sw-ind'); if(!sw||!ind) return;
+  const p=ind.parentElement.getBoundingClientRect(), r=sw.getBoundingClientRect();
+  ind.style.left=(r.left-p.left)+'px'; ind.style.width=r.width+'px';
+}
+$('#order-samples-body').addEventListener('click',e=>{
+  const b=e.target.closest('button'); if(!b||b.disabled) return; const v=S.v,d=b.dataset;
+  if(d.env){ if(S.env[v]!==d.env){S.env[v]=d.env; if(d.env==='b')S.sample[v]='Samples';} }
   else if(d.a!=null){S.a[v]=+d.a;}
   else if(d.tab!=null){if(S.tab[v]!==+d.tab){S.tab[v]=+d.tab;S.tile[v]=null;}}
   else if(d.tile){S.tile[v]=d.tile;}
   else if(d.sample){S.sample[v]=d.sample;}
   else return;
-  const y=$('#body').scrollTop;render();$('#body').scrollTop=y;
+  const y=$('#order-samples-body').scrollTop; render(); $('#order-samples-body').scrollTop=y;
 });
 $('#v-new').onclick=()=>{S.v='new';render();};
 $('#v-old').onclick=()=>{S.v='old';render();};
 $('#marks').onchange=e=>{S.marks=e.target.checked;render();};
+addEventListener('resize',()=>{placeUnderline();placeIndicator();});
 render();
+document.fonts&&document.fonts.ready.then(()=>{placeUnderline();placeIndicator();});
+setTimeout(()=>{placeUnderline();placeIndicator();},600);
 </script>
 </body>
 </html>
