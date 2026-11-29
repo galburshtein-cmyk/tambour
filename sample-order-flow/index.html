@@ -208,6 +208,9 @@ $('#v-new').onclick=()=>{S.v='new';render();};
 $('#v-old').onclick=()=>{S.v='old';render();};
 $('#marks').onchange=e=>{S.marks=e.target.checked;render();};
 addEventListener('resize',()=>{placeUnderline();placeIndicator();});
+function fromHash(){ if(location.hash==='#outdoor'){S.v='new';S.env.new='b';} else if(location.hash==='#indoor'){S.v='new';S.env.new='a';} }
+addEventListener('hashchange',()=>{fromHash();render();});
+fromHash();
 render();
 document.fonts&&document.fonts.ready.then(()=>{placeUnderline();placeIndicator();});
 setTimeout(()=>{placeUnderline();placeIndicator();},600);
