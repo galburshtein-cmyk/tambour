@@ -1,0 +1,48 @@
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+.green-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background-color: #006B58;
+  padding: 0.6rem 1rem 0.6rem 2.4rem;
+  border-radius: 0.4rem;
+  width: -moz-fit-content;
+  width: fit-content;
+  max-width: 100%;
+}
+.green-badge .green-badge-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  flex-shrink: 0;
+  display: block;
+}
+.green-badge .green-badge-text {
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 400;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-family: simpler;
+  line-height: 130%;
+}
+.green-badge.complementary-absolute-positioned {
+  position: absolute;
+  top: 2rem;
+  right: 2rem;
+  z-index: 2;
+  padding: 0.4rem 1.2rem 0.4rem 1.2rem;
+}
+@media (width > 768px) {
+  .green-badge.complementary-absolute-positioned {
+    top: 2rem;
+    right: 2rem;
+    padding: 0.6rem 2rem 0.6rem 2.4rem;
+  }
+}

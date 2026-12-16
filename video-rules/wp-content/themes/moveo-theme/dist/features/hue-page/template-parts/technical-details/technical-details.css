@@ -1,0 +1,310 @@
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+.technical-details-gap {
+  height: 6.5rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.technical-details-gap .border.right.two-three {
+  position: absolute;
+  right: 42.857%;
+}
+@media (width > 768px) {
+  .technical-details-gap {
+    height: 9.2rem;
+  }
+  .technical-details-gap .border-container {
+    height: 9.2rem;
+  }
+}
+
+.technical-details {
+  position: relative;
+  overflow: visible;
+  isolation: isolate;
+}
+.technical-details .technical-details-divider {
+  display: none;
+}
+@media (width > 768px) {
+  .technical-details .technical-details-divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background-color: rgba(255, 255, 255, 0.2);
+    z-index: 1;
+    pointer-events: none;
+  }
+}
+
+.technical-details-wrapper {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+}
+@media (width > 768px) {
+  .technical-details-wrapper {
+    flex-direction: column;
+  }
+}
+
+.technical-details-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  position: relative;
+  width: 100%;
+}
+@media (width > 768px) {
+  .technical-details-container {
+    flex-direction: row;
+    align-items: stretch;
+    min-height: 100%;
+  }
+}
+.technical-details-container .technical-details-image-container {
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-image-container {
+    width: 42.857%;
+    flex-shrink: 0;
+    flex: 0 0 auto;
+    align-self: stretch;
+  }
+}
+.technical-details-container .technical-details-image-container .technical-details-image-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-image-container .technical-details-image-wrapper {
+    width: 100%;
+  }
+}
+.technical-details-container .technical-details-image-container .technical-details-image-wrapper .technical-details-image {
+  height: 100%;
+  width: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+  display: block;
+  padding-left: 3.6rem;
+  padding-right: 3.6rem;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-image-container .technical-details-image-wrapper .technical-details-image {
+    padding-left: 0;
+    padding-right: 0;
+    height: 100%;
+  }
+}
+@media (width <= 768px) {
+  .technical-details-container .border.bottom.full {
+    position: relative;
+    bottom: auto;
+    top: auto;
+    left: 0;
+    width: 100% !important;
+    height: 1px;
+    margin: 0;
+    transform: none;
+    flex-shrink: 0;
+  }
+}
+.technical-details-container .image-credit-container {
+  font-size: 1.4rem;
+  line-height: 120%;
+  font-weight: 400;
+  width: 100%;
+  padding-left: 3.6rem;
+  padding-right: 3.6rem;
+  margin-top: 1.5rem;
+}
+.technical-details-container .image-credit-container .image-credit {
+  display: flex;
+  justify-content: flex-end;
+}
+.technical-details-container .image-credit-container .image-credit span {
+  margin-left: 0.5rem;
+}
+.technical-details-container .image-credit-container .image-credit.light-text {
+  color: white !important;
+}
+.technical-details-container .image-credit-container .image-credit.dark-text {
+  color: black !important;
+}
+.technical-details-container .technical-details-content {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  position: relative;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-content {
+    flex: 1;
+    min-width: 0;
+    align-self: stretch;
+  }
+}
+.technical-details-container .technical-details-content h2 {
+  color: var(--white-main);
+  text-align: right;
+  font-family: "Simpler", sans-serif;
+  font-style: normal;
+  font-weight: 400;
+  padding: 2.3rem 3.6rem;
+  max-width: none;
+  font-size: 2.5rem;
+  line-height: 110%;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-content h2 {
+    font-size: 3.2rem;
+    line-height: 120%;
+    max-width: 56rem;
+    padding-right: 4rem;
+    padding-left: 0;
+  }
+}
+.technical-details-container .technical-details-content h2.light-text, .technical-details-container .technical-details-content.light-text h2 {
+  font-weight: 400;
+  color: white !important;
+  font-size: 2.5rem;
+  line-height: 110%;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-content h2.light-text, .technical-details-container .technical-details-content.light-text h2 {
+    font-size: 3.2rem;
+    line-height: 120%;
+  }
+}
+.technical-details-container .technical-details-content h2.dark-text, .technical-details-container .technical-details-content.dark-text h2 {
+  color: black !important;
+}
+.technical-details-container .technical-details-content.light-text h2,
+.technical-details-container .technical-details-content.light-text h2.light-text {
+  color: white !important;
+}
+.technical-details-container .technical-details-content.light-text p,
+.technical-details-container .technical-details-content.light-text p.light-text {
+  color: white !important;
+}
+.technical-details-container .technical-details-content.dark-text h2,
+.technical-details-container .technical-details-content.dark-text h2.dark-text {
+  color: black !important;
+}
+.technical-details-container .technical-details-content.dark-text p,
+.technical-details-container .technical-details-content.dark-text p.dark-text {
+  color: black !important;
+}
+.technical-details-container .technical-details-content .technical-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-align: left;
+  position: relative;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-content .technical-details .border.top {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 1px !important;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+}
+.technical-details-container .technical-details-content .technical-details p {
+  padding: 2.3rem 3.6rem;
+  font-size: 2rem;
+  line-height: 120%;
+  cursor: pointer;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-content .technical-details p {
+    padding: 2.3rem 5.3rem;
+  }
+}
+.technical-details-container .technical-details-content .technical-details p .detail-label {
+  font-weight: 900;
+}
+.technical-details-container .technical-details-content .technical-details p .detail-value {
+  font-weight: 400;
+}
+.technical-details-container .technical-details-content .technical-details p.light-text {
+  color: white !important;
+}
+.technical-details-container .technical-details-content .technical-details p.dark-text {
+  color: black !important;
+}
+.technical-details-container .technical-details-content .technical-details p:active {
+  opacity: 0.6;
+}
+@media (width > 768px) {
+  .technical-details-container .technical-details-content .technical-details p:last-child {
+    border-bottom: none;
+  }
+}
+.technical-details-container .technical-details-content .technical-details[data-border-color=black] p {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.2);
+}
+.technical-details-container .technical-details-content .technical-details[data-border-color=black] p:last-child {
+  border-bottom: none;
+}
+.technical-details-container .technical-details-content .technical-details[data-border-color=white] p, .technical-details-container .technical-details-content .technical-details:not([data-border-color]) p {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+.technical-details-container .technical-details-content .technical-details[data-border-color=white] p:last-child, .technical-details-container .technical-details-content .technical-details:not([data-border-color]) p:last-child {
+  border-bottom: none;
+}
+
+@media (width > 768px) {
+  .technical-details.main-layout-desktop .border.top.full.hidden-mobile {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: 1px !important;
+    margin: 0;
+  }
+}
+
+.image-credit-container-desktop {
+  font-size: 1.6rem;
+  line-height: 120%;
+  font-weight: 400;
+  width: 100%;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  margin-top: 2.3rem;
+}
+.image-credit-container-desktop .image-credit {
+  display: flex;
+  justify-content: flex-start;
+}
+.image-credit-container-desktop .image-credit span {
+  margin-left: 0.5rem;
+}
+.image-credit-container-desktop .image-credit.light-text {
+  color: white !important;
+}
+.image-credit-container-desktop .image-credit.dark-text {
+  color: black !important;
+}

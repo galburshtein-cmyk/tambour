@@ -1,0 +1,211 @@
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+.work-with-us-section {
+  background-color: var(--red-main, #DB0032);
+}
+.work-with-us-section .border.top.one-two.hidden-mobile {
+  z-index: 10;
+  left: -70%;
+}
+[lang=en] .work-with-us-section .border.top.one-two.hidden-mobile {
+  left: auto;
+  right: -70%;
+}
+
+.about-us-work-with-us {
+  padding: 6.4rem 3.6rem 0rem 3.6rem;
+  background-color: var(--red-main, #DB0032);
+  border-left: 0.1rem solid var(--red-20, #F8CCD6);
+  border-right: 0.1rem solid var(--red-20, #F8CCD6);
+}
+@media (width > 768px) {
+  .about-us-work-with-us {
+    padding: 0rem 0rem;
+    position: relative;
+    overflow: hidden;
+  }
+}
+.about-us-work-with-us .work-with-us-content {
+  position: relative;
+  z-index: 0;
+}
+@media (width > 768px) {
+  .about-us-work-with-us .work-with-us-content {
+    display: grid;
+    grid-template-rows: repeat(2, 1fr);
+    align-items: start;
+  }
+}
+@media (width > 1440px) {
+  .about-us-work-with-us .work-with-us-content {
+    grid-template-rows: repeat(2, 1fr);
+    grid-template-columns: 1fr repeat(7, 17.7142857143rem) 1fr;
+  }
+}
+.about-us-work-with-us .work-with-us-content .text-section {
+  position: relative;
+  z-index: 1;
+}
+@media (width > 768px) {
+  .about-us-work-with-us .work-with-us-content .text-section {
+    grid-row: 1/-1;
+    grid-column: 2/5;
+    width: auto;
+    display: flex;
+    flex-direction: column;
+    padding: 8.6rem 6.3rem 5rem 1.5rem;
+    flex-shrink: 0;
+  }
+}
+@media (width > 768px) and (width <= 1024px) {
+  .about-us-work-with-us .work-with-us-content .text-section {
+    padding: 8.6rem 6.3rem 1.5rem 1.5rem;
+  }
+}
+.about-us-work-with-us .work-with-us-content .text-section h2.text-section-title {
+  color: var(--white-main, #FFF);
+  text-align: right;
+  font-family: Simpler;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 110%;
+  margin-bottom: 2.4rem;
+}
+[lang=en] .about-us-work-with-us .work-with-us-content .text-section h2.text-section-title {
+  text-align: left;
+}
+@media (width > 768px) {
+  .about-us-work-with-us .work-with-us-content .text-section h2.text-section-title {
+    font-size: 3.5rem;
+    margin-bottom: 1.6rem;
+  }
+}
+.about-us-work-with-us .work-with-us-content .text-section .description {
+  color: var(--white-main, #FFF);
+  text-align: right;
+  font-family: Simpler;
+  font-size: 1.7rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 130%;
+}
+[lang=en] .about-us-work-with-us .work-with-us-content .text-section .description {
+  text-align: left;
+}
+@media (width > 768px) {
+  .about-us-work-with-us .work-with-us-content .text-section .description {
+    font-size: 1.8rem;
+    font-style: unset;
+  }
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin-top: 3.2rem;
+  margin-left: calc(-1 * 3.6rem);
+  margin-right: calc(-1 * 3.6rem);
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+}
+@media (width > 768px) {
+  .about-us-work-with-us .work-with-us-content .work-with-us-grid {
+    margin-top: 0rem;
+    margin-left: 0rem;
+    margin-right: 0rem;
+    grid-row: 1/-1;
+    grid-column: 6/9;
+    grid-template-columns: repeat(3, 1fr);
+    flex: 1;
+    aspect-ratio: 3/2;
+    align-self: start;
+    justify-self: stretch;
+  }
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop {
+  border: 0.5px solid rgba(255, 255, 255, 0.5);
+  aspect-ratio: 1/1;
+  min-height: 12rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (width > 768px) {
+  .about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop:first-child {
+    background: #FFF;
+    align-items: flex-end;
+    justify-content: flex-end;
+    padding: 2rem;
+  }
+  .about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop:first-child .career-link-container {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    flex-direction: row;
+  }
+  .about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop:first-child .career-link-container a {
+    color: var(--black-main, #333032);
+    text-align: right;
+    font-family: Simpler;
+    font-size: 1.6rem;
+    font-style: normal;
+    font-weight: 700;
+    line-height: 120%;
+    text-decoration: none;
+  }
+  .about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop:first-child .career-link-container .arrow-icon {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+  [lang=en] .about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop:first-child .career-link-container .arrow-icon {
+    transform: rotate(-90deg);
+  }
+  .about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item-desktop:first-child .career-link-container .arrow-icon img {
+    width: 2.4rem;
+    height: 2.4rem;
+  }
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item {
+  border: 0.1rem solid var(--white-main, #FFF);
+  aspect-ratio: 1/1;
+  min-height: 12rem;
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item:nth-child(3) {
+  background: #FFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item:nth-child(3) .career-link-container {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item:nth-child(3) .career-link-container a {
+  color: var(--black-main, #333032);
+  text-align: right;
+  font-family: Simpler;
+  font-size: 1.6rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%;
+  text-decoration: none;
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item:nth-child(3) .career-link-container .arrow-icon {
+  display: flex;
+  align-items: center;
+}
+.about-us-work-with-us .work-with-us-content .work-with-us-grid .grid-item:nth-child(3) .career-link-container .arrow-icon img {
+  width: 2.4rem;
+  height: 2.4rem;
+}

@@ -1,0 +1,11 @@
+/* ---------- demo bar (not part of the design) ---------- */
+.vx-bar{position:fixed;bottom:2.4rem;left:50%;transform:translateX(-50%);z-index:9999;width:min(118rem,calc(100vw - 4rem));background:#1f2227;color:#fff;
+  border-radius:.8rem;box-shadow:0 15px 40px #0000001f;font-family:Simpler,sans-serif;direction:rtl;padding:1rem 1.4rem;display:flex;flex-direction:column;gap:.8rem}
+.vx-bar-rule{font-size:1.4rem;line-height:1.35;opacity:.9}
+.vx-bar-rule b{color:#f4b2c1;font-weight:700}
+.vx-bar-links{display:flex;flex-wrap:wrap;gap:.4rem}
+.vx-bar-links a{color:#fff;text-decoration:none;font-size:1.3rem;font-weight:700;padding:.5rem 1rem;border-radius:.4rem;background:#ffffff14}
+.vx-bar-links a[aria-current]{background:#db0032}
+@media (width <= 768px){ .vx-bar-rule{display:none} .vx-bar{bottom:1.2rem;padding:.8rem} .vx-bar-links a{font-size:1.2rem;padding:.4rem .7rem} }
+.vx-bar-play{align-items:center}
+.vx-bar-play > span{font-size:1.3rem;font-weight:700;opacity:.8;margin-inline-end:.4rem}

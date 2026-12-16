@@ -1,0 +1,199 @@
+/* Partners video – NEW About-page section after "הסיפור שלנו / בונים עתיד ירוק".
+   Frame = the site's own .main-layout-desktop grid (10rem 1fr 10rem; 1fr 124rem 1fr above 1440px), so every line
+   lines up with the story / timeline frames at every width. Lines = var(--red-30) like the site's .border.
+   rem: html = 10px (12px from ~1920px on the live site). */
+
+/* FIX: "הסיפור שלנו" sits flush under the red stats band (0 top padding, also on the live site).
+   Uses the section's own spacing: .story-all-content padding-top 7rem. */
+@media (width > 768px){ .about-us-story .story-section:first-child .story-all-content{padding-top:7rem} }
+
+.pvs{display:none;border-bottom:.1rem solid var(--red-30,#f4b2c1)}
+ body[data-pv="d"] .pvs--d{display:block}
+.pvs-inner{position:relative}
+@media (width > 768px){ .pvs-inner{border-inline:.1rem solid var(--red-30,#f4b2c1)} }
+
+/* full-width hairline, same as the site's .border.horizontal-fullwidth (200vw) */
+.pvs-hl{display:block;position:relative;height:0}
+.pvs-hl::before{content:"";position:absolute;top:0;right:-100vw;width:200vw;height:.1rem;background:var(--red-30,#f4b2c1)}
+
+/* title = story-header / ss-videos__title: 35/900 red */
+.pvs-h{font-family:Simpler,sans-serif;font-weight:900;font-size:3.5rem;line-height:1.1;color:var(--red-main,#db0032);margin:0}
+
+/* video */
+.pvs-media{position:relative;overflow:hidden;background:#1f2227;aspect-ratio:16/9}
+.pvs-media .pvs-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:opacity .3s ease}
+.pvs-media.is-ready .pvs-poster{opacity:0}
+.pvs-media iframe{position:absolute;top:50%;left:50%;width:100%;height:100%;transform:translate(-50%,-50%);border:0;pointer-events:none}
+.pvs-media .pvs-over{position:absolute;inset:0;z-index:2;pointer-events:none}
+
+/* hero grid (C only) */
+.pvs-grid span{position:absolute;background:rgba(255,255,255,.5)}
+.pvs-grid .v{top:0;bottom:0;width:.1rem}
+.pvs-grid .h{left:0;right:0;height:.1rem}
+.pvs-cell{position:absolute;box-sizing:border-box}
+.pvs-cell--blur{background:rgba(255,255,255,.1);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.pvs-cell--white{background:#fff}
+
+/* controls: site pause/play icons + speaker icons at the same weight */
+.pvs-ctrl{position:absolute;z-index:3;display:flex;pointer-events:auto}
+.pvs-ctrl button{width:2.4rem;height:2.4rem;padding:0;margin:0;border:0;background:rgba(0,0,0,0);cursor:pointer;display:grid;place-items:center}
+.pvs-ctrl button svg{width:2rem;height:2rem;display:block}
+.pvs-ctrl button:focus-visible{outline:.2rem solid #fff;outline-offset:-.4rem}
+.pvs-ctrl .i-play,.pvs-ctrl .i-sound{display:none}
+.pvs-media.is-paused .i-pause{display:none} .pvs-media.is-paused .i-play{display:block}
+.pvs-media.is-sound .i-muted{display:none} .pvs-media.is-sound .i-sound{display:block}
+.pvs-ctrl--corner{top:0;right:0;border-left:.2rem solid #fff;border-bottom:.2rem solid #fff}
+.pvs-ctrl--corner button+button{border-right:.1rem solid #fff}
+.pvs-ctrl--box{border:.1rem solid #fff}
+.pvs-ctrl--box button+button{border-right:.1rem solid #fff}
+
+
+/* D – the site's "סרטונים" block (ss-videos, sealingseason pages): title 4.8/3.6/3.2, 2 equal columns,
+   item border-left, padding-bottom 3.2; play 42px red square r1 + outlined triangle; caption 24/900 #333032, padding 2.4/3.6/0 */
+.pvs--d .pvs-h{padding:4.8rem 3.6rem 3.2rem}
+.pvs--d .pvs-grid2{display:grid;grid-template-columns:1fr 1fr}
+.pvs--d .pvs-item{border-left:.1rem solid var(--red-30,#f4b2c1);padding-bottom:3.2rem}
+.pvs--d .pvs-trigger{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:#1f2227;overflow:hidden}
+.pvs--d .pvs-trigger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pvs--d .pvs-btn{position:absolute;top:50%;left:50%;width:4.2rem;height:4.2rem;transform:translate(-50%,-50%);background:#db0032 center/1.5rem 1.7rem no-repeat;border-radius:.1rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' fill='none'%3E%3Cpath d='M2 2.2v12.6L12.6 8.5z' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pvs--d .pvs-cap{font-family:Simpler,sans-serif;font-weight:900;font-size:2.4rem;line-height:1;color:var(--black-main,#333032);padding:2.4rem 3.6rem 0;margin:0}
+
+/* site video-modal replica: overlay grey 80%, player 1280x720, close = 32px dark circle + white X */
+.pvs-modal{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;background:rgba(128,128,128,.8);opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s .25s}
+.pvs-modal.is-open{opacity:1;visibility:visible;transition:opacity .25s ease}
+.pvs-modal .pvs-box{position:relative;width:min(128rem,92vw);aspect-ratio:16/9;background:#000}
+.pvs-modal .pvs-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.pvs-close{position:absolute;top:-5rem;right:0;width:3.2rem;height:3.2rem;padding:0;border:0;background:none;cursor:pointer}
+.pvs-close svg{width:100%;height:100%;display:block}
+
+/* mobile – same side padding as the site's mobile sections (3.6rem) */
+@media (width <= 768px){
+  .pvs-h{font-size:3rem}
+  .pvs-grid .d-only,.pvs-cell.d-only{display:none}
+  .pvs--d .pvs-grid2{grid-template-columns:1fr}
+  .pvs--d .pvs-item{border-left:0}
+  .pvs--d .pvs-item--empty{display:none}
+  .pvs-ctrl--corner{border-left-width:.1rem;border-bottom-width:.1rem}
+}
+@media (width > 768px){ .pvs-grid .m-only{display:none} }
+
+/* demo switcher (not part of the design) */
+.pv-switch{position:fixed;bottom:2.4rem;left:50%;transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:.8rem;background:#1f2227;color:#fff;
+  padding:.8rem;border-radius:.8rem;box-shadow:0 15px 40px #0000001f;font-family:Simpler,sans-serif;direction:rtl}
+.pv-switch button{border:0;background:transparent;color:#fff;font:inherit;font-weight:700;font-size:1.5rem;padding:.8rem 1.4rem;border-radius:.4rem;cursor:pointer}
+.pv-switch button[aria-pressed="true"]{background:var(--red-main,#db0032)}
+.pv-switch .pv-desc{font-size:1.4rem;opacity:.8;padding:0 1.2rem;max-width:46rem;line-height:1.3}
+.pv-switch .pv-go{background:#ffffff1a}
+@media (width <= 768px){.pv-switch .pv-desc{display:none}}
+
+/* E – D's block, video across the whole frame (both columns) */
+body[data-pv="e"] .pvs--e{display:block}
+.pvs--e .pvs-h{padding:4.8rem 3.6rem 3.2rem}
+.pvs--e .pvs-trigger{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:#1f2227;overflow:hidden}
+.pvs--e .pvs-trigger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pvs--e .pvs-btn{position:absolute;top:50%;left:50%;width:4.2rem;height:4.2rem;transform:translate(-50%,-50%);background:#db0032 center/1.5rem 1.7rem no-repeat;border-radius:.1rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' fill='none'%3E%3Cpath d='M2 2.2v12.6L12.6 8.5z' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pvs--e .pvs-cap{font-family:Simpler,sans-serif;font-weight:900;font-size:2.4rem;line-height:1;color:var(--black-main,#333032);padding:2.4rem 3.6rem 3.2rem;margin:0}
+@media (width <= 768px){ .pvs--e .pvs-cap{font-size:2rem} }
+
+/* one text only (title) – no caption: keep the story rhythm under the video */
+.pvs--d .pvs-item{padding-bottom:7.7rem}
+.pvs--e .pvs-inner{padding-bottom:7.7rem}
+@media (width <= 768px){ .pvs--d .pvs-item,.pvs--e .pvs-inner{padding-bottom:7.2rem} }
+
+/* G / H – no title: the video is part of the "הסיפור שלנו / בונים עתיד ירוק" section itself.
+   It is one more .story-section row (same frame lines, same 3.3rem right padding), click plays in place.
+   G = in the text column (same column as the paragraphs). H = across the whole frame. */
+.pvs-story{display:none!important}
+body[data-pv="g"] .pvs-story--g, body[data-pv="h"] .pvs-story--h{display:block!important}
+.pvs-story .pvs-st{padding:0 3.3rem 7.7rem 0}
+.pvs-story--g .pvs-st{display:flex;justify-content:flex-end}
+.pvs-story--g .pvs-st > .pvs-vwrap{width:68.4rem;flex:none}
+.pvs-inl{position:relative;aspect-ratio:16/9;background:#1f2227;overflow:hidden}
+.pvs-inl .pvs-trigger{position:absolute;inset:0;display:block;width:100%;height:100%;padding:0;border:0;cursor:pointer;background:none}
+.pvs-inl .pvs-trigger img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pvs-inl .pvs-btn{position:absolute;top:50%;left:50%;width:4.2rem;height:4.2rem;transform:translate(-50%,-50%);background:#db0032 center/1.5rem 1.7rem no-repeat;border-radius:.1rem;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' fill='none'%3E%3Cpath d='M2 2.2v12.6L12.6 8.5z' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.pvs-inl iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2}
+.pvs-story--h .pvs-inl{border-top:.1rem solid var(--red-30,#f4b2c1)}
+@media (width > 768px){ .pvs-story--h .pvs-st{padding:0 0 7.7rem} }
+@media (width <= 768px){
+  .pvs-story .pvs-st,.pvs-story--h .pvs-st{padding:0;margin:0 -3.6rem}
+  .pvs-story--g .pvs-st > .pvs-vwrap{width:100%}
+}
+
+/* play button = the site's hero video button (about-hero .pause-button-container): top-right corner of the video,
+   2px white lines left + bottom, the site's play-icon.svg (20x20 white) */
+.pvs--d .pvs-trigger .pvs-btn,.pvs--e .pvs-trigger .pvs-btn,.pvs-inl .pvs-trigger .pvs-btn{
+  top:0;right:0;left:auto;transform:none;width:2.4rem;height:2.4rem;border-radius:0;
+  background:transparent center/2rem 2rem no-repeat;border-left:.2rem solid #fff;border-bottom:.2rem solid #fff;box-sizing:content-box;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none'%3E%3Cpath d='M8 7.24536V12.7529C8.00082 12.7968 8.01321 12.8398 8.03592 12.8774C8.05863 12.915 8.09087 12.946 8.12937 12.9672C8.16788 12.9884 8.21129 12.9991 8.25524 12.9982C8.29919 12.9972 8.34211 12.9847 8.37969 12.9619L12.8822 10.2082C12.9182 10.1864 12.9479 10.1557 12.9685 10.1191C12.9892 10.0825 13 10.0411 13 9.99911C13 9.95707 12.9892 9.91574 12.9685 9.87911C12.9479 9.84249 12.9182 9.81181 12.8822 9.79004L8.37969 7.03629C8.34211 7.01348 8.29919 7.00098 8.25524 7.00006C8.21129 6.99913 8.16788 7.0098 8.12937 7.031C8.09087 7.0522 8.05863 7.08318 8.03592 7.12082C8.01321 7.15845 8.00082 7.20141 8 7.24536Z' fill='white'/%3E%3C/svg%3E")}
+@media (width <= 768px){ .pvs--d .pvs-trigger .pvs-btn,.pvs--e .pvs-trigger .pvs-btn,.pvs-inl .pvs-trigger .pvs-btn{border-left-width:.1rem;border-bottom-width:.1rem} }
+
+/* video starts stopped on its poster: corner play + mute (like the hero), click anywhere on the video plays / pauses */
+.pvs-media{cursor:pointer}
+.pvs-story--h .pvs-media{border-top:.1rem solid var(--red-30,#f4b2c1)}
+
+
+
+/* ---- play / mute button: 3 options that stay visible on any frame (switch "כפתור") ---- */
+.pvs-ctrl--below{display:none}
+/* red: the hero corner shape, filled with the site red (like the site's red play buttons) */
+body[data-btn="red"] .pvs-ctrl--corner{background:#db0032}
+/* white: the hero corner shape as a white cell (like the hero's white cells), icons in site black */
+body[data-btn="white"] .pvs-ctrl--corner{background:#fff;border-color:#fff}
+body[data-btn="white"] .pvs-ctrl--corner button+button{border-right-color:var(--red-30,#f4b2c1)}
+body[data-btn="white"] .pvs-ctrl--corner svg [fill="white"]{fill:#333032}
+body[data-btn="white"] .pvs-ctrl--corner svg [stroke="white"]{stroke:#333032}
+/* below: controls leave the video – a row under it, on the page's white, pink hairline boxes like the grid */
+body[data-btn="below"] .pvs-ctrl--corner{display:none}
+body[data-btn="below"] .pvs-ctrl--below{display:flex;position:static;gap:0;margin-top:1.6rem}
+.pvs-ctrl--below button{width:3.2rem;height:3.2rem;border:.1rem solid var(--red-30,#f4b2c1)}
+.pvs-ctrl--below button+button{border-right:0}
+.pvs-ctrl--below svg{width:2.4rem!important;height:2.4rem!important}
+.pvs-ctrl--below svg [fill="white"]{fill:#333032}
+.pvs-ctrl--below svg [stroke="white"]{stroke:#333032}
+.pvs-ctrl--below button:hover svg [fill="#333032"],.pvs-ctrl--below button:hover svg [fill="white"]{fill:#db0032}
+.pvs-media.is-paused + .pvs-ctrl--below .i-pause{display:none} .pvs-media.is-paused + .pvs-ctrl--below .i-play{display:block}
+.pvs-media.is-sound + .pvs-ctrl--below .i-muted{display:none} .pvs-media.is-sound + .pvs-ctrl--below .i-sound{display:block}
+@media (width <= 768px){ body[data-btn="below"] .pvs-ctrl--below{margin-inline:3.6rem} }
+/* switcher group */
+.pv-switch .pv-bgroup{display:flex;align-items:center;gap:.4rem;padding-inline:.8rem;border-inline:.1rem solid #ffffff33}
+.pv-switch .pv-lbl{font-size:1.3rem;opacity:.7;padding-inline:.4rem}
+body[data-pv="d"] .pv-bgroup, body[data-pv="e"] .pv-bgroup{display:none}
+
+/* H – the chosen content-video button: the site's video-card button ("סרטונים", ss-videos.css), centred; whole video clickable */
+.pvs-story--h .vx-pbtn{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.pvs-story--h .vx-pbtn:focus-visible{outline:.3rem solid #db0032;outline-offset:-.3rem}
+.pvs-story--h .vx-pb{position:absolute;top:50%;left:50%;width:4.2rem;height:4.2rem;transform:translate(-50%,-50%);border-radius:.1rem;
+  background:#db0032 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' fill='none'%3E%3Cpath d='M2 2.2v12.6L12.6 8.5z' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 55% 50%/1.5rem no-repeat}
+.pvs-story--h .vx-pbtn:hover .vx-pb{background-color:#c2002c}
+.pvs-story--h iframe.pv-full{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:4;background:#000}
+.pvs-story--h .pvs-media.is-full .vx-pbtn{display:none}
+/* H – grid lines on the video's top and bottom edges, running the full screen width (the frame lines are its sides) */
+@media (width > 768px){
+  .about-us-story:has(.pvs-story--h){overflow-x:clip}
+  .pvs-story--h .pvs-vwrap{position:relative}
+  .pvs-story--h .pvs-vwrap::before,.pvs-story--h .pvs-vwrap::after{content:"";position:absolute;left:-100vw;right:-100vw;height:.1rem;background:var(--red-30,#f4b2c1);pointer-events:none;z-index:1}
+  .pvs-story--h .pvs-vwrap::before{top:-.1rem}
+  .pvs-story--h .pvs-vwrap::after{bottom:-.1rem}
+  .pvs-story--h .pvs-media{border-top:0}
+}
+/* the site's own iframe rules inside the story section shrink the player – pin it to the whole video frame */
+.pvs-story--h .pvs-media > iframe.pv-full{position:absolute!important;inset:0!important;top:0!important;left:0!important;right:auto!important;bottom:auto!important;
+  width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;transform:none!important;margin:0!important}
+.pvs-story--h .pvs-media.is-full .pvs-poster{visibility:hidden}
+
+/* the preloaded player is invisible on top of the cover until it plays */
+.pvs-story--h .pvs-media:not(.is-full) > iframe.pv-full{opacity:0;cursor:pointer}
+/* About H – mobile (Gal): a grid line on the video's top and bottom edges, full width, drawn above the video */
+@media (width <= 768px){
+  .pvs-story--h .pvs-vwrap{position:relative}
+  .pvs-story--h .pvs-vwrap::before,.pvs-story--h .pvs-vwrap::after{content:"";position:absolute;left:0;right:0;height:.1rem;background:var(--red-30,#f4b2c1);pointer-events:none;z-index:6}
+  .pvs-story--h .pvs-vwrap::before{top:0}
+  .pvs-story--h .pvs-vwrap::after{bottom:0}
+  .pvs-story--h .pvs-media{border-top:0}
+}
+/* About H – mobile (Gal: too much space above the video): only the site's own section gap (7.2rem) between the text and the video, no extra padding on top */
+@media (width <= 768px){ .story-section.pvs-story--h{padding-top:0!important} }

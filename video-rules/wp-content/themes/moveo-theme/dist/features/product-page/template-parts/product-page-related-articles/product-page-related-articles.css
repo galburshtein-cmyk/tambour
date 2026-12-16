@@ -1,0 +1,110 @@
+.product-page-related-articles {
+  position: relative;
+}
+.product-page-related-articles::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 100vw;
+  height: 100%;
+  background-color: var(--gray-main);
+  transform: translateX(-50%);
+  z-index: -1;
+}
+.product-page-related-articles {
+  padding-bottom: 4rem !important;
+  padding-top: 7.2rem !important;
+}
+@media (width > 768px) {
+  .product-page-related-articles {
+    padding-bottom: 8rem !important;
+    padding-top: 12rem !important;
+  }
+}
+.product-page-related-articles .related-articles-header {
+  padding-right: 3.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.4rem;
+}
+@media (width > 768px) {
+  .product-page-related-articles .related-articles-header {
+    margin-bottom: 2.9rem;
+  }
+}
+.product-page-related-articles .related-articles-header .title {
+  margin: 0;
+  padding: 0;
+}
+.product-page-related-articles .blog-list {
+  display: grid;
+}
+@media (width > 768px) {
+  .product-page-related-articles .blog-list {
+    gap: 2.8rem;
+  }
+}
+.product-page-related-articles .blog-list .blog-preview .border.top,
+.product-page-related-articles .blog-list .blog-preview .border.bottom {
+  width: 100vw !important;
+  left: 50% !important;
+  transform: translateX(-50%);
+  right: auto;
+}
+.product-page-related-articles .related-articles-btn-desktop {
+  display: flex;
+  justify-content: flex-end;
+  padding-right: 3.6rem;
+  padding-left: 2rem;
+  margin-top: 3rem;
+  margin-bottom: 3rem;
+}
+.product-page-related-articles .blog-swiper-container {
+  width: 100%;
+  overflow: hidden;
+}
+.product-page-related-articles .blog-swiper-container .swiper-wrapper {
+  display: flex;
+}
+.product-page-related-articles .blog-swiper-container .swiper-slide {
+  flex-shrink: 0;
+  width: 100%;
+}
+.product-page-related-articles .blog-swiper-container .swiper-slide .blog-preview {
+  margin: 0;
+  padding: 0;
+}
+.product-page-related-articles .pagination-container {
+  display: flex;
+  height: 0.3rem;
+  gap: 1.1rem;
+  align-items: flex-end;
+  margin: 2.7rem 0 3.8rem;
+  padding-right: 3.6rem;
+}
+.product-page-related-articles .pagination-container .btn-tab {
+  height: 0.1rem;
+  width: 1.6rem;
+  background-color: var(--red-30);
+  transition: 0.3s ease;
+}
+.product-page-related-articles .pagination-container .btn-tab.active-tab {
+  background-color: var(--red-main);
+  height: 0.3rem;
+}
+
+@media (width <= 768px) {
+  .main-layout-mobile {
+    display: grid;
+    grid-template-columns: var(--main-layout);
+    padding: 0 var(--main-layout-padding);
+  }
+}
+@media (width > 768px) {
+  .main-layout-mobile {
+    width: 100%;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,42 @@
+/* Play button (Gal, 2026-12-13): the whole video a little darker; the button is ONLY a white outline –
+   a round white ring and a white outlined triangle, no fill. Hover: the video gets a bit darker. Loaded by every demo page (also About). */
+html[data-pb] .vx-pbtn{background:rgba(0,0,0,.25);transition:background-color .2s}
+html[data-pb] .vr-trigger::before,html[data-pb] .vx-mint-c-btn::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25);z-index:1;pointer-events:none;transition:background-color .2s}
+html[data-pb] .vr-trigger .vx-pb,html[data-pb] .vx-mint-c-btn .vx-pb{z-index:2}
+html[data-pb] .vp-box:has(.vp-pb--site)::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.25)}
+html[data-pb] .vx-pbtn:hover,html[data-pb] .vr-trigger:hover::before,html[data-pb] .vx-mint-c-btn:hover::before{background-color:rgba(0,0,0,.4)}
+html[data-pb] .vx-pb,html[data-pb] .vp-pb--site,html[data-pb] .vx-pbtn:hover .vx-pb,html[data-pb] .vr-trigger:hover .vx-pb,html[data-pb] .vx-mint-c-btn:hover .vx-pb{position:absolute;top:50%;left:50%;bottom:auto;right:auto;width:5.6rem;height:5.6rem;border:0;border-radius:50%;
+  transform:translate(-50%,-50%);background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' fill='none'%3E%3Cpath d='M2 2.2v12.6L12.6 8.5z' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 55% 50%/1.8rem no-repeat;box-shadow:inset 0 0 0 .15rem #fff}
+html[data-pb] .vx-pb svg,html[data-pb] .vp-pb--site svg{display:none}
+@media (width <= 768px){ html[data-pb] .vx-pb,html[data-pb] .vp-pb--site{width:4.8rem;height:4.8rem;background-size:1.5rem} }
+
+/* every video sits in its own cell: a pink grid line on all 4 edges, drawn ABOVE the cover and the player so it never disappears (desktop) */
+@media (width > 768px){ html[data-pb] .pvs-media::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 .1rem var(--red-30,#f4b2c1);pointer-events:none;z-index:8} }
+
+/* cover treatment switch (html[data-fx]): blur = a strong blur over the whole cover (like the site's blurred cards), dark = 25% black */
+html[data-fx="blur"] .vx-pbtn,html[data-fx="blur"] .vr-trigger::before,html[data-fx="blur"] .vx-mint-c-btn::before,html[data-fx="blur"] .vp-box:has(.vp-pb--site)::before{
+  background:rgba(51,48,50,.12);-webkit-backdrop-filter:blur(2rem);backdrop-filter:blur(2rem)}
+html[data-fx="blur"] .vx-pbtn:hover,html[data-fx="blur"] .vr-trigger:hover::before,html[data-fx="blur"] .vx-mint-c-btn:hover::before{background:rgba(51,48,50,.25)}
+
+/* the grid-lines layer (vx.js / vx-pb.js) + the old per-video line pseudo-elements switched off (the layer draws them now) */
+.vx-grid{position:absolute;top:0;left:0;overflow:hidden;pointer-events:none;z-index:20}
+.vx-grid i{position:absolute;display:block;background:var(--red-30,#f4b2c1)}
+@media (width > 768px){
+  html[data-pb] .pvs-media::after{content:none}
+  .vr-one::before,.vr-one::after,.vx-moodband .vx-mood-in::before,.vx-moodband .vx-mood-in::after,
+  .vx-mintsec-v::before,.vx-mintsec-v::after,.pvs-story--h .pvs-vwrap::before,.pvs-story--h .pvs-vwrap::after{content:none!important}
+}
+
+@media (width > 768px){ .vx-gap-hidden{visibility:hidden!important} }
+
+/* cover (Gal, 2026-12-13): darker at rest so the white outline button reads on any picture; LIGHTER on hover */
+html[data-pb] .vx-pbtn,html[data-pb] .vr-trigger::before,html[data-pb] .vx-mint-c-btn::before,html[data-pb] .vp-box:has(.vp-pb--site)::before{background-color:rgba(0,0,0,.45)}
+html[data-pb] .pvs-media:not(.is-full):hover .vx-pbtn,html[data-pb] .vx-pbtn:hover,html[data-pb] .vr-trigger:hover::before,html[data-pb] .vx-mint-c-btn:hover::before{background-color:rgba(0,0,0,.25)}
+/* the site gives images in article columns a side margin – a video cover always fills its frame exactly */
+.pvs-media > .pvs-poster{margin:0!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important}
+/* Vimeo's own player must take the mouse: the click that starts it (with sound), hover for its controls bar, click to pause */
+.pvs-media > iframe.vx-full,.pvs-media > iframe.pv-full{pointer-events:auto!important}
+/* hover (Gal 2026-12-13): the cover gets lighter and the darkness moves INTO the button – it fills dark, so the white outline stands out */
+html[data-pb] .pvs-media:not(.is-full):hover .vx-pb,html[data-pb] .vx-pbtn:hover .vx-pb,html[data-pb] .vr-trigger:hover .vx-pb,html[data-pb] .vx-mint-c-btn:hover .vx-pb,
+html[data-pb] .vp-box:hover .vp-pb--site{background-color:rgba(0,0,0,.45)!important;transition:background-color .2s}
+html[data-pb] .vx-pb,html[data-pb] .vp-pb--site{transition:background-color .2s}

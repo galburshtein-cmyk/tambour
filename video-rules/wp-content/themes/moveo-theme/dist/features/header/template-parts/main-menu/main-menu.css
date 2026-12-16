@@ -1,0 +1,126 @@
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+.main-menu {
+  flex-grow: 1;
+}
+.main-menu .main-menu-container {
+  padding: 0 3.3rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+.main-menu .main-menu-container .logo-link {
+  display: inline-flex;
+  width: -moz-fit-content;
+  width: fit-content;
+  color: var(--red-main);
+  padding: 0.8rem 0;
+  width: 14.05rem;
+  height: 3.2rem;
+}
+.main-menu .main-menu-container .logo-link svg {
+  height: 2.2rem;
+  width: auto;
+}
+.main-menu .main-menu-container .main-menu-tabs {
+  display: flex;
+  height: 100%;
+  width: 64rem;
+  justify-content: space-between;
+}
+[lang=en] .main-menu .main-menu-container .main-menu-tabs {
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 2rem;
+}
+.main-menu .main-menu-container .main-menu-tabs .btn-menu-tab,
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link {
+  padding: 0 1rem;
+  font-size: 1.6rem;
+  position: relative;
+  font-weight: 600;
+  text-decoration: none;
+}
+.main-menu .main-menu-container .main-menu-tabs .btn-menu-tab:focus-visible,
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link:focus-visible {
+  outline: 2px solid var(--red-main);
+  outline-offset: 2px;
+}
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link {
+  display: inline-flex;
+  align-items: center;
+  color: var(--black) !important; /* override global/header link styles */
+}
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link:hover {
+  color: var(--red-main) !important;
+  font-weight: 900;
+}
+.main-menu .main-menu-container .main-menu-tabs .btn-menu-tab::after,
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link::after {
+  top: unset;
+  right: 50%;
+  translate: 50%;
+}
+.main-menu .main-menu-container .main-menu-tabs .btn-menu-tab::before,
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link::before {
+  content: "";
+  height: 3px;
+  position: absolute;
+  width: 100%;
+  max-width: 0px;
+  bottom: 0;
+  right: 0;
+  background-color: var(--red-main);
+  transition: 0.3s ease;
+}
+.main-menu .main-menu-container .main-menu-tabs .btn-menu-tab:hover::before, .main-menu .main-menu-container .main-menu-tabs .btn-menu-tab.active::before,
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link:hover::before,
+.main-menu .main-menu-container .main-menu-tabs .main-menu-tab-link.active::before {
+  max-width: 100%;
+}
+.main-menu .main-menu-container .btn-header-cta {
+  justify-self: end;
+}
+
+.menu-part-container {
+  position: fixed;
+  top: var(--header-height);
+  left: 0;
+  width: 100%;
+  background-color: var(--white-main);
+  overflow: hidden;
+  animation: vanish 0s forwards;
+  opacity: 0;
+}
+.menu-part-container:not(.active):not(.close) {
+  display: none;
+}
+.menu-part-container.active {
+  animation: appear 0.3s ease forwards;
+  z-index: 999;
+}
+.menu-part-container.close {
+  animation: vanish 0.3s ease forwards;
+}
+.menu-part-container::before, .menu-part-container::after {
+  content: "";
+  height: 1px;
+  width: 100%;
+  background-color: var(--red-30);
+  position: absolute;
+  left: 0;
+  z-index: 1;
+}
+.menu-part-container::before {
+  top: 9rem;
+}
+.menu-part-container::after {
+  top: 54.9rem;
+}

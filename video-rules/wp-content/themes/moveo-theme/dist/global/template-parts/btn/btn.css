@@ -1,0 +1,195 @@
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+  border: none;
+  transition: 0.1s ease;
+  cursor: pointer;
+  padding: 0;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.btn .btn-text {
+  font-size: 1.8rem;
+  line-height: 120%;
+  transition: 0.1s ease;
+  font-weight: 700;
+}
+.btn .icon-container {
+  height: 2.4rem;
+  width: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--red-main);
+}
+.btn .icon-container.black {
+  color: var(--black-main);
+}
+.btn.primary {
+  height: 5.2rem;
+  padding-inline-start: 1.8rem;
+  padding-inline-end: 1.2rem;
+  align-items: center;
+  border-radius: 4px;
+  background-color: var(--red-main);
+  color: var(--white-main);
+  gap: 0.4rem;
+}
+.btn.primary .icon-container {
+  margin: 0.4rem;
+  color: var(--white-main);
+}
+.btn.primary:hover {
+  background-color: var(--red-100);
+}
+.btn.primary-black {
+  height: 5.2rem;
+  padding-inline-start: 2rem;
+  padding-inline-end: 2rem;
+  align-items: center;
+  border-radius: 4px;
+  background-color: var(--black-main);
+  color: var(--white-main);
+  gap: 0.4rem;
+}
+.btn.primary-black .btn-text {
+  font-size: 1.6rem;
+  line-height: 120%;
+  font-weight: 400;
+}
+.btn.primary-black .icon-container {
+  margin: 0.4rem;
+  color: var(--white-main);
+}
+.btn.primary-black:hover {
+  background-color: var(--black-main);
+  opacity: 0.9;
+}
+.btn.secondary {
+  height: 2.4rem;
+  background-color: transparent;
+}
+.btn.secondary .text-container {
+  display: inline-flex;
+  justify-content: flex-start;
+  padding-inline-end: 1rem;
+}
+.btn.secondary .btn-text {
+  color: var(--black-main);
+}
+.btn.fourth {
+  height: 5.2rem;
+  background-color: transparent;
+}
+@media (width <= 768px) {
+  .btn.fourth {
+    border-radius: 4px;
+    border: 1px solid var(--red-30);
+    padding: 0 1.5rem;
+  }
+}
+@media (width > 768px) {
+  .btn.fourth {
+    height: 2.4rem;
+  }
+}
+.btn.fourth .text-container {
+  display: inline-flex;
+  justify-content: flex-start;
+  padding-inline-end: 1rem;
+}
+.btn.fourth .btn-text {
+  color: var(--red-main);
+}
+@media (width > 768px) {
+  .btn.fourth .btn-text {
+    color: var(--black-main);
+  }
+}
+.btn.fourth .icon-container {
+  color: var(--red-main);
+}
+@media (width <= 768px) {
+  .btn.full {
+    width: 100%;
+    justify-content: center;
+  }
+}
+.btn.red .btn-text::after {
+  color: var(--red-main);
+}
+.btn.download {
+  flex-direction: row;
+  gap: 0.8rem;
+}
+.btn.download .download-icon {
+  order: -1;
+  height: 2.4rem;
+  width: 2.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.btn.download .download-icon svg {
+  width: 100%;
+  height: 100%;
+}
+.btn.download .download-icon svg path, .btn.download .download-icon svg line, .btn.download .download-icon svg polyline, .btn.download .download-icon svg circle, .btn.download .download-icon svg rect {
+  stroke: var(--red-main);
+}
+.btn.download .text-container {
+  padding-inline-end: 0;
+  padding-inline-start: 0;
+}
+.btn.neighboring-colors {
+  height: 2.4rem;
+  background-color: transparent;
+  align-items: center;
+  display: flex;
+}
+.btn.neighboring-colors .text-container {
+  display: inline-flex;
+  justify-content: flex-start;
+  padding-inline-end: 0.4rem;
+}
+@media (width > 768px) {
+  .btn.neighboring-colors .text-container {
+    padding-inline-end: 0.8rem;
+  }
+}
+.btn.neighboring-colors .btn-text {
+  color: var(--black-main);
+}
+.btn.neighboring-colors .icon-container {
+  color: var(--black-main);
+}
+@media (width <= 768px) {
+  .btn.neighboring-colors.light-text .btn-text {
+    color: var(--white-main) !important;
+  }
+  .btn.neighboring-colors.light-text .icon-container {
+    color: var(--white-main) !important;
+  }
+  .btn.neighboring-colors.light-text .icon-container svg {
+    filter: brightness(0) invert(1);
+  }
+  .btn.neighboring-colors.dark-text .btn-text {
+    color: var(--black-main) !important;
+  }
+  .btn.neighboring-colors.dark-text .icon-container {
+    color: var(--black-main) !important;
+  }
+  .btn.neighboring-colors.dark-text .icon-container svg {
+    filter: none;
+  }
+}

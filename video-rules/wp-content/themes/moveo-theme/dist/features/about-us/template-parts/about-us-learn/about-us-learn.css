@@ -1,0 +1,675 @@
+@charset "UTF-8";
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+.main-layout-desktop:has(.about-us-learn) {
+  border-top: 1px solid var(--red-10);
+}
+:lang(en) .main-layout-desktop:has(.about-us-learn) {
+  display: none;
+}
+
+.about-us-learn {
+  padding: 6.4rem 2.8rem;
+  background-color: var(--white-main);
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+@media (width > 768px) {
+  .about-us-learn {
+    padding: 4.5rem 0;
+  }
+}
+.about-us-learn .learn-content {
+  position: relative;
+  transition: all 0.3s ease;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+.about-us-learn .learn-content.show-result {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+}
+.about-us-learn .learn-content.expanded .learn-content-text {
+  margin-bottom: 2.4rem;
+}
+.about-us-learn .learn-content .learn-form-close {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.8rem;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-bottom: 2.4rem;
+  transition: 0.1s ease;
+  opacity: 0;
+}
+.about-us-learn .learn-content .learn-form-close.visible {
+  display: flex;
+  opacity: 1;
+}
+.about-us-learn .learn-content .learn-form-close:hover {
+  opacity: 0.7;
+}
+.about-us-learn .learn-content .learn-form-close svg {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+.about-us-learn .learn-content .learn-form-close svg path {
+  stroke: var(--black-main, #1F2227);
+}
+.about-us-learn .learn-content.expanded .learn-form-close {
+  display: flex;
+  opacity: 1;
+}
+.about-us-learn .learn-content .learn-content-text h2 {
+  color: var(--red-main, #DB0032);
+  font-family: Simpler;
+  font-size: 3rem;
+  font-weight: 900;
+  line-height: 110%;
+  margin-bottom: 2.4rem;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-content-text h2 {
+    margin-bottom: 1.2rem;
+    font-size: 3.5rem;
+  }
+}
+.about-us-learn .learn-content .learn-content-text p {
+  color: var(--black-main, #333032);
+  font-family: Simpler;
+  font-size: 1.7rem;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 130%;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-content-text p {
+    font-size: 1.8rem;
+  }
+}
+.about-us-learn .learn-content .learn-content-button {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 2.4rem;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-content-button {
+    justify-content: flex-end;
+    flex-shrink: 0;
+    align-self: flex-end;
+  }
+}
+.about-us-learn .learn-content .learn-content-button .join-button {
+  display: inline-flex;
+  align-items: center;
+  height: 5.2rem;
+  padding-inline-start: 1.8rem;
+  padding-inline-end: 1.2rem;
+  border-radius: 4px;
+  background-color: var(--red-main);
+  color: var(--white-main);
+  gap: 0.4rem;
+  font-family: Simpler;
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: 0.1s ease;
+  text-transform: uppercase;
+}
+.about-us-learn .learn-content .learn-content-button .join-button:disabled, .about-us-learn .learn-content .learn-content-button .join-button.loading {
+  opacity: 0.6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+.about-us-learn .learn-content .learn-content-button .join-button .join-button-text {
+  order: 1;
+}
+.about-us-learn .learn-content .learn-content-button .join-button .join-button-icon {
+  order: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0.4rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  color: var(--white-main);
+}
+.about-us-learn .learn-content .learn-content-button .join-button .join-button-icon img {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+}
+.about-us-learn .learn-content .learn-content-button .join-button:hover {
+  background-color: var(--red-100);
+}
+.about-us-learn .learn-content .learn-form-success,
+.about-us-learn .learn-content .learn-form-failure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-top: 1.6rem;
+  padding: 2.4rem 0;
+  gap: 1.2rem;
+  text-align: center;
+  width: 100%;
+  height: 36rem;
+  background: #F8F8F8;
+  box-sizing: border-box;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-form-success,
+  .about-us-learn .learn-content .learn-form-failure {
+    width: 100%;
+    height: 32rem;
+  }
+}
+.about-us-learn .learn-content .learn-form-success.is-hidden,
+.about-us-learn .learn-content .learn-form-failure.is-hidden {
+  display: none !important;
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-icon,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-icon {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-icon svg,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-icon svg {
+  width: 4rem;
+  height: 4rem;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-icon--failure,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-icon--failure {
+  color: var(--red-main, #DB0032);
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-icon--failure .learn-form-failure-icon-circle,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-icon--failure .learn-form-failure-icon-circle {
+  fill: none;
+  stroke: currentColor;
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-text,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  max-width: 30.6rem;
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-title,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-title {
+  font-family: Simpler, sans-serif;
+  font-size: 2.2rem;
+  font-weight: 900;
+  line-height: 2.8rem;
+  color: var(--black-main, #333032);
+  margin: 0;
+}
+.about-us-learn .learn-content .learn-form-success .learn-form-result-message,
+.about-us-learn .learn-content .learn-form-failure .learn-form-result-message {
+  font-family: Simpler, sans-serif;
+  font-size: 1.7rem;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--black-main, #333032);
+  margin: 0;
+}
+.about-us-learn .learn-content .learn-form-failure {
+  gap: 1.6rem;
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-try-again {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 0.8rem;
+  padding: 1.4rem 2.4rem;
+  background-color: var(--red-main, #DB0032);
+  color: var(--white-main);
+  border: none;
+  border-radius: 4px;
+  font-family: Simpler, sans-serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.1s ease;
+  text-transform: uppercase;
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-try-again .learn-form-try-again-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-try-again .learn-form-try-again-icon svg {
+  width: 100%;
+  height: 100%;
+  filter: brightness(0) invert(1);
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-try-again:hover {
+  background-color: var(--red-100);
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-failure-footer {
+  margin: 1.6rem 0 0;
+  font-family: Simpler, sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--grey-30, #5C595B);
+  text-align: center;
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-failure-footer a.learn-form-failure-register-link {
+  color: var(--red-main, #DB0032);
+  text-decoration: none;
+  font-weight: 600;
+}
+.about-us-learn .learn-content .learn-form-failure .learn-form-failure-footer a.learn-form-failure-register-link:hover {
+  text-decoration: underline;
+}
+.about-us-learn .learn-content .learn-form-container {
+  margin-top: 1.6rem;
+  position: relative;
+  animation: slideDown 0.3s ease ease-out;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form-loading {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(255, 255, 255, 0.92);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.6rem;
+  z-index: 10;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form-loading.is-hidden {
+  display: none !important;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form-loading-spinner {
+  width: 4rem;
+  height: 4rem;
+  border: 3px solid var(--red-30, rgba(219, 0, 50, 0.2));
+  border-top-color: var(--red-main, #DB0032);
+  border-radius: 50%;
+  animation: learn-form-spin 0.8s linear infinite;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form-loading-text {
+  font-family: Simpler, sans-serif;
+  font-size: 1.6rem;
+  color: var(--black-main, #333032);
+  margin: 0;
+}
+@keyframes learn-form-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.about-us-learn .learn-content .learn-form-container .learn-form-note {
+  font-family: Simpler;
+  font-size: 1.2rem;
+  font-weight: 400;
+  line-height: 130%;
+  color: var(--black-main, #333032);
+  margin-bottom: 2.4rem;
+  text-align: right;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-form-container .learn-form-note {
+    margin-bottom: 2.4rem;
+  }
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-error {
+  font-size: 1.2rem;
+  color: var(--red-main, #DB0032);
+  padding: 0.4rem 0 0;
+  margin-top: 0.4rem;
+  display: none;
+  text-align: right;
+  direction: rtl;
+  width: 100%;
+  line-height: 130%;
+  font-family: Simpler;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-error.visible {
+  display: block;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form input[aria-invalid=true]:not([type=checkbox]) {
+  border-bottom-color: var(--red-main, #DB0032) !important;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-select-trigger[aria-invalid=true] {
+  border-bottom-color: var(--red-main, #DB0032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form input[type=checkbox][aria-invalid=true] ~ label,
+.about-us-learn .learn-content .learn-form-container .learn-form input[type=checkbox][aria-invalid=true] ~ .learn-form-checkbox-label,
+.about-us-learn .learn-content .learn-form-container .learn-form input[type=checkbox][aria-invalid=true] ~ .auth-checkbox-label,
+.about-us-learn .learn-content .learn-form-container .learn-form input[type=checkbox][aria-invalid=true] ~ .learn-form-terms-label {
+  color: var(--red-main, #DB0032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 5rem 3.3rem;
+  margin-bottom: 2.4rem;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 5rem 3.3rem;
+    margin-bottom: 5.5rem;
+  }
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  justify-content: flex-end;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field label {
+  font-family: Simpler;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 130%;
+  color: var(--black-main, #333032);
+  text-transform: uppercase;
+  margin-bottom: 0.3rem;
+  text-align: right;
+  padding: 0.6rem 1.2rem 0.3rem;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text],
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email],
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel] {
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+  padding: 0.3rem 1.2rem 0.6rem;
+  font-family: Simpler;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 120%;
+  color: var(--black-main, #333032);
+  background: transparent;
+  text-align: right;
+  transition: 0.1s ease;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]:-webkit-autofill, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]:-webkit-autofill, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]:-webkit-autofill {
+  -webkit-text-fill-color: var(--black-main, #333032);
+  box-shadow: 0 0 0 1000px var(--gray-main, #f8f8f8) inset;
+  background-color: var(--gray-main, #f8f8f8);
+  caret-color: var(--black-main, #333032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]:-webkit-autofill, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]:-webkit-autofill:hover, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]:-webkit-autofill:focus, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]:autofill,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]:-webkit-autofill,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]:-webkit-autofill:hover,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]:-webkit-autofill:focus,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]:autofill,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]:-webkit-autofill,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]:-webkit-autofill:hover,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]:-webkit-autofill:focus,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]:autofill {
+  -webkit-text-fill-color: var(--black-main, #333032);
+  box-shadow: 0 0 0 1000px var(--gray-main, #f8f8f8) inset;
+  background-color: var(--gray-main, #f8f8f8);
+  caret-color: var(--black-main, #333032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]::-moz-placeholder, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]::-moz-placeholder, .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]::-moz-placeholder {
+  color: #b3b3b3;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]::placeholder,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]::placeholder,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]::placeholder {
+  color: #b3b3b3;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=text]:focus,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=email]:focus,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field input[type=tel]:focus {
+  outline: 2px solid var(--black-main, #333032);
+  outline-offset: 2px;
+  border-bottom-color: var(--black-main, #333032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.3rem 1.2rem 0.6rem 0;
+  border: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.6);
+  background: transparent;
+  font-family: Simpler;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 120%;
+  color: var(--black-main, #333032);
+  cursor: pointer;
+  direction: rtl;
+  box-sizing: border-box;
+  transition: border-bottom-color 0.2s ease;
+  text-align: right;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger:focus {
+  outline: 2px solid var(--black-main, #333032);
+  outline-offset: 2px;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger.error {
+  border-bottom-color: var(--red-main, #DB0032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger .learn-form-select-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  flex-shrink: 0;
+  margin-left: 1.2rem;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger .learn-form-select-icon svg {
+  width: 100%;
+  height: 100%;
+  transition: transform 0.2s ease;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger .learn-form-select-icon path {
+  fill: #1F2227;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger .learn-form-select-value {
+  flex: 1;
+  text-align: right;
+  color: var(--black-main, #333032);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger .learn-form-select-value.placeholder {
+  color: #b3b3b3;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-trigger[aria-expanded=true] .learn-form-select-icon svg {
+  transform: rotate(180deg);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: #f8f8f8;
+  box-shadow: 0px 4px 20px 0px rgba(0, 0, 0, 0.1);
+  border-radius: 0;
+  max-height: 19.3rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 1000;
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem 0;
+  margin-top: 0.1rem;
+  direction: rtl;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-dropdown.open {
+  display: flex;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-dropdown .learn-form-select-option {
+  padding: 0.5rem 1.2rem;
+  font-family: Simpler;
+  font-size: 1.6rem;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--black-main, #333032);
+  cursor: pointer;
+  text-align: right;
+  transition: background-color 0.2s ease;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-dropdown .learn-form-select-option:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-fields .learn-form-field .learn-form-select-wrapper .learn-form-select-dropdown .learn-form-select-option.selected {
+  font-weight: 700;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form {
+  /* Student checkbox (outside grid) – same look as terms */
+}
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox {
+  display: flex;
+  gap: 1.7rem;
+  align-items: flex-start;
+  flex: 1;
+  max-width: 100%;
+  margin-bottom: 1.7rem;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox,
+  .about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox {
+    max-width: 57.5rem;
+  }
+}
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox .learn-form-checkbox-input,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox .auth-checkbox-input,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox .learn-form-checkbox-input,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox .auth-checkbox-input {
+  width: 1.352rem;
+  height: 1.3rem;
+  border: 0.5px solid var(--black-main, #333032);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: 0.1s ease;
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 65%;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox .learn-form-checkbox-input:checked,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox .auth-checkbox-input:checked,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox .learn-form-checkbox-input:checked,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox .auth-checkbox-input:checked {
+  background-color: var(--red-main, #DB0032);
+  border-color: var(--red-main, #DB0032);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox .learn-form-checkbox-label,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-checkbox .auth-checkbox-label,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox .learn-form-checkbox-label,
+.about-us-learn .learn-content .learn-form-container .learn-form > .learn-form-field.learn-form-checkbox .auth-checkbox-label {
+  font-family: Simpler;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 130%;
+  color: var(--black-main, #333032);
+  text-align: right;
+  cursor: pointer;
+  padding: unset;
+  margin: 0;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.7rem;
+  align-items: flex-start;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+  }
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms {
+  display: flex;
+  gap: 1.7rem;
+  align-items: flex-start;
+  flex: 1;
+  max-width: 100%;
+}
+@media (width > 768px) {
+  .about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms {
+    max-width: 57.5rem;
+  }
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms input[type=checkbox],
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms .auth-checkbox-input {
+  width: 1.352rem;
+  height: 1.3rem;
+  border: 0.5px solid var(--black-main, #333032);
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: 0.1s ease;
+  -moz-appearance: none;
+       appearance: none;
+  -webkit-appearance: none;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 65%;
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms input[type=checkbox]:checked,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms .auth-checkbox-input:checked {
+  background-color: var(--red-main, #DB0032);
+  border-color: var(--red-main, #DB0032);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23000' d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z'/%3E%3C/svg%3E");
+}
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms .learn-form-terms-label,
+.about-us-learn .learn-content .learn-form-container .learn-form .learn-form-footer .learn-form-terms .auth-checkbox-label {
+  font-family: Simpler;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 130%;
+  color: var(--black-main, #333032);
+  text-align: right;
+  cursor: pointer;
+}

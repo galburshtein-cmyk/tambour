@@ -1,0 +1,1108 @@
+@import url(vx-pb.css?v=1797430193);
+/* Video rules demos – shared component + rules page. Loaded after /tambour/video-rules/demo/partners-video/pv.css
+   (pv.css gives .pvs-media / .pvs-ctrl / red corner button / .pvs-modal / .pvs-h / .pvs-hl). rem: html 10px (12px from ~1920px). */
+
+/* ---------- component ---------- */
+.pvs-media[data-ratio="9/16"]{aspect-ratio:9/16}
+.pvs-media iframe.vx-yt{position:absolute;inset:0;width:100%;height:100%;border:0;transform:none;pointer-events:auto;z-index:4}
+.pvs-media.is-yt .pvs-ctrl,.pvs-media.is-yt .pvs-poster{display:none}
+/* vertical = the site's blog vertical video size (blog-video-embed-trigger--vertical: 309 x 548) */
+.vx-v{width:30.9rem;flex:none}
+.vx-pair{display:flex;gap:0}
+.vx-pair > .pvs-media + .pvs-media{border-right:.1rem solid #fff}
+.vx-empty{display:grid;place-items:center;background:#e9e7e8;cursor:default}
+.vx-empty-t{font-family:Simpler,sans-serif;font-weight:700;font-size:1.6rem;color:#333032;text-align:center;padding:2rem;line-height:1.3}
+@media (width <= 768px){
+  /* vertical on mobile: one video = 70% of the screen, centered; a pair = swipe with a peek of the next */
+  .vx-v{width:70vw}
+  .vx-pair{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .vx-pair::-webkit-scrollbar{display:none}
+  .vx-pair > .pvs-media{scroll-snap-align:start}
+}
+
+/* ---------- demo bar (not part of the design) ---------- */
+.vx-bar{position:fixed;bottom:2.4rem;left:50%;transform:translateX(-50%);z-index:9999;width:min(118rem,calc(100vw - 4rem));background:#1f2227;color:#fff;
+  border-radius:.8rem;box-shadow:0 15px 40px #0000001f;font-family:Simpler,sans-serif;direction:rtl;padding:1rem 1.4rem;display:flex;flex-direction:column;gap:.8rem}
+.vx-bar-rule{font-size:1.4rem;line-height:1.35;opacity:.9}
+.vx-bar-rule b{color:#f4b2c1;font-weight:700}
+.vx-bar-links{display:flex;flex-wrap:wrap;gap:.4rem}
+.vx-bar-links a{color:#fff;text-decoration:none;font-size:1.3rem;font-weight:700;padding:.5rem 1rem;border-radius:.4rem;background:#ffffff14}
+.vx-bar-links a[aria-current]{background:#db0032}
+@media (width <= 768px){ .vx-bar-rule{display:none} .vx-bar{bottom:1.2rem;padding:.8rem} .vx-bar-links a{font-size:1.2rem;padding:.4rem .7rem} }
+
+/* ---------- rules page ---------- */
+.vr{border-bottom:.1rem solid var(--red-30,#f4b2c1)}
+.vr-inner{position:relative;min-width:0}
+@media (width > 768px){ .vr-inner{border-inline:.1rem solid var(--red-30,#f4b2c1)} }
+.vr-group{background:#333032;color:#fff;font-family:Simpler,sans-serif}
+.vr-group .vr-inner{padding:3.2rem 3.3rem;border-color:#ffffff33}
+.vr-group h2{margin:0;font-weight:900;font-size:3.5rem;line-height:1.1}
+.vr-group p{margin:.8rem 0 0;font-size:1.8rem;line-height:1.4;opacity:.85;max-width:80rem}
+.vr-intro{padding:7rem 3.3rem 5.6rem}
+.vr-h1{font-family:Simpler,sans-serif;font-weight:900;font-size:4.4rem;line-height:1.1;color:var(--red-main,#db0032);margin:0 0 2.4rem}
+.vr-lead{font-family:Simpler,sans-serif;font-size:2.4rem;line-height:1.2;color:#333032;max-width:84rem;margin:0 0 2.4rem}
+.vr-list{font-family:Simpler,sans-serif;font-size:1.8rem;line-height:1.5;color:#333032;margin:0;padding-inline-start:2rem;max-width:84rem}
+.vr-map{width:100%;border-collapse:collapse;font-family:Simpler,sans-serif;font-size:1.6rem;color:#333032;margin-top:4rem}
+.vr-map th,.vr-map td{border-top:.1rem solid var(--red-30,#f4b2c1);padding:1.2rem 1.6rem 1.2rem 0;text-align:right;vertical-align:top}
+.vr-map th{font-weight:900;color:var(--red-main,#db0032)}
+.vr-map a{color:var(--red-main,#db0032);font-weight:700}
+.vr-note{display:flex;flex-wrap:wrap;align-items:baseline;gap:.6rem 1.2rem;padding:1.4rem 3.3rem;background:#f8ccd6;font-family:Simpler,sans-serif;color:#333032}
+.vr-note b{font-weight:900;font-size:1.8rem;color:var(--red-main,#db0032)}
+.vr-note-t{font-weight:700;font-size:1.8rem}
+.vr-note-r{font-size:1.6rem;line-height:1.35;flex-basis:100%}
+.vr-head{display:flex;align-items:center;justify-content:space-between;padding:4.8rem 3.6rem 3.2rem}
+/* arrows = Figma Tambour-Dev 10777:75890: two separate 51x46 buttons, radius 4, 12px apart; red when the row can move that way, grey when it is at its end
+   (aria-disabled, set in vx.js). The svg is Figma's own export, pointing left = next; prev is the same one turned around */
+.vr-arrows{display:flex;gap:1.2rem;flex:none}
+.vr-arrow{width:5.1rem;height:4.6rem;padding:0;border:0;border-radius:.4rem;background:#fff url(arrow-on.svg) 0 0/100% 100% no-repeat;cursor:pointer;transform:rotate(180deg)}
+.vr-arrow--next{transform:none}
+.vr-arrow[aria-disabled="true"]{background-image:url(arrow-off.svg);cursor:default}
+/* story row (1 horizontal) – same columns as .story-content */
+.vr-story{display:flex;justify-content:space-between;gap:26.1rem;padding:7rem 3.3rem 5.6rem 0}
+.vr-story-h{width:24.7rem;flex:none}
+.vr-story-p{font-family:Simpler,sans-serif;font-size:2.4rem;line-height:1.2;color:#333032;margin:0;flex:1}
+.vr-one{padding-bottom:7.7rem}
+/* vertical rows */
+.vr-vrow{display:flex;justify-content:space-between;gap:6rem;padding:7rem 3.3rem 7.7rem}
+.vr-vrow .vr-story-h{width:24.7rem}
+.vr-vrow-text{flex:0 1 52rem;display:flex;flex-direction:column;gap:2.4rem;min-width:0}
+.vr-vset{display:flex;gap:0;padding:0 3.3rem 7.7rem}
+.vr-vset > .pvs-media + .pvs-media{border-right:.1rem solid #fff}
+.vr-vtrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:0 3.3rem 7.7rem}
+.vr-vtrack::-webkit-scrollbar{display:none}
+.vr-vtrack > .pvs-media{scroll-snap-align:start}
+.vr-vtrack > .pvs-media + .pvs-media{border-right:.1rem solid #fff}
+/* horizontal cards (2+) – the site's "סרטונים" block */
+.vr-grid{display:grid;grid-template-columns:repeat(var(--n),1fr)}
+.vr-card{border-left:.1rem solid var(--red-30,#f4b2c1);padding-bottom:3.2rem;min-width:0}
+.vr-grid--2 .vr-card:nth-child(2n),.vr-grid--3 .vr-card:nth-child(3n){border-left:0}
+.vr-grid--rows .vr-card{border-bottom:.1rem solid var(--red-30,#f4b2c1)}
+.vr-grid--rows.vr-grid--2 .vr-card:nth-last-child(-n+2),.vr-grid--rows.vr-grid--3 .vr-card:nth-last-child(-n+3){border-bottom:0}
+.vr-trigger{position:relative;display:block;width:100%;aspect-ratio:16/9;padding:0;border:0;cursor:pointer;background:#1f2227;overflow:hidden}
+.vr-trigger img,.vr-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vr-img{position:relative;aspect-ratio:16/9;background:#eee;overflow:hidden}
+.vr-play{position:absolute;top:0;right:0;width:2.4rem;height:2.4rem;display:grid;place-items:center;background:#db0032;border-left:.2rem solid #fff;border-bottom:.2rem solid #fff}
+.vr-play svg{width:2rem;height:2rem}
+.vr-cap{font-family:Simpler,sans-serif;font-weight:900;font-size:2.4rem;line-height:1.1;color:#333032;padding:2.4rem 3.6rem 0;margin:0}
+.vr-track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.vr-track::-webkit-scrollbar{display:none}
+.vr-track > .vr-card{flex:0 0 calc(100% / 3);scroll-snap-align:start}
+.vr-compare{display:grid;grid-template-columns:1fr 1fr}
+.vr-col{position:relative;border-left:.1rem solid var(--red-30,#f4b2c1)}
+.vr-col:last-child{border-left:0}
+.vr-col .vr-card{border-left:0}
+.vr-tag{position:absolute;top:1.2rem;left:1.2rem;z-index:3;background:#1f2227;color:#fff;font-family:Simpler,sans-serif;font-size:1.3rem;font-weight:700;padding:.4rem .8rem;border-radius:.4rem}
+.vr-mood{padding:0 0 7.7rem}
+.vr-mood .pvs-media{aspect-ratio:1225/480}
+@media (width <= 768px){
+  .vr-intro{padding:5.6rem 3.6rem 4rem}
+  .vr-h1{font-size:3.4rem} .vr-lead{font-size:2rem} .vr-list{font-size:1.6rem}
+  .vr-map{font-size:1.4rem}
+  .vr-map th:nth-child(3),.vr-map td:nth-child(3){display:none}
+  .vr-group .vr-inner{padding:2.4rem 3.6rem} .vr-group h2{font-size:3rem} .vr-group p{font-size:1.6rem}
+  .vr-note{padding:1.2rem 3.6rem}
+  .vr-head{padding:4rem 3.6rem 2.4rem}
+  .vr-story,.vr-vrow{flex-direction:column;gap:2.4rem;padding:5.6rem 3.6rem 4rem}
+  .vr-story-h,.vr-vrow .vr-story-h{width:auto}
+  .vr-one{padding-bottom:0}
+  .vr-vrow .vx-v{align-self:center}
+  .vr-vset,.vr-vtrack{overflow-x:auto;scroll-snap-type:x mandatory;padding:0 0 4rem}
+  .vr-vset > .pvs-media,.vr-vtrack > .pvs-media{width:70vw;flex:none;scroll-snap-align:start}
+  .vr-grid,.vr-compare{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .vr-grid > .vr-card,.vr-track > .vr-card,.vr-compare > .vr-col{flex:0 0 80vw;scroll-snap-align:start;border-bottom:0!important}
+  .vr-grid > .vr-card:last-child,.vr-compare > .vr-col:last-child{border-left:0}
+  .vr-cap{font-size:2rem;padding:1.6rem 2.4rem 0}
+  .vr-mood{padding:0}
+  .vr-mood .pvs-media{aspect-ratio:4/5}
+}
+
+/* ---------- page demos ---------- */
+/* careers: the existing 16:9 frame keeps its size, the bare Vimeo iframe becomes cover + corner play */
+.video-block__frame > .pvs-media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+/* product promo banner: the media box (612 x 548) holds two vertical videos */
+.vx-promo-pair{display:flex;width:100%;height:100%}
+.vx-promo-pair > .pvs-media{flex:1;min-width:0;height:100%;aspect-ratio:auto}
+.vx-promo-pair > .pvs-media + .pvs-media{border-right:.1rem solid #fff}
+/* blog: the vertical block becomes a pair in one row (site vertical size 309 x 548 each) */
+.vx-blog .vx-pair{padding:0}
+/* hue page: the technical-details image slot takes the vertical video at its own size (309 x 548), on the hue colour;
+   the row grows to the video's height instead of cropping it to the horizontal slot */
+.technical-details-image-wrapper:has(> .pvs-media){justify-content:center;align-items:center}
+.technical-details-image-wrapper > .pvs-media{width:30.9rem;height:auto;aspect-ratio:9/16;flex:none}
+@media (width <= 768px){ .technical-details-image-wrapper > .pvs-media{width:70vw} }
+/* collection mood band under the header – frame width, muted loop */
+.vx-moodband .vx-mood-in{position:relative}
+@media (width > 768px){ .vx-moodband .vx-mood-in{border-inline:.1rem solid var(--red-30,#f4b2c1)} }
+.vx-moodband .pvs-media{aspect-ratio:1225/480}
+@media (width <= 768px){ .vx-moodband .pvs-media{aspect-ratio:4/5} }
+@media (width <= 768px){
+  /* product promo on mobile: the box has no fixed height – each vertical video keeps its own size, swipe with a peek */
+  .vx-promo-pair{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .vx-promo-pair::-webkit-scrollbar{display:none}
+  .vx-promo-pair > .pvs-media{flex:none;width:70vw;height:auto;aspect-ratio:9/16;scroll-snap-align:start}
+}
+
+/* ---------- spacing between videos = the site's card grid (leading-blog .blog-list: gap 28px, each card framed by its own pink lines) ---------- */
+.vx-pair,.vr-vset,.vr-vtrack,.vx-promo-pair{gap:2.8rem}
+.vx-pair > .pvs-media + .pvs-media,.vr-vset > .pvs-media + .pvs-media,.vr-vtrack > .pvs-media + .pvs-media,.vx-promo-pair > .pvs-media + .pvs-media{border-right:0}
+.vr-grid,.vr-compare{column-gap:2.8rem}
+.vr-card,.vr-col{border-inline:.1rem solid var(--red-30,#f4b2c1)}
+.vr-grid--2 .vr-card:nth-child(2n+1),.vr-grid--3 .vr-card:nth-child(3n+1),.vr-compare .vr-col:first-child{border-right:0}
+.vr-grid--2 .vr-card:nth-child(2n),.vr-grid--3 .vr-card:nth-child(3n),.vr-compare .vr-col:last-child{border-left:0}
+.vr-col .vr-card{border-inline:0}
+.vr-track{gap:2.8rem}
+.vr-track > .vr-card{flex:0 0 calc((100% - 5.6rem) / 3)}
+.vr-track > .vr-card:first-child{border-right:0}
+
+/* ---------- vertical videos: each in a cell framed by pink grid lines, like the horizontal cards ---------- */
+.vx-cell{display:flex;flex-direction:column;align-items:center;flex:none;border-inline:.1rem solid var(--red-30,#f4b2c1)}
+.vx-cell > .pvs-media{flex:none}
+/* rules page: lines run the whole row – the spacing moves from the row into the cells */
+.vr-vset,.vr-vtrack{padding:0 3.3rem}
+.vr-vset > .vx-cell,.vr-vtrack > .vx-cell{padding-bottom:3.2rem;scroll-snap-align:start}
+.vr-vrow{padding-block:0;align-items:stretch}
+.vr-vrow-text{padding-block:7rem 7.7rem}
+.vr-vrow > .vx-cell,.vr-vrow > .vx-pair > .vx-cell{padding-block:7rem 7.7rem}
+/* product promo: two cells fill the 612 x 548 box */
+.vx-promo-pair > .vx-cell{flex:1;min-width:0;height:100%}
+.vx-promo-pair > .vx-cell > .pvs-media{width:100%;height:100%;aspect-ratio:auto}
+@media (width <= 768px){
+  .vr-vrow{padding:0}
+  .vr-vrow-text{padding:5.6rem 3.6rem 2.4rem}
+  .vr-vrow > .vx-cell{padding-block:0 4rem;border-inline:0}
+  .vr-vrow > .vx-pair{padding-inline:3.6rem}
+  .vr-vrow > .vx-pair > .vx-cell{padding-block:0 4rem}
+  .vr-vset,.vr-vtrack{padding:0 3.6rem}
+  .vx-pair > .vx-cell,.vr-vset > .vx-cell,.vr-vtrack > .vx-cell{scroll-snap-align:start}
+  .vx-promo-pair > .vx-cell{flex:none;width:70vw;height:auto;scroll-snap-align:start}
+  .vx-promo-pair > .vx-cell > .pvs-media{height:auto;aspect-ratio:9/16}
+}
+
+/* ---------- sliders: the last visible item is cut by the frame line, so it's clear there is more ---------- */
+.vr-track > .vr-card{flex:0 0 calc((100% - 8.4rem) / 3.4)}
+.vr-track > .vr-card:last-child{border-left:0}
+.vr-vtrack{padding-left:0}
+@media (width <= 768px){
+  .vr-track > .vr-card{flex:0 0 80vw}
+  .vr-vtrack{padding-left:0}
+}
+
+/* ---------- image + video gallery, no captions: A even / B tight / C mosaic ---------- */
+.vr-gal{display:grid;grid-template-columns:repeat(3,1fr)}
+.vr-tile{position:relative;min-width:0}
+.vr-tile .vr-trigger,.vr-tile .vr-img{aspect-ratio:16/9;width:100%}
+/* A – even: 28px between tiles, each column framed by its own pink lines (like the site cards) */
+.vr-gal--a{column-gap:2.8rem}
+.vr-gal--a .vr-tile{border-inline:.1rem solid var(--red-30,#f4b2c1);padding-bottom:2.8rem}
+.vr-gal--a .vr-tile:nth-child(3n+1){border-right:0}
+.vr-gal--a .vr-tile:nth-child(3n){border-left:0}
+/* B – tight: tiles touch, a 1px pink grid line between them */
+.vr-gal--b{gap:.1rem;background:var(--red-30,#f4b2c1);border-bottom:.1rem solid var(--red-30,#f4b2c1)}
+.vr-gal--b .vr-tile{background:#fff}
+/* C – mosaic: the leading video takes 2x2 */
+.vr-gal--c{column-gap:2.8rem}
+.vr-gal--c .vr-tile{border-inline:.1rem solid var(--red-30,#f4b2c1);padding-bottom:2.8rem;display:flex;flex-direction:column}
+.vr-gal--c .vr-tile:first-child{grid-column:span 2;grid-row:span 2;border-right:0}
+.vr-gal--c .vr-tile:first-child .vr-trigger{flex:1;aspect-ratio:auto}
+.vr-gal--c .vr-tile:nth-child(2),.vr-gal--c .vr-tile:nth-child(3),.vr-gal--c .vr-tile:nth-child(6){border-left:0}
+.vr-gal--c .vr-tile:nth-child(4){border-right:0}
+@media (width <= 768px){
+  .vr-gal{grid-template-columns:repeat(2,1fr)}
+  .vr-gal--a,.vr-gal--c{column-gap:1.6rem}
+  .vr-gal--a .vr-tile,.vr-gal--c .vr-tile{padding-bottom:1.6rem;border-inline:0!important}
+  .vr-gal--c .vr-tile:first-child{grid-row:auto}
+  .vr-gal--c .vr-tile:first-child .vr-trigger{aspect-ratio:16/9}
+}
+
+/* ---------- the mosaic with a vertical video: cv1 the vertical leads (a full-height 9:16 column) / cv2 beside the big tile / 3 inside a tile ---------- */
+.vr-galw{container-type:inline-size}
+.vr-gal--cv{column-gap:2.8rem}
+.vr-gal--cv .vr-tile{border-inline:.1rem solid var(--red-30,#f4b2c1);padding-bottom:2.8rem;display:flex;flex-direction:column}
+.vr-gal--cv .is-r{border-right:0}.vr-gal--cv .is-l{border-left:0}
+.vr-gal--cv .vr-tile--v{grid-row:span 3}
+.vr-gal--cv1{grid-template-columns:calc((100cqw - 8.75rem) * .321854 + 3.15rem) 1fr 1fr}
+.vr-gal--cv1 .vr-tile--v .vr-trigger{flex:1;aspect-ratio:auto}
+.vr-gal--cv2{grid-template-rows:1fr 1fr auto}
+.vr-gal--cv2 .big{grid-column:span 2;grid-row:span 2}
+.vr-gal--cv2 .big .vr-trigger{flex:1;aspect-ratio:auto}
+.vr-gal--cv2 .vr-tile--v .vr-trigger{aspect-ratio:9/16}
+.vr-trigger--vin{overflow:hidden;background:#333032}
+.vr-trigger--vin img.vr-vblur{filter:blur(2rem) brightness(.8);transform:scale(1.25)}
+.vr-trigger--vin img.vr-vimg{left:50%;right:auto;width:auto;aspect-ratio:9/16;transform:translateX(-50%)}
+@media (width <= 768px){
+  .vr-gal--cv{column-gap:1.6rem;grid-template-columns:repeat(2,1fr)!important;grid-template-rows:none!important}
+  .vr-gal--cv .vr-tile{padding-bottom:1.6rem;border-inline:0!important}
+  .vr-gal--cv1 .vr-tile:last-child{grid-column:span 2}
+  .vr-gal--cv2 .big{grid-row:auto}
+  .vr-gal--cv2 .big .vr-trigger{flex:none;aspect-ratio:16/9}
+  .vr-gal--cv2 .vr-tile--v{grid-row:span 2}
+  .vr-gal--cv2 .vr-tile:not(.big):not(.vr-tile--v) :is(.vr-trigger,.vr-img){flex:1;aspect-ratio:auto}
+}
+
+/* ---------- one mosaic component: the case follows the number of verticals (html[data-mix]) ---------- */
+.vr-mix{display:none}
+html[data-mix="v0"] .vr-mix[data-s="v0"],html[data-mix="v1h"] .vr-mix[data-s="v1h"],html[data-mix="v1v"] .vr-mix[data-s="v1v"],
+html[data-mix="v2"] .vr-mix[data-s="v2"],html[data-mix="v3"] .vr-mix[data-s="v3"]{display:block}
+/* 2 verticals: one on each side, the tiles in the middle column (column widths make 3 rows = 9:16) */
+.vr-gal--cv2v{grid-template-columns:calc((100cqw - 11.9rem) * .327493 + 3.15rem) 1fr calc((100cqw - 11.9rem) * .327493 + 3.15rem)}
+.vr-gal--cv2v .vr-tile--v{grid-row:1 / span 3}
+.vr-gal--cv2v .vr-tile--v.is-l{grid-column:3}
+.vr-gal--cv2v .vr-tile--v .vr-trigger{flex:1;aspect-ratio:auto}
+.vr-gal--cv2v .vr-tile:not(.vr-tile--v){grid-column:2}
+/* 3 verticals: a row of three, the tiles below */
+.vr-gal--cv3v{grid-template-columns:repeat(3,1fr)}
+.vr-gal--cv3v .vr-tile--v{grid-row:auto}
+.vr-gal--cv3v .vr-tile--v .vr-trigger{aspect-ratio:9/16}
+@media (width <= 768px){
+  .vr-gal--cv2v .vr-tile--v{grid-row:auto;grid-column:auto!important;order:-1}
+  .vr-gal--cv2v .vr-tile--v .vr-trigger{flex:none;aspect-ratio:9/16}
+  .vr-gal--cv2v .vr-tile:not(.vr-tile--v){grid-column:auto}
+  .vr-gal--cv2v .vr-tile:nth-child(4){grid-column:span 2}
+  .vr-gal--cv3v .vr-tile--v:nth-child(3){grid-row:span 3}
+  .vr-gal--cv3v .vr-tile--v:nth-child(3) .vr-trigger{flex:1;aspect-ratio:auto}
+  .vr-mix[data-s="v0"] .vr-gal--c .vr-tile:last-child{grid-column:span 2}
+}
+
+/* ---------- single video not part of a section (Figma 11572:33877): grey, 12rem strips, text column | video on the frame line ---------- */
+/* white (Gal). Full-width lines are painted with border-image outset = ink only: they reach the screen edges without widening the page or making <main> scroll */
+.vr-solo{position:relative;background:#fff}
+.vr-solo::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.1rem;border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) fill 0 / 0 / 0 100vw;pointer-events:none}
+/* lines (Figma): frame lines + the line at the video's edge run the full section height; nothing at the screen edges */
+.vr-solo__k{position:relative;padding-top:12rem;box-shadow:inset .1rem 0 0 var(--red-30,#f4b2c1),inset -.1rem 0 0 var(--red-30,#f4b2c1)}
+.vr-solo__k::after{content:"";position:absolute;top:0;bottom:0;left:calc(57.34% - .05rem);width:.1rem;background:var(--red-30,#f4b2c1);z-index:2;pointer-events:none}
+.vr-solo__row{position:relative;display:grid;grid-template-columns:1fr 57.34%}
+.vr-solo__row::before,.vr-solo__row::after{content:"";position:absolute;left:0;right:0;height:.1rem;border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) fill 0 / 0 / 0 100vw;z-index:1;pointer-events:none}
+.vr-solo__row::before{top:0}.vr-solo__row::after{bottom:0}
+.vr-solo__txt{padding:4.2rem 4.4rem 0 2rem}
+.vr-solo__txt .pvs-h{font-size:3.5rem}
+.vr-solo__p{font-family:Simpler,sans-serif;font-size:1.8rem;line-height:1.3;color:#333032;margin:3.2rem 0 0;max-width:32.8rem}
+.vr-solo__vid .pvs-media{width:100%}
+.vr-solo__bot{height:12rem;display:flex;justify-content:flex-end;align-items:flex-start}
+.vr-solo__btn{display:flex;align-items:center;gap:.8rem;margin:3.2rem 0 0 2.4rem;font-family:Simpler,sans-serif;font-weight:700;font-size:1.6rem;line-height:1.2;color:#333032;text-decoration:none}
+.vr-solo__btn svg{width:2.4rem;height:2.4rem}
+.vr-solo__bot:empty,.vr-solo:has(.vr-solo__bot:empty)::after{display:none}   /* no button -> no empty strip (desktop and mobile), the line under the video closes it */
+@media (width <= 768px){
+  .vr-solo__k{padding-top:0;box-shadow:none}.vr-solo__k::after{display:none}
+  .vr-solo__row{display:block}.vr-solo__row::before{display:none}
+  .vr-solo__txt{padding:4rem 2.4rem 3.2rem}.vr-solo__txt .pvs-h{font-size:3rem}.vr-solo__p{margin-top:1.6rem;font-size:1.6rem}
+  .vr-solo__bot{height:auto;padding:2.4rem 2.4rem 4rem;justify-content:flex-start}.vr-solo__btn{margin:0}
+}
+
+/* ---------- text levels (rules page): A title / B + subtitle / C + a title for each video ---------- */
+html[data-t="a"] .vr-st,html[data-t="a"] .vr-vt,html[data-t="b"] .vr-vt{display:none!important}
+.vr-ht{display:flex;flex-direction:column;gap:1.2rem}
+.vr-sub{font-family:Simpler,sans-serif;font-weight:400;font-size:1.8rem;line-height:1.4;color:#333032;margin:0}
+.vx-ssv .vr-sub{margin-top:1.6rem}
+.vr-vcap{padding:1.6rem 0 0;font-size:2rem}
+@media (width <= 768px){ .vr-sub{font-size:1.6rem} .vr-vcap{font-size:1.8rem;padding-top:1.2rem} }
+
+/* ---------- mood video = the about-us hero: 7 x 3 square cells of white 50% lines, two blurred cells, light corner ---------- */
+.vr-mood .pvs-media.vx-mood-media,.vx-moodband .pvs-media.vx-mood-media{aspect-ratio:7/3}
+.vx-mgrid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(7,1fr);grid-template-rows:repeat(3,1fr);direction:ltr;pointer-events:none}
+.vx-mgrid > span{position:relative;border-right:.1rem solid rgba(255,255,255,.5);border-bottom:.1rem solid rgba(255,255,255,.5)}
+.vx-mgrid > span:nth-child(7n){border-right:0}
+.vx-mgrid > span:nth-child(n+15){border-bottom:0}
+.vx-mgrid > span:nth-child(8){background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.vx-mgrid > span:nth-child(20){background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.vx-mlab{position:absolute;top:2.4rem;right:2.4rem;direction:rtl;font-family:Simpler,sans-serif;font-weight:700;font-size:1.8rem;line-height:1.2;color:#fff}
+.vx-mgrid > span:nth-child(4) .vx-mlab{display:none}
+body[data-btn] .vx-mood-media .pvs-ctrl--corner{background:transparent;border-color:#fff}
+body[data-btn] .vx-mood-media .pvs-ctrl--corner button{color:#fff}
+@media (width <= 768px){
+  .vr-mood .pvs-media.vx-mood-media,.vx-moodband .pvs-media.vx-mood-media{aspect-ratio:3/4}
+  .vx-mgrid{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(4,1fr)}
+  .vx-mgrid > span:nth-child(n+13){display:none}
+  .vx-mgrid > span{border-right:.1rem solid rgba(255,255,255,.5)!important;border-bottom:.1rem solid rgba(255,255,255,.5)!important}
+  .vx-mgrid > span:nth-child(3n){border-right:0!important}
+  .vx-mgrid > span:nth-child(n+10){border-bottom:0!important}
+  .vx-mgrid > span:nth-child(8),.vx-mgrid > span:nth-child(20){background:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .vx-mgrid > span:nth-child(4){background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .vx-mgrid > span:nth-child(12){background:rgba(255,255,255,.3);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .vx-mgrid > span:nth-child(4) .vx-mlab{display:block}
+  .vx-mgrid > span:nth-child(8) .vx-mlab{display:none}
+}
+
+/* careers: one horizontal video = full frame width, like the About page (frame lines on both sides) */
+.video-block--horizontal .video-block__inner:has(.pvs-media){width:100%;max-width:none;margin-inline:0}
+.video-block--horizontal .video-block__frame:has(> .pvs-media){width:100%;max-width:none;padding:0;aspect-ratio:16/9}
+@media (width > 768px){ .video-block--horizontal:has(.pvs-media){border-inline:.1rem solid var(--red-30,#f4b2c1)} }
+
+/* collection video = content video (horizontal 1): 16:9, full frame width */
+.vx-moodband .pvs-media:not(.vx-mood-media){aspect-ratio:16/9}
+@media (width <= 768px){ .vx-moodband .pvs-media:not(.vx-mood-media){aspect-ratio:16/9} }
+
+/* blog pair (course / master): the cell lines run past the videos (space above and below), so they read as grid lines
+   and not as a border on the video – like the card grid where the lines continue below the image */
+.vx-blog .vx-pair > .vx-cell{padding-block:4rem}
+@media (width <= 768px){ .vx-blog .vx-pair > .vx-cell{padding-block:2.4rem} }
+
+/* the player always sits centred in its box (the careers page CSS pinned iframes to top-left, so only a quarter of the video showed) */
+.pvs-media > iframe.vx-bg{position:absolute!important;top:50%!important;left:50%!important;right:auto!important;bottom:auto!important;max-width:none!important;max-height:none!important;transform:translate(-50%,-50%)!important;margin:0!important}
+/* hue page: pink grid lines on both sides of the vertical video, full height of the slot */
+.technical-details-image-wrapper > .pvs-media{box-shadow:-.1rem 0 0 var(--red-30,#f4b2c1),.1rem 0 0 var(--red-30,#f4b2c1)}
+
+/* site video window for a vertical video */
+.pvs-modal .pvs-box.is-v{width:auto;height:min(88vh,96rem);aspect-ratio:9/16}
+
+/* ---------- Touch of Mint – 3 placements on the hue page grid ---------- */
+/* reset the earlier "centred in the slot" rule for the options */
+.technical-details-image-wrapper:has(.vx-mint-a),.technical-details-image-wrapper:has(.vx-mint-c){display:block;padding:0}
+.technical-details-image-wrapper:has(.vx-mint-a) > .pvs-media,.technical-details-image-wrapper:has(.vx-mint-c) > .pvs-media{box-shadow:none}
+/* A – 2 of the slot's 3 grid columns, flush to the right grid line, a white 20% line on its free side (the section's own line colour) */
+.vx-mint-a{width:calc(200% / 3);border-left:.1rem solid rgba(255,255,255,.2)}
+.vx-mint-a > .pvs-media{width:100%;aspect-ratio:9/16;box-shadow:none}
+/* B – hero: 2 outer grid columns of 7, full image height */
+.hue-hero-image{position:relative}
+.vx-mint-b{position:absolute;top:0;bottom:0;right:0;width:calc(200% / 7);z-index:1}
+.vx-mint-b > .pvs-media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+/* C – fills the slot like an image; the button over it opens the window */
+.vx-mint-c{position:relative;width:100%;height:100%;min-height:33.6rem}
+.vx-mint-c > .pvs-media{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto}
+.vx-mint-c-btn{position:absolute;inset:0;z-index:5;border:0;padding:0;background:transparent;cursor:pointer}
+.vx-mint-c-btn .vr-play{position:absolute;top:0;right:0}
+/* option links in the demo bar */
+.vx-opts{display:flex;gap:.8rem;margin-bottom:.8rem;flex-wrap:wrap}
+.vx-opts a{color:#fff;border:.1rem solid rgba(255,255,255,.5);padding:.2rem .8rem;text-decoration:none}
+@media (width <= 768px){
+  .vx-mint-a{width:100%;border-left:0}
+  .vx-mint-b{width:50%}
+}
+
+/* master: the video section reuses the academy two-column layout */
+.vx-vsec{position:relative}
+.vx-vsec .academy-content-column{position:relative;padding:0}
+.vx-vsec .vx-pair{display:flex;gap:2.8rem;padding:0}
+.vx-vsec .vx-pair > .vx-cell{padding-block:4rem}
+.vx-vsec .vx-pair > .vx-cell:first-child{border-right:0} /* the first cell sits on the frame line */
+@media (width <= 768px){
+  .vx-vsec .vx-pair{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:3.6rem}
+  .vx-vsec .vx-pair > .vx-cell{padding-block:2.4rem}
+  .vx-vsec .vx-pair > .vx-cell:first-child{border-right:.1rem solid var(--red-30,#f4b2c1)}
+}
+
+/* Touch of Mint A – its own section on the hue colour: 5 grid columns of title | 2 columns of video (RTL: title right, video left) */
+.vx-mintsec{position:relative}
+.vx-mintsec-in{grid-column:2;display:grid;grid-template-columns:5fr 2fr;border-inline:.1rem solid rgba(255,255,255,.2);border-top:.1rem solid rgba(255,255,255,.2)}
+.vx-mintsec-txt{padding:4rem 3.6rem}
+.vx-mintsec-h{margin:0;color:#fff;font-family:Nexa,Simpler,sans-serif;text-transform:uppercase;line-height:.96}
+.vx-mintsec-name{font-size:4rem;font-weight:950}
+.vx-mintsec-id{font-size:3.5rem;font-weight:900;margin-inline-start:1.2rem}
+.vx-mintsec-v{border-right:.1rem solid rgba(255,255,255,.2)}
+.vx-mintsec-v > .pvs-media{width:100%;aspect-ratio:9/16}
+@media (width <= 768px){
+  .vx-mintsec-in{grid-column:1 / -1;grid-template-columns:1fr;border-inline:0}
+  .vx-mintsec-txt{padding:4rem 2.4rem 2.4rem}
+  .vx-mintsec-name{font-size:2.8rem}.vx-mintsec-id{font-size:2.4rem}
+  .vx-mintsec-v{border-right:0;padding:0 2.4rem 4rem}
+  .vx-mintsec-v > .pvs-media{width:70vw}
+}
+
+/* Mint A text: "בחירת טמבור לצבע השנה" (site H2, Simpler Black) above the hue name (hero title style) */
+.vx-mintsec-h{display:flex;flex-direction:column;gap:1.6rem}
+.vx-mintsec-pre{font-family:Simpler,sans-serif;font-weight:900;font-size:4.4rem;line-height:1.1;text-transform:none}
+.vx-mintsec-hue{display:block;direction:ltr;text-align:right}
+@media (width <= 768px){ .vx-mintsec-pre{font-size:3.4rem} }
+.vx-mintsec .vx-mintsec-name,.vx-mintsec .vx-mintsec-id{font-family:Nexa,Simpler,sans-serif!important}
+.vx-mintsec .vx-mintsec-id{margin-inline-start:0}
+/* Mint A: the grid line on the video's right runs past the video, top and bottom, like the other vertical videos */
+@media (width > 768px){ .vx-mintsec-v{padding-block:4rem} }
+/* Mint A heading = the page's other section H2s ("לחלום בגדול…", "כל מה שצריך להכיר…"): 3.5rem / 900 / line-height 1.1 */
+.vx-mintsec .vx-mintsec-h{gap:.4rem;line-height:1.1}
+.vx-mintsec .vx-mintsec-pre,.vx-mintsec .vx-mintsec-name,.vx-mintsec .vx-mintsec-id{font-size:3.5rem;font-weight:900;line-height:1.1}
+@media (width <= 768px){ .vx-mintsec .vx-mintsec-pre,.vx-mintsec .vx-mintsec-name,.vx-mintsec .vx-mintsec-id{font-size:3rem} }
+
+/* Mint A on white: like the site's white sections – pink grid lines, dark text */
+.vx-mintsec--white{background:#fff}
+.vx-mintsec--white .vx-mintsec-in{border-color:var(--red-30,#f4b2c1)}
+.vx-mintsec--white .vx-mintsec-v{border-right-color:var(--red-30,#f4b2c1)}
+.vx-mintsec--white .vx-mintsec-h{color:var(--black,#333032)}
+
+/* ---- Play button for content videos: the whole frame is the button; 3 looks (html[data-play]) ---- */
+.vx-pbtn{position:absolute;inset:0;z-index:3;display:block;width:100%;height:100%;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+.vx-pbtn:focus-visible{outline:.3rem solid #db0032;outline-offset:-.3rem}
+.vx-pb{position:absolute;top:50%;left:50%;width:7.2rem;height:7.2rem;transform:translate(-50%,-50%);display:grid;place-items:center;
+  background:#db0032;color:#fff;transition:background-color .2s,transform .2s;pointer-events:none}
+.vx-pb svg{width:3.6rem;height:3.6rem}
+.vx-pbtn:hover .vx-pb,.vr-trigger:hover .vx-pb,.vx-mint-c-btn:hover .vx-pb{background:#c2002c}
+/* B – white circle in the middle, red triangle */
+html[data-play="b"] .vx-pb{width:8rem;height:8rem;border-radius:50%;background:#fff;color:#db0032;box-shadow:0 .4rem 2.4rem rgba(0,0,0,.25)}
+html[data-play="b"] .vx-pbtn:hover .vx-pb,html[data-play="b"] .vr-trigger:hover .vx-pb,html[data-play="b"] .vx-mint-c-btn:hover .vx-pb{background:#fff;transform:translate(-50%,-50%) scale(1.08)}
+/* C – red square anchored to the frame corner (on the grid lines), like the site's red corner buttons, but big */
+html[data-play="c"] .vx-pb{top:auto;left:auto;bottom:0;right:0;transform:none;width:6.4rem;height:6.4rem;border-left:.2rem solid #fff;border-top:.2rem solid #fff}
+html[data-play="c"] .vx-pb svg{width:3.2rem;height:3.2rem}
+@media (width <= 768px){
+  .vx-pb{width:5.6rem;height:5.6rem}.vx-pb svg{width:2.8rem;height:2.8rem}
+  html[data-play="b"] .vx-pb{width:6.4rem;height:6.4rem}
+  html[data-play="c"] .vx-pb{width:4.8rem;height:4.8rem}
+}
+/* after the click: Vimeo's own player and controls bar take the frame */
+.pvs-media > iframe.vx-full{position:absolute!important;inset:0!important;top:0!important;left:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;transform:none!important;margin:0!important;border:0;z-index:4;background:#000;opacity:0;transition:opacity .25s}
+.pvs-media.is-full > iframe.vx-full{opacity:1}
+.pvs-media.is-full .vx-pbtn{display:none}
+.pvs-media.is-yt .vx-pbtn{display:none}
+.vx-mint-c-btn .vx-pb{position:absolute}
+/* demo bar: option row */
+.vx-bar-play{align-items:center}
+.vx-bar-play > span{font-size:1.3rem;font-weight:700;opacity:.8;margin-inline-end:.4rem}
+
+/* B = exactly the play button the site's blog/academy videos use today (.blog-video-play-btn): white circle 80px at 90%, red triangle */
+html[data-play="b"] .vx-pb{background:rgba(255,255,255,.9);box-shadow:none}
+html[data-play="b"] .vx-pb svg{width:6.4rem;height:6.4rem}
+html[data-play="b"] .vx-pbtn:hover .vx-pb,html[data-play="b"] .vr-trigger:hover .vx-pb,html[data-play="b"] .vx-mint-c-btn:hover .vx-pb{background:#fff;transform:translate(-50%,-50%) scale(1.05)}
+@media (width <= 768px){ html[data-play="b"] .vx-pb svg{width:5.2rem;height:5.2rem} }
+
+/* Mint A grid-line options (html[data-g]): a = continue the page's column line, b = a + a line under the heading, c = every column of the 7-column grid */
+.vx-mintsec-in{position:relative}
+.vx-mintsec-txt{position:relative;z-index:1}
+.vx-mintsec-in::before{content:"";position:absolute;inset:0;pointer-events:none}
+@media (width > 768px){
+  html[data-g="a"] .vx-mintsec-in::before,html[data-g="b"] .vx-mintsec-in::before{
+    background:linear-gradient(var(--red-30,#f4b2c1),var(--red-30,#f4b2c1)) calc(100% * 4 / 7) 0 / .1rem 100% no-repeat}
+  html[data-g="b"] .vx-mintsec-txt{align-self:start;border-bottom:.1rem solid var(--red-30,#f4b2c1)}
+  html[data-g="c"] .vx-mintsec-in::before{background-image:
+      linear-gradient(var(--red-30,#f4b2c1),var(--red-30,#f4b2c1)),linear-gradient(var(--red-30,#f4b2c1),var(--red-30,#f4b2c1)),
+      linear-gradient(var(--red-30,#f4b2c1),var(--red-30,#f4b2c1)),linear-gradient(var(--red-30,#f4b2c1),var(--red-30,#f4b2c1)),
+      linear-gradient(var(--red-30,#f4b2c1),var(--red-30,#f4b2c1));
+    background-repeat:no-repeat;background-size:.1rem 100%;
+    background-position:calc(100% / 7) 0,calc(100% * 3 / 7) 0,calc(100% * 4 / 7) 0,calc(100% * 5 / 7) 0,calc(100% * 6 / 7) 0}
+}
+/* the option rows in the demo bar */
+.vx-opts a[aria-current]{background:#db0032;border-color:#db0032}
+/* Mint A: grid lines along the video's top and bottom edges, running the full screen width (like the site's video rows) */
+@media (width > 768px){
+  .vx-mintsec{overflow-x:clip}
+  .vx-mintsec-v{position:relative}
+  .vx-mintsec-v::before,.vx-mintsec-v::after{content:"";position:absolute;left:-100vw;right:-100vw;height:.1rem;background:var(--red-30,#f4b2c1);pointer-events:none}
+  .vx-mintsec-v::before{top:calc(4rem - .1rem)}
+  .vx-mintsec-v::after{bottom:calc(4rem - .1rem)}
+  .vx-mintsec-txt{padding-top:8rem}
+}
+
+/* CHOSEN play button = the site's video-card button ("סרטונים", ss-videos.css .blog-video-play-btn):
+   4.2rem red square, radius .1rem, outlined white triangle 1.5rem at 55% 50%, hover --red-100; centred; same size on mobile */
+.vx-pb,.vp-pb--site{top:50%;left:50%;bottom:auto;right:auto;width:4.2rem;height:4.2rem;border:0;border-radius:.1rem;box-shadow:none;
+  transform:translate(-50%,-50%);background:#db0032 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 17' fill='none'%3E%3Cpath d='M2 2.2v12.6L12.6 8.5z' stroke='white' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E") 55% 50%/1.5rem no-repeat}
+.vx-pb svg,.vp-pb--site svg{display:none}
+.vx-pbtn:hover .vx-pb,.vr-trigger:hover .vx-pb,.vx-mint-c-btn:hover .vx-pb{background-color:#c2002c;transform:translate(-50%,-50%)}
+@media (width <= 768px){ .vx-pb{width:4.2rem;height:4.2rem} }
+@media (width > 768px){ .video-block--horizontal .video-block__frame:has(> .pvs-media),.video-block--horizontal .video-block__inner:has(.pvs-media){background:transparent} }
+
+/* ONE horizontal video = the About standard (closed 2026-12-13): full frame width – the frame lines are its sides –
+   and grid lines on its top and bottom edges running the full screen width. Same everywhere: rules page, Textures, Careers. */
+@media (width > 768px){
+  .vr:has(> .main-layout-desktop .vr-one),.vx-moodband,.video-block--horizontal:has(.pvs-media){overflow-x:clip}
+  .vr-one,.vx-moodband .vx-mood-in{position:relative}
+  .vr-one::before,.vr-one::after,.vx-moodband .vx-mood-in::before,.vx-moodband .vx-mood-in::after{content:"";position:absolute;left:-100vw;right:-100vw;height:.1rem;
+    background:var(--red-30,#f4b2c1);pointer-events:none;z-index:1}
+  .vr-one::before,.vx-moodband .vx-mood-in::before{top:-.1rem}
+  .vr-one::after,.vx-moodband .vx-mood-in::after{bottom:-.1rem}
+}
+@media (width > 768px){ .vr-one::after{bottom:calc(7.7rem - .1rem)} }
+/* Mint, like Careers: the video meets the section's top and bottom lines – no thin strips above/below it */
+@media (width > 768px){ .vx-mintsec-v{padding-block:0} .vx-mintsec .vx-mintsec-txt{padding-top:4rem} }
+/* Master / Course pair, like Careers: the videos meet the section's top and bottom lines – no thin strips */
+@media (width > 768px){ .vx-vsec .vx-pair > .vx-cell{padding-block:0} }
+/* a pair of videos: no line in the gap between them – each video keeps only its own right and left lines (Gal, 2026-12-13) */
+/* (handled by the grid-lines layer in vx.js: it hides the line and extends the videos' own side lines) */
+/* Polyg 450 pair: the box is exactly the video's 9:16 – otherwise Vimeo fills the difference with black bars */
+
+/* the preloaded Vimeo player sits invisible on top of the cover and takes the click (so it starts with sound);
+   the cover's hover look follows the whole box instead of the button underneath */
+html[data-pb] .pvs-media:not(.is-full):hover .vx-pbtn{background-color:rgba(0,0,0,.4)}
+.pvs-media:not(.is-full) > iframe.vx-full{cursor:pointer}
+
+/* Polyg 450: the banner follows the 9:16 videos (no strip under them); the moved link sits under the banner text */
+@media (width > 768px){
+  .vx-btn-moved,.vx-btn-moved a{position:static!important;inset:auto!important}
+  .vx-btn-moved{margin-top:2.4rem}
+}
+
+@media (width > 768px){
+  /* the cells' own side borders would sit 1px off the site's lines – the grid layer draws the video edges instead */
+  .vx-promo-pair > .vx-cell{border-left:0!important;border-right:0!important}
+}
+/* cover (Gal, 2026-12-13): darker at rest so the white outline button reads on any picture; LIGHTER on hover – the video "opens up" */
+html[data-pb] .vx-pbtn,html[data-pb] .vr-trigger::before,html[data-pb] .vx-mint-c-btn::before,html[data-pb] .vp-box:has(.vp-pb--site)::before{background-color:rgba(0,0,0,.45)}
+html[data-pb] .pvs-media:not(.is-full):hover .vx-pbtn,html[data-pb] .vx-pbtn:hover,html[data-pb] .vr-trigger:hover::before,html[data-pb] .vx-mint-c-btn:hover::before{background-color:rgba(0,0,0,.25)}
+/* Master / Course: real spacing between the videos and the sections above and below (Gal, 2026-12-13) – the cell lines run through it */
+@media (width > 768px){ .vx-vsec .vx-pair > .vx-cell{padding-block:8rem} }
+
+/* Polyg 450: the banner keeps its height; the player is 9:16 at the box's full height, centred (trims ~9px a side)
+   – so Vimeo never adds black bars */
+.vx-promo-pair .pvs-media > iframe.vx-full{width:auto!important;height:100%!important;aspect-ratio:9/16;left:50%!important;right:auto!important;transform:translateX(-50%)!important}
+
+/* every video cell: no side borders of its own on desktop – the grid layer draws each video's edges (no double lines) */
+@media (width > 768px){ .vx-pair > .vx-cell,.vr-vset > .vx-cell,.vr-vtrack > .vx-cell{border-left:0!important;border-right:0!important} }
+/* Careers – jobs section (Gal): the page frame lines continue down its right and left edges, like the categories grid above and the video below */
+@media (width > 768px){
+  .career-lobby .career-lobby-filters-wrap{border-left:1px solid #f8ccd6;border-right:1px solid #f8ccd6}
+}
+/* Careers – the line between the jobs list and the filters runs down to the bottom of the section (on the list's own right line, no double) */
+@media (width > 768px){
+  .career-lobby .career-lobby-filters-wrap{overflow:clip}
+  .career-lobby .career-lobby-sidebar{position:relative}
+  .career-lobby .career-lobby-sidebar::after{content:"";position:absolute;left:-1px;top:0;bottom:-40rem;width:1px;background:#f8ccd6;pointer-events:none}
+}
+
+/* Mint – 3 new options for the empty white area of A (Gal 2026-12-13). All keep the page's column line; the heading sits in the
+   right column (3/7), between the frame and that line, the video is 2/7 wide. Touch of Mint = the page's own hue, rgb(163,171,154). */
+@media (width > 768px){
+  html[data-g="d"] .vx-mintsec-v,html[data-g="e"] .vx-mintsec-v,html[data-g="f"] .vx-mintsec-v{border-right:0}
+  html[data-g="d"] .vx-mintsec-in,html[data-g="f"] .vx-mintsec-in{grid-template-columns:3fr 2fr 2fr}
+  html[data-g="d"] .vx-mintsec-txt,html[data-g="e"] .vx-mintsec-txt,html[data-g="f"] .vx-mintsec-txt{grid-column:1;grid-row:1}
+  /* D: the video moves next to the heading, against the column line; the outer cell stays an empty grid cell */
+  html[data-g="d"] .vx-mintsec-v{grid-column:2;grid-row:1}
+  html[data-g="d"] .vx-mintsec-in::after{content:"";grid-column:3;grid-row:1}
+  /* E: the whole left column in the hue, the video in its middle, top to bottom */
+  html[data-g="e"] .vx-mintsec-in{grid-template-columns:3fr 4fr}
+  html[data-g="e"] .vx-mintsec-v{grid-column:2;grid-row:1;padding-block:0;background:rgb(163,171,154);display:flex;justify-content:center}
+  html[data-g="e"] .vx-mintsec-v > .pvs-media{width:50%}
+  /* F: A's layout, the empty cell between the heading and the video filled with the hue (like a colour chip) */
+  html[data-g="f"] .vx-mintsec-v{grid-column:3;grid-row:1}
+  html[data-g="f"] .vx-mintsec-in::after{content:"";grid-column:2;grid-row:1;margin-block:0;background:rgb(163,171,154)}
+}
+
+/* Mint G – the site's "סרטונים" section (ss-videos, roofs page), with a vertical video: same title, lines, caption; the card is 1/4 of the frame */
+.vx-ssv{border-bottom:.1rem solid var(--red-30,#f4b2c1);overflow-x:clip}
+.vx-ssv__in{grid-column:2;border-inline:.1rem solid var(--red-30,#f4b2c1)}
+.vx-ssv__title{margin:0;padding:4rem 3.6rem 2.2rem;color:var(--red-main,#db0032);font-size:3rem;font-weight:900;line-height:1.2}
+.vx-ssv__grid{position:relative;display:grid;grid-template-columns:1fr}
+.vx-ssv__grid::before{content:"";position:absolute;top:0;left:-100vw;right:-100vw;border-top:.1rem solid var(--red-30,#f4b2c1);pointer-events:none}
+.vx-ssv__item{padding-bottom:2.6rem}
+.vx-ssv__item > .pvs-media{width:100%;aspect-ratio:9/16}
+.vx-ssv__desc{margin:0;padding:2.2rem 3.6rem 0;color:var(--black-main,#333032);font-size:2rem;font-weight:900;line-height:1.2}
+@media (width > 768px){
+  .vx-ssv__title{padding:4.8rem 3.6rem 3.2rem;font-size:3.5rem;line-height:1.1}
+  .vx-ssv__grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .vx-ssv__item{padding-bottom:3.2rem;border-inline-end:.1rem solid var(--red-30,#f4b2c1)}
+  .vx-ssv__desc{padding:2.4rem 3.6rem 0;font-size:2.4rem;line-height:1.25}
+}
+@media (width <= 768px){
+  .vx-ssv__in{grid-column:1 / -1;border-inline:0}
+  .vx-ssv__item{padding:0 3.6rem 2.6rem}
+  .vx-ssv__desc{padding-inline:0}
+}
+
+/* Mint G with an attached graphic (Gal 2026-12-13: "to take more of the page width on web"): video 3/12 | graphic | heading on the left.
+   Hue = the page's own colour rgb(163,171,154); the squares follow the page's own decoration-frame staircase (order samples section). */
+.vx-ssv__deco,.vx-ssv__img,.vx-ssv__txt{display:none}
+html[data-s="0"] .vx-ssv__txt{display:none!important}
+.vx-ssv__h{margin:0;display:flex;flex-direction:column;gap:.4rem;color:var(--black-main,#333032);font-size:3rem;font-weight:900;line-height:1.1}
+.vx-ssv__hue{direction:ltr;text-align:right;font-family:Nexa,Simpler,sans-serif;text-transform:uppercase}
+html:not([data-s="0"]) .vx-ssv__desc{display:none}
+html:not([data-s="0"]) .vx-ssv__txt{display:block;padding:3.2rem 3.6rem 4rem}
+@media (width > 768px){
+  .vx-ssv__h{font-size:3.5rem}
+  html:not([data-s="0"]) .vx-ssv__grid{grid-template-columns:repeat(12,minmax(0,1fr))}
+  html:not([data-s="0"]) .vx-ssv__item{grid-column:span 3;padding-bottom:0}
+  html:not([data-s="0"]) .vx-ssv__txt{padding:4.8rem 3.6rem}
+  /* 1 – staircase of hue squares (each 1/12 of the frame), heading after it */
+  html[data-s="1"] .vx-ssv__deco{display:grid;grid-column:span 2;grid-template-columns:1fr 1fr;align-content:start}
+  html[data-s="1"] .vx-ssv__deco i{aspect-ratio:1;background:rgb(163,171,154)}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(1){grid-column:1;grid-row:1}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(2){grid-column:2;grid-row:2}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(3){grid-column:2;grid-row:3}
+  html[data-s="1"] .vx-ssv__txt{grid-column:span 7;border-inline-start:.1rem solid var(--red-30,#f4b2c1)}
+  /* 2 – the heading on a hue cell attached to the video, out to the frame */
+  html[data-s="2"] .vx-ssv__txt{grid-column:span 9;background:rgb(163,171,154)}
+  /* 3 – the hue's hero image, same size as the video, heading after it */
+  html[data-s="3"] .vx-ssv__img{display:block;grid-column:span 3;position:relative;border-inline-end:.1rem solid var(--red-30,#f4b2c1)}
+  html[data-s="3"] .vx-ssv__img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  html[data-s="3"] .vx-ssv__txt{grid-column:span 6}
+}
+@media (width <= 768px){
+  html[data-s="2"] .vx-ssv__txt{background:rgb(163,171,154);margin:0 3.6rem}
+  html:not([data-s="0"]) .vx-ssv__item{padding-bottom:0}
+}
+/* Mint G1 flipped (Gal): heading on the right, the squares and the video on the left – the staircase mirrored so its top square still touches the video */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__txt{order:1;border-inline-start:0;border-inline-end:.1rem solid var(--red-30,#f4b2c1)}
+  html[data-s="1"] .vx-ssv__deco{order:2}
+  html[data-s="1"] .vx-ssv__item{order:3;border-inline-end:0;border-inline-start:.1rem solid var(--red-30,#f4b2c1)}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(1){grid-column:2;grid-row:1}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(2),html[data-s="1"] .vx-ssv__deco i:nth-child(3){grid-column:1}
+}
+/* Mint G1 (Gal): heading right, then the video, the squares at the left frame edge – staircase back to its first form, top square touching the video */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__item{order:2;border-inline-start:0;border-inline-end:.1rem solid var(--red-30,#f4b2c1)}
+  html[data-s="1"] .vx-ssv__deco{order:3}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(1){grid-column:1;grid-row:1}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(2),html[data-s="1"] .vx-ssv__deco i:nth-child(3){grid-column:2}
+}
+
+/* Mint G1 (Gal): one frosted square on the video, like the one on the hue's hero image (site: .hue-hero-image .transparent-bgc –
+   white 20% + blur 20px, one grid cell, one cell up from the bottom, at the edge). Here at the edge facing the squares; gone while playing. */
+.vx-ssv__frost{display:none}
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__item{position:relative;container-type:inline-size}
+  html[data-s="1"] .vx-ssv__frost{display:block;position:absolute;left:0;bottom:calc(100cqw / 3);width:calc(100cqw / 3);height:calc(100cqw / 3);
+    background:rgba(255,255,255,.2);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);z-index:5;pointer-events:none;transition:opacity .3s}
+  html[data-s="1"] .vx-ssv__item:has(.is-full) .vx-ssv__frost{opacity:0}
+}
+/* Mint G1 (Gal): a pattern of its own, not the order-samples staircase below it – a zigzag anchored to the video's BOTTOM;
+   the middle square touches the video level with the frosted square on it, so the hue seems to carry into the video */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__deco{align-content:end}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(1){grid-column:2;grid-row:1}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(2){grid-column:1;grid-row:2}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(3){grid-column:2;grid-row:3}
+}
+/* Mint G1 (Gal): 2 hue squares, at the TOP – a diagonal stepping down toward the video, continued by the frosted square on the video */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__deco{align-content:start}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(1){grid-column:2;grid-row:1}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(2){grid-column:1;grid-row:2}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(3){display:none}
+  html[data-s="1"] .vx-ssv__frost{bottom:auto;top:calc(100cqw * 2 / 3)}
+}
+/* Mint G1 (Gal): the top square one cell to the right – both squares now stacked against the video */
+@media (width > 768px){ html[data-s="1"] .vx-ssv__deco i:nth-child(1){grid-column:1;grid-row:1} }
+/* Mint G1 (Gal): a third square – outer column, row 3, level with the frosted square on the video */
+@media (width > 768px){ html[data-s="1"] .vx-ssv__deco i:nth-child(3){display:block;grid-column:2;grid-row:3} }
+/* Mint G1 (Gal): mirrored – the squares at the right frame edge, then the video, the heading on the left; squares and frost mirrored too */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__deco{order:1}
+  html[data-s="1"] .vx-ssv__item{order:2;border-inline-start:.1rem solid var(--red-30,#f4b2c1);border-inline-end:.1rem solid var(--red-30,#f4b2c1)}
+  html[data-s="1"] .vx-ssv__txt{order:3;border-inline:0}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(1),html[data-s="1"] .vx-ssv__deco i:nth-child(2){grid-column:2}
+  html[data-s="1"] .vx-ssv__deco i:nth-child(3){grid-column:1}
+  html[data-s="1"] .vx-ssv__frost{left:auto;right:0}
+}
+/* Mint G (Gal): on the hue page the grid lines are grey, like the rest of this page (its gap rows: rgb(217,217,217)) – not the pink */
+.vx-ssv{border-bottom-color:rgb(217,217,217)}
+.vx-ssv__in{border-inline-color:rgb(217,217,217)}
+.vx-ssv__grid::before{border-top-color:rgb(217,217,217)}
+@media (width > 768px){
+  html[data-s] .vx-ssv__item,html[data-s] .vx-ssv__txt,html[data-s] .vx-ssv__img{border-inline-color:rgb(217,217,217)!important}
+}
+/* Mint G (Gal): on the page's own 7-column grid, so the video's edge sits on the page's column line (the line above and below):
+   squares 1/7 (two columns of 1/14) | video 2/7 | heading 4/7. The frosted square = the same size as the squares. */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__grid{grid-template-columns:repeat(14,minmax(0,1fr))}
+  html[data-s="1"] .vx-ssv__deco{grid-column:span 2}
+  html[data-s="1"] .vx-ssv__item{grid-column:span 4}
+  html[data-s="1"] .vx-ssv__txt{grid-column:span 8}
+  html[data-s="1"] .vx-ssv__frost{top:calc(100cqw / 2);width:calc(100cqw / 4);height:calc(100cqw / 4)}
+}
+/* Mint G: the line on the video's left edge drawn just outside it, so it falls exactly on the page's column line (no 1px step) */
+@media (width > 768px){ html[data-s="1"] .vx-ssv__item{border-inline-end:0!important;box-shadow:-.1rem 0 0 rgb(217,217,217)} }
+/* Mint G – mobile (Gal): like the site's "סרטונים" card on mobile (ss-videos): the video between two grid lines at 3.6rem from the edges,
+   the lines run on through the text under it; the heading at the card caption's size (2rem / 900 / 1.2). Lines grey, as on this page. */
+@media (width <= 768px){
+  html[data-s] .vx-ssv__item,html[data-s] .vx-ssv__txt{
+    background:linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat 3.6rem 0/.1rem 100%,
+               linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat calc(100% - 3.6rem) 0/.1rem 100%}
+  html[data-s] .vx-ssv__item{padding:0 3.6rem}
+  html[data-s] .vx-ssv__txt{display:block;margin:0;padding:2.2rem 5.6rem 3.6rem}
+  html[data-s] .vx-ssv__h{font-size:2rem;line-height:1.2;gap:0}
+}
+/* Mint G (Gal: "annoying gap"): no line between the video and the squares – the squares touch the video directly */
+@media (width > 768px){ html[data-s="1"] .vx-ssv__item{border-inline-start:0!important} }
+/* Mint G (Gal): the squares exactly the size of the order-samples squares below (site .decoration-frame: 8.55% of the frame, square).
+   Squares column = 2 x 8.55%; the video takes the rest up to the page's 3/7 column line, so its edge still sits on that line. */
+@media (width > 768px){
+  html[data-s="1"] .vx-ssv__grid{grid-template-columns:17.1% calc(300% / 7 - 17.1%) 1fr}
+  html[data-s="1"] .vx-ssv__deco,html[data-s="1"] .vx-ssv__item,html[data-s="1"] .vx-ssv__txt{grid-column:auto}
+  html[data-s="1"] .vx-ssv__frost{width:calc(100cqw * 8.55 / (300 / 7 - 17.1));height:calc(100cqw * 8.55 / (300 / 7 - 17.1));top:calc(200cqw * 8.55 / (300 / 7 - 17.1))}
+}
+/* Mint G (Gal): no line along the section's top – the green technical-details strip above already ends there; the video and squares touch it */
+html[data-s="1"] .vx-ssv__grid::before{content:none}
+/* Mint G – mobile (Gal): a separating strip under the section, like the page's own gap rows on desktop:
+   page grey (#f8f8f8), grey line top and bottom, the two grid lines run on through it */
+@media (width <= 768px){
+  html[data-s] .vx-ssv::after{content:"";display:block;height:4rem;border-top:.1rem solid rgb(217,217,217);
+    background:linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat 3.6rem 0/.1rem 100%,
+               linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat calc(100% - 3.6rem) 0/.1rem 100%,#f8f8f8}
+}
+/* Mint G – mobile (Gal): the gaps are in the section's own (white) background, and there is one above the video too.
+   Top: 4rem of white with the two grid lines, a full-width grey line where the video starts. Bottom strip: white, not the grey of the section below. */
+@media (width <= 768px){
+  html[data-s] .vx-ssv__item{padding-top:4rem;
+    background:linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat 0 3.9rem/100% .1rem,
+               linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat 3.6rem 0/.1rem 100%,
+               linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat calc(100% - 3.6rem) 0/.1rem 100%}
+  html[data-s] .vx-ssv::after{background:linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat 3.6rem 0/.1rem 100%,
+               linear-gradient(rgb(217,217,217),rgb(217,217,217)) no-repeat calc(100% - 3.6rem) 0/.1rem 100%,transparent}
+}
+/* Polyg 450 (Gal): "לכל המדריכים" under the videos, in the gap row below the banner, at the videos' far (left) end – like "לקולקציה המלאה" under the image on the hue page */
+@media (width > 768px){
+  .promotional-banner-container--vertical-video{overflow:visible!important}
+  .promotional-banner-container--vertical-video .vx-btn-moved{position:absolute!important;left:2.8rem;top:calc(100% + 2.4rem);width:auto!important;margin:0!important;padding:0!important;z-index:3}
+  .promotional-banner-container--vertical-video .vx-btn-moved .btn{margin:0!important}
+}
+/* the link is placed from the text column (its positioned box), which is the same width as the videos column: one column back = the videos' left end */
+@media (width > 768px){
+  .promotional-banner-container--vertical-video .vx-btn-moved{left:calc(-100% + 2.8rem)}
+}
+@media (width > 768px){
+  .promotional-banner-container--vertical-video .vx-btn-moved{left:calc(-100% + 2.8rem)!important;right:auto!important;top:calc(100% + 2.4rem)!important;bottom:auto!important;inset-inline:auto!important;inset-block:auto!important}
+  .promotional-banner-container--vertical-video .vx-btn-moved{left:calc(-100% + 2.8rem)!important;top:calc(100% + 2.4rem)!important}
+}
+/* Polyg 450 (Gal): gap rows above and below the videos banner as on the homepage collection banner (9.2rem), link 2.4rem under the banner like "לקולקציה המלאה" */
+@media (width > 768px){
+  .promotional-banner-gap:has(+ .promotional-banner .promotional-banner-container--vertical-video),
+  .promotional-banner:has(.promotional-banner-container--vertical-video) + .promotional-banner-gap{height:9.2rem!important;min-height:0!important;padding:0!important}
+  .promotional-banner-container--vertical-video .vx-btn-moved{top:100%!important}
+}
+/* Polyg 450: the site's lines in the (now 9.2rem) gap rows keep to the row – they were fixed at the old 12.1rem and ran out below */
+@media (width > 768px){
+  .promotional-banner-gap:has(+ .promotional-banner .promotional-banner-container--vertical-video),
+  .promotional-banner:has(.promotional-banner-container--vertical-video) + .promotional-banner-gap{overflow:hidden!important}
+  .promotional-banner-gap:has(+ .promotional-banner .promotional-banner-container--vertical-video) .border,
+  .promotional-banner:has(.promotional-banner-container--vertical-video) + .promotional-banner-gap .border{max-height:100%!important}
+}
+/* Polyg 450 (Gal): the videos banner and the gap rows above and below it on white, not the site's grey */
+@media (width > 768px){
+  .promotional-banner:has(.promotional-banner-container--vertical-video),
+  .promotional-banner-gap:has(+ .promotional-banner .promotional-banner-container--vertical-video),
+  .promotional-banner:has(.promotional-banner-container--vertical-video) + .promotional-banner-gap{background:#fff!important}
+}
+/* Polyg 450 (Gal): the banner heading as the page's other section titles (תכונות המוצר / מאמרים קשורים): 3.5rem, Black 900, line-height 1.1 – the desktop span had 700 */
+.promotional-banner-container--vertical-video .vertical-video__title-desktop{font-size:inherit!important;font-weight:900!important;line-height:1.1!important}
+/* Polyg 450 (Gal): heading-to-text gap as on the rest of the page (1.2rem, like "כל מה שצריך להכיר בתחום שלך"), not the banner's 3.2rem */
+@media (width > 768px){ .promotional-banner-container--vertical-video .title-container h2.title{padding-bottom:1.2rem!important;margin-bottom:0!important} }
+@media (width > 768px){ html body .promotional-banner-container.promotional-banner-container--vertical-video .title-container.border-container h2.title.title{padding-bottom:1.2rem!important;margin-bottom:0!important} }
+/* Polyg 450: the same rules on the banner's own classes (no :has – Gal's browser did not apply those): white, 9.2rem gap rows, lines kept to the rows */
+@media (width > 768px){
+  .promotional-banner--vertical-video,.promotional-banner-gap--vertical-video,
+  .promotional-banner--vertical-video .title-container,.promotional-banner--vertical-video .media-container,
+  .promotional-banner--vertical-video .promotional-banner-container{background:#fff!important}
+  .promotional-banner-gap--vertical-video{height:9.2rem!important;min-height:0!important;padding:0!important;overflow:hidden!important}
+  .promotional-banner-gap--vertical-video .border{max-height:100%!important}
+}
+/* Polyg 450 (Gal): the site paints the grey on a full-width ::before behind the banner and its gap rows – that layer white too */
+@media (width > 768px){
+  .promotional-banner--vertical-video::before,.promotional-banner-gap--vertical-video::before{background:#fff!important;background-color:#fff!important}
+}
+/* Polyg 450 (Gal): now that the rows are white, a full-width grid line where the upper gap row starts (the lower one's top already sits on the banner's bottom line) */
+@media (width > 768px){ .promotional-banner-gap--vertical-video::before{box-shadow:inset 0 .1rem 0 var(--red-30,#f4b2c1)} }
+/* Polyg 450 – squares as graphics in the text column (Gal): 3 options (html[data-sq]). One square = the site's decoration square:
+   8.55% of the frame = 17.1% of this half-width column (cqw). Anchored to the bottom of the column, on the empty space under the text. */
+.vx-pq{display:none}
+@media (width > 768px){
+  .promotional-banner--vertical-video .title-container{container-type:inline-size;position:relative}
+  .vx-pq{--s:17.1cqw;display:block;position:absolute;inset:0;pointer-events:none;z-index:6}
+  .vx-pq i,.vx-pq b{position:absolute;display:none;width:var(--s);height:var(--s);background:#f8ccd6}
+  .vx-pq-frost{background:rgba(255,255,255,.2)!important;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+  .promotional-banner-container:has(.is-full) .vx-pq-frost{display:none!important}
+  /* A – steps up from the video, pink; a frosted square on the video's edge */
+  html[data-sq="a"] .vx-pq i:nth-child(-n+3),html[data-sq="a"] .vx-pq-frost{display:block}
+  html[data-sq="a"] .vx-pq i:nth-child(1){left:0;bottom:0}
+  html[data-sq="a"] .vx-pq i:nth-child(2){left:var(--s);bottom:var(--s)}
+  html[data-sq="a"] .vx-pq i:nth-child(3){left:calc(var(--s) * 2);bottom:calc(var(--s) * 2)}
+  html[data-sq="a"] .vx-pq-frost{left:calc(var(--s) * -1);bottom:var(--s)}
+  /* B – a red square in the frame's corner, a pink one on the diagonal */
+  html[data-sq="b"] .vx-pq i:nth-child(-n+2){display:block}
+  html[data-sq="b"] .vx-pq i:nth-child(1){right:0;bottom:0;background:#db0032}
+  html[data-sq="b"] .vx-pq i:nth-child(2){right:var(--s);bottom:var(--s)}
+  /* C – a row of grid cells along the bottom from the video: pink grid lines, one cell red, one pink */
+  html[data-sq="c"] .vx-pq i{display:block;bottom:0;background:transparent;box-shadow:inset 0 0 0 .1rem #f4b2c1}
+  html[data-sq="c"] .vx-pq i:nth-child(1){left:0;background:#db0032;box-shadow:none}
+  html[data-sq="c"] .vx-pq i:nth-child(2){left:var(--s)}
+  html[data-sq="c"] .vx-pq i:nth-child(3){left:calc(var(--s) * 2);background:#f8ccd6;box-shadow:none}
+  html[data-sq="c"] .vx-pq i:nth-child(4){left:calc(var(--s) * 3)}
+}
+/* the square unit from the full column (the layer itself is the container – the text column has padding) */
+@media (width > 768px){
+  .promotional-banner--vertical-video .title-container{container-type:normal}
+  .vx-pq{container-type:inline-size;--s:17.1cqw}
+  .vx-pq i,.vx-pq b{width:17.1cqw;height:17.1cqw}
+}
+/* Polyg 450 – A (Gal): no top square, the middle one moved down onto the bottom row (two side by side from the video); squares in the grid lines' red (#f4b2c1) */
+@media (width > 768px){
+  html[data-sq="a"] .vx-pq i:nth-child(3){display:none}
+  html[data-sq="a"] .vx-pq i:nth-child(2){bottom:0}
+  html[data-sq="a"] .vx-pq i{background:var(--red-30,#f4b2c1)}
+}
+/* Polyg 450 – A (Gal): the right square (away from the video) moved up two rows */
+@media (width > 768px){ html[data-sq="a"] .vx-pq i:nth-child(2){bottom:calc(var(--s) * 2)} }
+/* Polyg 450 – A (Gal): that square one more to the left – above the bottom one, against the video (checker with the frosted square) */
+@media (width > 768px){ html[data-sq="a"] .vx-pq i:nth-child(2){left:0} }
+/* Polyg 450 (Gal): the frosted square stays while the video plays (clicks pass through it) */
+@media (width > 768px){ html[data-sq] .promotional-banner-container:has(.is-full) .vx-pq-frost,html[data-sq] .promotional-banner--vertical-video .vx-pq-frost{display:block!important} }
+/* Gal: the frosted square stays on every video while it plays (Mint too) – it never takes clicks */
+@media (width > 768px){ html[data-s="1"] .vx-ssv__item:has(.is-full) .vx-ssv__frost{opacity:1!important} .vx-ssv__frost,.vx-pq-frost{pointer-events:none!important} }
+/* Polyg 450 (Gal): the line at the top of the upper gap row runs to the screen edges – the row no longer clips (that clipped the full-width layer to the frame);
+   the site's lines in the row are held to the row's height instead */
+@media (width > 768px){
+  .promotional-banner-gap--vertical-video,
+  .promotional-banner-gap:has(+ .promotional-banner .promotional-banner-container--vertical-video),
+  .promotional-banner:has(.promotional-banner-container--vertical-video) + .promotional-banner-gap{overflow:visible!important}
+  .promotional-banner-gap--vertical-video .border:not(.top):not(.bottom){height:100%!important;max-height:100%!important}
+}
+/* the site's lines in those rows keep their old height (set by its animation): clip the rows top and bottom only, so the full-width layer still reaches the screen edges */
+@media (width > 768px){ .promotional-banner-gap--vertical-video{clip-path:inset(0 -100vw)} }
+/* Master / course banner (Gal): the strip above the videos keeps only the frame lines – no 2/3 line, no line between the videos */
+@media (width > 768px){ .vx-master-banner > .promotional-banner-gap:first-child .border.two-three,
+  .vx-master-banner > .promotional-banner-gap:first-child .border.two-three-vertical{display:none!important} }
+/* Gal: "the grid moves with the scroll" – the academy page's <main> has overflow-x:hidden, which makes it a scroller of its own;
+   the gap rows' site lines (145px in a 110px row) overflowed it, so <main> scrolled ~35px inside the page and the lines slid.
+   clip = no scroller; and the gap rows' line box is held to the row */
+/* (main is left exactly as on the site – the section itself must not overflow it) */
+@media (width > 768px){ .promotional-banner-gap--vertical-video > .border-container{height:100%!important;max-height:100%!important;overflow:hidden!important} }
+/* Master / course banner (Gal): the strip BELOW the videos also keeps only the frame lines; the banner's own right frame line is shown
+   (it sat under the white text column) */
+@media (width > 768px){
+  .vx-master-banner > .promotional-banner-gap:last-child .border.two-three,
+  .vx-master-banner > .promotional-banner-gap:last-child .border.two-three-vertical{display:none!important}
+  .vx-master-banner .promotional-banner--vertical-video > .border.right{z-index:7}
+}
+/* Gal: wherever the vertical-video banner is (Polyg, Master, course) – the strips above and below the videos keep only the frame lines */
+@media (width > 768px){
+  .promotional-banner-gap--vertical-video .border.two-three,
+  .promotional-banner-gap--vertical-video .border.two-three-vertical{display:none!important}
+  /* course: the page above already closes with its own line (the syllabus row) – no second line on top of it; Master keeps the line (Gal) */
+  .academy-main-content:has(.course-accordion-section) + .vx-master-banner > .promotional-banner-gap:first-child::before{box-shadow:none!important}
+}
+/* course (Gal): under the empty left column the syllabus line is missing – draw it from the frame line to the syllabus row
+   (the sidebar column is 35.4rem wide, as in the page's grid) */
+@media (width > 768px){
+  .academy-main-content:has(.course-accordion-section) + .vx-master-banner > .promotional-banner-gap:first-child::after{
+    content:"";position:absolute;top:0;left:0;width:35.4rem;height:.1rem;background:var(--red-30,#f4b2c1);z-index:2;pointer-events:none}
+}
+/* Gal: the pair sits on the page's own grid line – academy pages: the sidebar line, 35.4rem from the frame (--ln).
+   w0 = today's video width (half the banner, minus the gap, halved); the banner keeps 54.8rem unless the video gets wider (9:16).
+   Chosen B (Gal 2026-12-14): the gap stays 2.8rem, both videos grow (9:16) until the right video starts on the line. (A gap-grows / C video=column dropped) */
+@media (width > 768px){
+  html[data-al] .vx-master-banner .promotional-banner-container--vertical-video{container-type:inline-size;--ln:35.4rem;--g:2.8rem}
+  html[data-al] .vx-master-banner .promotional-banner--vertical-video .media-container{flex:0 0 auto!important;width:var(--mw)!important;max-width:none!important}
+  html[data-al] .vx-master-banner .promotional-banner--vertical-video .title-container{flex:1 1 0!important;width:auto!important;min-width:0!important}
+  html[data-al] .vx-master-banner .vx-promo-pair{justify-content:space-between}
+  html[data-al] .vx-master-banner .vx-promo-pair > .vx-cell{flex:0 0 var(--vw)!important;width:var(--vw)!important}
+  html[data-al] .vx-master-banner .promotional-banner--vertical-video > .promotional-banner-container > .border.two-three,
+  html[data-al] .vx-master-banner .promotional-banner--vertical-video > .promotional-banner-container > .border.two-three-vertical,
+  html[data-al] .vx-master-banner .promotional-banner-container--vertical-video > .border.two-three,
+  html[data-al] .vx-master-banner .promotional-banner-container--vertical-video > .border.two-three-vertical{display:none!important}
+  html[data-al="b"] .vx-master-banner .promotional-banner-container--vertical-video{--vw:calc(var(--ln) - var(--g));--mw:calc(2 * var(--ln) - var(--g));height:max(54.8rem, calc(var(--vw) * 16 / 9))!important}
+  html[data-al="b"] .vx-master-banner .promotional-banner--vertical-video{height:auto!important;max-height:none!important}
+}
+
+/* Side (Gal): components with text and media side by side work both ways – the same component mirrored (html[data-flip="1"]).
+   Demo: the frame is mirrored as a whole (lines, squares, columns), text and media are turned back so they read normally.
+   For the developer: one modifier (e.g. is-flipped) that swaps the column order. Mobile has no side – always the same order. */
+@media (width > 768px){
+  html[data-flip="1"] :is(.vx-ssv__grid){transform:scaleX(-1)}
+  html[data-flip="1"] :is(.vx-ssv__grid) :is(h2,h3,p,a,img,picture,video,.pvs-media,.vr-trigger,.vx-cell):not(:is(h2,h3,p,a,img,picture,video,.pvs-media,.vr-trigger,.vx-cell) *){transform:scaleX(-1)}
+}
+/* Standalone: the columns swap (no mirror), so the text column stays a normal RTL column:
+   title and text right-aligned, always 4.4rem from the line on their right (the frame, or the video when flipped). */
+.vr-solo__txt,.vr-solo__p{text-align:right}
+@media (width > 768px){
+  html[data-flip="1"] .vr-solo__row{direction:ltr}
+  html[data-flip="1"] .vr-solo__row > *{direction:rtl}
+  html[data-flip="1"] .vr-solo__k::after{left:calc(42.66% - .05rem)}
+}
+/* Two-verticals banner, flipped (Gal): text | videos | squares. The squares leave the text column (off the title)
+   and step down from the right frame line toward the videos; the videos move left by one square (8.55% of the frame). */
+@media (width > 768px){
+  html[data-flip="1"] .promotional-banner-container--vertical-video{direction:ltr!important;flex-direction:row!important;padding-right:8.55%!important;box-sizing:border-box!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video > *{direction:rtl}
+  html[data-flip="1"] .promotional-banner-container--vertical-video > .title-container{order:1!important;flex:1 1 0!important;width:auto!important;max-width:none!important;min-width:0!important;position:static!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video > .media-container{order:2!important;flex:0 0 50%!important;width:50%!important;max-width:none!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq{--s:8.55cqw!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq > *{width:8.55cqw!important;height:8.55cqw!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq i{display:none!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq i:nth-child(1),
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq i:nth-child(2){display:block!important;left:auto!important;right:0!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq i:nth-child(1){bottom:0!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq i:nth-child(2){bottom:17.1cqw!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video .vx-pq-frost{left:auto!important;right:8.55cqw!important;bottom:8.55cqw!important}
+  html[data-flip="1"] .promotional-banner-container--vertical-video > .border{display:none}
+}
+/* Mint squares: stacked squares sit on fractional pixels, so a hairline seam showed between them (Gal) – each square bleeds half a pixel to close it */
+html[data-s="1"] .vx-ssv__deco i{box-shadow:0 0 0 .5px rgb(163,171,154)}
+
+/* Three verticals: all three fit on desktop – the arrows show only on mobile, where the row scrolls (Gal: like 4+) */
+@media (width > 768px){ .vr-arrows--m{display:none} }
+
+/* touch / mobile player bar (Gal: no hover on mobile – the bar shows from the start, not only on tap):
+   Vimeo runs without its own controls there; taps go to our layer (tap = play / pause), the bar sits on the bottom of the video. */
+.pvs-media.has-ctl > iframe.vx-full{pointer-events:none!important}
+.vx-ctl{position:absolute;left:0;right:0;bottom:0;z-index:7;direction:ltr;display:flex;align-items:center;gap:1rem;padding:2.4rem 1.2rem .8rem;
+  background:linear-gradient(transparent,rgba(0,0,0,.55));color:#fff;font-family:Simpler,sans-serif;font-size:1.2rem;line-height:1}
+.vx-ctl button{flex:none;width:2.8rem;height:2.8rem;padding:.4rem;border:0;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.vx-ctl button svg{width:100%;height:100%;display:block}
+.vx-ctl-track{flex:1;height:.4rem;background:rgba(255,255,255,.35);position:relative;cursor:pointer;touch-action:none}
+.vx-ctl-track::before{content:"";position:absolute;inset:-1.2rem 0}   /* bigger tap area */
+.vx-ctl-track i{position:absolute;left:0;top:0;bottom:0;width:0;background:#db0032}
+.vx-ctl-t{flex:none;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* touch / mobile bar (Gal): only after the tap – before it the cover keeps just its play button */
+.pvs-media.has-ctl:not(.is-full) .vx-ctl{display:none}
+/* academy mobile pair (Gal: "the grid on mobile doesn't look good"): the videos sit right on the top line, a line closes them below,
+   and each video's side lines run only along the video – no line stubs above or below */
+@media (width <= 768px){
+  .vx-vsec .vx-pair > .vx-cell{padding-block:0!important}
+}
+/* mobile pairs (Gal: "in the grid, lines right and left, like the article card"): the videos stay inside the page frame –
+   one video at the frame's width, a line on each side, swipe to the next; nothing runs off the screen */
+@media (width <= 768px){
+  .promotional-banner-container--vertical-video{grid-template-columns:minmax(0,1fr)!important}
+  .promotional-banner-container--vertical-video .media-container,.promotional-banner-container--vertical-video .media-wrapper{min-width:0!important;max-width:100%!important}
+  .vx-promo-pair{max-width:100%}
+  .vx-promo-pair > .vx-cell{width:100%!important;box-shadow:inset .1rem 0 0 var(--red-30,#f4b2c1),inset -.1rem 0 0 var(--red-30,#f4b2c1)}
+  .vx-vsec .vx-pair{padding-inline:0!important;margin-inline:3.6rem}
+  .vx-vsec .vx-pair > .vx-cell{width:100%!important;flex:none}
+  .vx-vsec .vx-pair > .vx-cell > .pvs-media{width:100%!important;height:auto!important;aspect-ratio:9/16;flex:none}
+  .vx-vsec .vx-pair > .vx-cell:first-child{border-right:.1rem solid var(--red-30,#f4b2c1)}
+}
+/* academy mobile pair (Gal: "sits close to the footer"): the page's own 10rem bottom space (content-layout padding) after the closing line */
+@media (width <= 768px){ .vx-vsec{padding-bottom:10rem} .content-layout .vx-vsec{padding-bottom:0} }   /* inside content-layout the page already gives it */
+/* Standalone on mobile (Gal: "I want a grid too"): the frame lines (3.6rem in) run down both sides, a full-width line above the text,
+   between the text and the video and under the video; the video takes the frame's width */
+@media (width <= 768px){
+  .vr-solo__k{margin-inline:3.6rem;box-shadow:inset .1rem 0 0 var(--red-30,#f4b2c1),inset -.1rem 0 0 var(--red-30,#f4b2c1)!important}
+  .vr-solo__row::before{display:block!important}
+  .vr-solo__txt{padding:3.2rem 2rem}
+  .vr-solo__vid{position:relative}
+  .vr-solo__vid::before{content:"";position:absolute;top:0;left:0;right:0;height:.1rem;border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) fill 0 / 0 / 0 100vw;z-index:5;pointer-events:none}
+  .vr-solo__bot{padding:2.4rem 2rem 3.2rem}
+  /* careers: the component sits right on the list's closing line (no strip and second line above it), and the page's bottom padding
+     does not add a strip and a second line below it */
+  .archive-career > .vr-solo{margin-top:-4rem}
+  .archive-career:has(> .vr-solo:last-child){padding-bottom:0}
+}
+/* academy mobile pair: the closing line under the videos runs to the screen edges like every other horizontal line (Gal) */
+@media (width <= 768px){
+  .vx-vsec .academy-content-column{position:relative}
+  .vx-vsec .academy-content-column::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.1rem;background:var(--red-30,#f4b2c1);pointer-events:none}
+}
+/* Mobile = like Touch of Mint (Gal: "looks great there"): a line on top, the frame lines (3.6rem in) running unbroken down both sides,
+   4rem of space, the video at the frame's width, 4rem of space, a closing line. No lines of their own on the video cells. */
+@media (width <= 768px){
+  .vx-vsec .academy-content-column::before{content:"";position:absolute;top:0;bottom:0;left:3.6rem;right:3.6rem;border-inline:.1rem solid var(--red-30,#f4b2c1);pointer-events:none;z-index:1}
+  .vx-vsec .vx-pair{padding-block:4rem!important}
+  .vx-vsec .vx-pair > .vx-cell,.vx-vsec .vx-pair > .vx-cell:first-child{border:0!important;box-shadow:none!important}
+  /* standalone */
+  .vr-solo__vid::before{display:none}
+  .vr-solo__row::after{display:none!important}
+  .vr-solo::after{display:block!important}
+  .vr-solo__txt{padding:4rem 2rem 3.2rem}
+  .vr-solo:has(.vr-solo__bot:empty) .vr-solo__k{padding-bottom:4rem}
+}
+/* promo banner button on mobile (Gal: "should be further left"): on the content edge like the site's other left buttons (לקטלוג המלא, כל גווני המניפה = 51px) */
+@media (width <= 768px){ .promotional-banner-container .btn-container.hidden-desktop .btn{margin-left:0} }
+/* academy mobile pair: the banner's title, as on desktop – the site's mobile banner title (3rem / 900 / red), inside the frame like the careers title */
+.vx-vsec__h{font-family:Simpler,sans-serif;font-size:3rem;line-height:3.3rem;font-weight:900;color:#DB0032;margin:0;padding:4rem 5.6rem 0;text-align:right;position:relative;z-index:2}
+@media (width <= 768px){ .vx-vsec .vx-vsec__h + .vx-pair{padding-top:3.2rem!important} }
+/* Gal: "the grid line should sit on the video" – the closing line touches the video's bottom (no space under it) */
+@media (width <= 768px){
+  .vx-vsec .vx-pair{padding-bottom:0!important}
+  .vr-solo:has(.vr-solo__bot:empty) .vr-solo__k{padding-bottom:0}
+}
+/* Gal: a grid line on top of the video too (lines on all 4 edges) – full width, touching the video */
+@media (width <= 768px){
+  .vx-vsec .vx-vsec__h{padding-bottom:3.2rem}
+  .vx-vsec .vx-vsec__h::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.1rem;background:var(--red-30,#f4b2c1)}
+  .vx-vsec .vx-vsec__h + .vx-pair{padding-top:0!important}
+  .vr-solo__vid::before{display:block}
+}
+@media (width <= 768px){ .vx-vsec .vx-vsec__h::after{background:none;border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) fill 0 / 0 / 0 100vw} }
+/* Polyg 450 mobile (Gal: "needs a bottom grid line"): the usage section (the video banner) closes with a line, full width like the banner's other lines */
+@media (width <= 768px){
+  .product-page-info-accordion-mobile .accordion-item--usage{position:relative}
+  .product-page-info-accordion-mobile .accordion-item--usage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.1rem;border-image:conic-gradient(#f4b2c1 0 0) fill 0 / 0 / 0 100vw;pointer-events:none;z-index:2}
+}
+/* Gal: also a line between the "אופן שימוש" header and the banner title (when open) */
+@media (width <= 768px){
+  .product-page-info-accordion-mobile .accordion-item--usage .accordion-header{position:relative}
+  .product-page-info-accordion-mobile .accordion-item--usage input:checked ~ .accordion-header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:.1rem;border-image:conic-gradient(#f4b2c1 0 0) fill 0 / 0 / 0 100vw;pointer-events:none;z-index:2}
+}
+/* careers mobile (Gal: "double line"): the component sits on the list's 3px closing line – that line is its top line, no second one */
+@media (width <= 768px){ .archive-career > .vr-solo .vr-solo__row::before{display:none!important} }
+/* careers mobile (Gal: "still a double line"): the list's 3px closing line reads as double next to the frame lines – when the video component
+   sits on it, it is a regular 1px grid line */
+@media (width <= 768px){ .archive-career:has(> .vr-solo) .career-lobby-bottom-border{border-bottom-width:.1rem!important} }
+/* Polyg 450 mobile = the Course/Master mobile section + the banner's description and link; even 3.2rem steps under the video */
+@media (width <= 768px){
+  .vx-pm{padding-bottom:0!important}
+  .vx-pm .academy-content-column{border-top:0}
+  .vx-pm .academy-content-column > .vx-vsec__h::before{content:"";position:absolute;left:0;right:0;top:0;height:.1rem;border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) fill 0 / 0 / 0 100vw}
+  .vx-vsec__p{margin:0;padding:3.2rem 5.6rem 0;font-family:Simpler,sans-serif;font-size:1.6rem;line-height:2.4rem;color:#333032;text-align:right;position:relative;z-index:2}
+  .vx-vsec__btn{padding:3.2rem 5.6rem;display:flex;justify-content:flex-end;position:relative;z-index:2}
+  .vx-vsec__btn .btn-container{margin:0;padding:0;width:auto}
+  .vx-vsec__btn .btn{margin:0!important}
+}
+@media (width <= 768px){ .vx-vsec__p::before{content:"";position:absolute;left:0;right:0;top:0;height:.1rem;border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) fill 0 / 0 / 0 100vw} }
+/* collections: the large square mood tile – image or video fills the square (vertical videos crop to it) */
+.vx-mtile{position:relative;overflow:hidden;aspect-ratio:1/1}
+.vx-mtile > .pvs-media,.vx-mtile > .vx-mimg{position:absolute!important;inset:0;width:100%!important;height:100%!important;max-width:none!important;aspect-ratio:auto!important;margin:0!important}
+.vx-mtile > .pvs-media .pvs-poster{width:100%;height:100%;object-fit:cover}
+.vx-mimg{background-size:cover;background-position:center}
+/* single-collection grids run ltr (single-group-reverse) – the mood tile sits on the right like in multi-group collections */
+@media (width > 768px){ .collection-hues-grid.single-group-reverse > .vx-mtile{grid-column:5 / span 3;grid-row:1 / span 3} }
+/* careers (Gal: "no need for both lines here"): the component ends the job list – no empty strip after it, and the next section's
+   own top line is the line under the video (no second line of our own) */
+.archive-career:has(> .vr-solo:last-child){padding-bottom:0!important}
+.archive-career > .vr-solo:last-child .vr-solo__row::after,.archive-career > .vr-solo:last-child::after{display:none!important}
+/* collection mood tile (Gal: "should look like this"): the mood pause – no fill, a thin white outline all round, white icon */
+body[data-btn] .vx-mtile .pvs-ctrl--corner{background:transparent;border:.1rem solid #fff}
+body[data-btn] .vx-mtile .pvs-ctrl--corner button{color:#fff;background:transparent}
+/* mobile (Gal): Master – the page's end padding (100px, for the footer) sat between the text and the video section */
+@media (width <= 768px){ .content-layout:has(~ .vx-vsec){padding-bottom:0} }
+/* mobile (Gal): Polyg – the video section read as part of "מסמכים ותווים": the accordion closes with a line, then the site's section gap (72px, as before "מאמרים קשורים") */
+@media (width <= 768px){
+  body:has(.vx-pm) .product-page-info-accordion-mobile .accordion-item:last-child{border-bottom:.1rem solid #f4b2c1}
+  .vx-pm{margin-top:7.2rem}
+}
+/* mosaic (Gal: "add grid lines", then "not between the images, only in the padding – like the articles and the horizontal videos"): at the top and bottom
+   edge of every outer tile (.is-ol / .is-or, set in vx.js by position) a line runs from the frame to the screen edge; nothing in the gutters or between rows */
+.vr-mix .vr-tile{--ol:0;--or:0}
+.vr-mix .vr-tile.is-ol{--ol:100vw}.vr-mix .vr-tile.is-or{--or:100vw}
+.vr-mix .vr-tile:is(.is-ol,.is-or)::before,.vr-mix .vr-tile:is(.is-ol,.is-or)::after{content:"";position:absolute;left:0;right:0;height:.1rem;pointer-events:none;
+  border-image:conic-gradient(var(--red-30,#f4b2c1) 0 0) 0 1 / 0 var(--or) 0 var(--ol) / 0 var(--or) 0 var(--ol)}
+.vr-mix .vr-tile::before{top:0}.vr-mix .vr-tile::after{bottom:2.8rem}
+@media (width <= 768px){ .vr-mix .vr-tile::after{bottom:1.6rem} }
+/* three verticals: the middle tile has two side lines, so it came out 2px shorter than its neighbours – stretch it to the row's line */
+@media (width > 768px){ .vr-gal--cv3v .vr-tile--v .vr-trigger{flex:1 0 auto} }
+/* sideways rows (Gal: "no need for the scroll mark"): never a visible scrollbar – the cut-off next video and the arrows say there is more */
+.vr-vset,.vr-vtrack,.vr-track,.vr-grid,.vr-compare,.vx-pair,.vx-promo-pair{scrollbar-width:none!important;-ms-overflow-style:none}
+:is(.vr-vset,.vr-vtrack,.vr-track,.vr-grid,.vr-compare,.vx-pair,.vx-promo-pair)::-webkit-scrollbar{display:none!important;width:0;height:0}
+/* every sideways row on mobile (Gal: "one at a time, bigger, scrolling left" + "show the next one at the side" + "progress bar, arrows under the image, leave room for the title"):
+   the item starts on the frame line (3.6rem), the next one peeks in at the left; under the row: the site's progress dashes + the arrows (.vr-nav, built in vx.js).
+   The mosaic is NOT one of these rows (its mobile form is below). */
+.vr-nav{display:none}
+@media (width <= 768px){
+  .vr-head .vr-arrows{display:none}
+  :is(.vr-grid,.vr-track,.vr-vset,.vr-vtrack,.vx-spec-m > .vx-pair){display:flex!important;gap:1.6rem!important;padding:0 3.6rem!important;scroll-padding-inline:3.6rem;
+    overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none}
+  :is(.vr-grid,.vr-track,.vr-vset,.vr-vtrack,.vx-spec-m > .vx-pair) > *{box-sizing:border-box;flex:0 0 calc(100vw - 8.8rem)!important;width:auto;min-width:0;order:0!important;
+    border:0!important;border-inline:.1rem solid var(--red-30,#f4b2c1)!important;scroll-snap-align:start;scroll-snap-stop:always}
+  :is(.vr-vset,.vr-vtrack,.vx-spec-m > .vx-pair) > .vx-cell > .pvs-media{width:100%!important;height:auto;aspect-ratio:9/16}
+  .vx-spec-m > .vx-pair > .vx-cell{padding-block:0!important}
+  .vr-nav{display:flex;align-items:center;justify-content:space-between;padding:2.4rem 3.6rem;border-top:.1rem solid var(--red-30,#f4b2c1)}
+  /* the site's own dashes (leading-blog / hue-blog .btn-tab): 1.6 x 0.1rem, active 0.3rem red, 1.1rem apart */
+  .vr-dots{display:flex;align-items:center;gap:1.1rem;height:.3rem}
+  .vr-dots i{width:1.6rem;height:.1rem;background:var(--red-30,#f4b2c1);transition:.3s ease}
+  .vr-dots i.is-on{height:.3rem;background:var(--red-main,#db0032)}
+}
+@media (width <= 768px){ .vx-spec-m{border-top:.1rem solid var(--red-30,#f4b2c1)} } /* the pair has a line on its top edge too */
+/* mosaic on mobile (chosen by Gal from Mobbin, Particle News "Images"): two rows of ONE height that slide together; every item keeps its own format, so a 16:9
+   is wide and a 9:16 is narrow. --w = a 16:9's width (as in the other rows); the gap is the one that makes three 9:16 + two gaps exactly as wide as one 16:9.
+   Full-width lines above and below the block and where the two rows meet (end of this file); no vertical lines between the pictures. Free scroll, no snapping (the two rows do not share edges). */
+.vr-just{display:none}
+@media (width <= 768px){
+  .vr-mix > :not(.vr-just):not(.vr-nav){display:none!important}
+  .vr-just{--w:calc(100vw - 8.8rem);--h:calc(var(--w) * .5625);--g:calc(var(--w) * .025390625);display:block;padding:0 3.6rem;
+    overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;scrollbar-width:none}
+  .vr-just::-webkit-scrollbar{display:none}
+  .vr-jin{display:flex;flex-direction:column;align-items:flex-start;gap:var(--g);width:max-content}
+  /* rows of different length end together, no hole: a row that has shown its last picture (its left end on the frame line) stays there while the longer one goes on */
+  .vr-jrow{display:flex;gap:var(--g);width:max-content;position:sticky;right:calc(100vw - 3.6rem - var(--len))}
+  .vr-jrow > .vr-tile--v .vx-pb{transform:translate(-50%,-50%) scale(.75)!important}   /* narrow picture, smaller play button */
+  .vr-jrow > .vr-tile{flex:none;width:var(--w);height:var(--h);padding:0!important;border:0!important}
+  .vr-jrow > .vr-tile--v{width:calc(var(--h) * .5625)}
+  .vr-jrow > .vr-tile::before,.vr-jrow > .vr-tile::after{content:none!important}
+  .vr-jrow > .vr-tile > :is(.vr-trigger,.vr-img){width:100%;height:100%;aspect-ratio:auto}
+}
+/* keyboard focus on the rows and their arrows (shown for keyboard only) */
+:is(.vr-grid,.vr-track,.vr-vset,.vx-pair,.vr-just):focus-visible{outline:.2rem solid #db0032;outline-offset:-.2rem}
+.vr-arrow:focus-visible{outline:.2rem solid #db0032;outline-offset:.2rem}
+/* full-width grid lines on mobile (Gal: "the grid lines must go on across the whole width"): every horizontal line runs from screen edge to screen edge and touches the pictures.
+   - where the two mosaic rows meet: one box as wide as everything that scrolls (pictures + both side paddings), its top line on the upper pictures' edge, its bottom line on the lower ones'
+   - the line above a row used to hide behind the pictures: the row starts right under it */
+@media (width <= 768px){
+  .vr-jin{position:relative;min-width:100%}
+  .vr-jin::before{content:"";position:absolute;left:-3.6rem;right:-3.6rem;top:var(--h);height:var(--g);box-sizing:border-box;border-block:.1rem solid var(--red-30,#f4b2c1);pointer-events:none}
+  .pvs-hl + :is(.vr-grid,.vr-track,.vr-vset,.vr-vtrack),.vr-just{margin-top:.1rem}
+}

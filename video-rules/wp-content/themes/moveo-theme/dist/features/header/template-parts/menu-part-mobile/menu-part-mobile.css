@@ -1,0 +1,131 @@
+:root {
+  --header-height: 6.7rem;
+}
+@media (width > 768px) {
+  :root {
+    --header-height: 11.2rem;
+  }
+}
+
+@keyframes appear {
+  from {
+    display: none;
+    opacity: 0;
+  }
+  to {
+    display: grid;
+    opacity: 1;
+  }
+}
+@keyframes vanish {
+  from {
+    display: grid;
+    opacity: 1;
+  }
+  to {
+    display: none;
+    opacity: 0;
+  }
+}
+@keyframes appear-block {
+  from {
+    display: none;
+    opacity: 0;
+  }
+  to {
+    display: block;
+    opacity: 1;
+  }
+}
+@keyframes vanish-block {
+  from {
+    display: block;
+    opacity: 1;
+  }
+  to {
+    display: none;
+    opacity: 0;
+  }
+}
+.menu-part-mobile {
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 0;
+  left: 0;
+  background-color: var(--white-main);
+  animation: vanish-block 0s forwards;
+  opacity: 0;
+}
+.menu-part-mobile.active {
+  animation: appear-block 0.3s ease forwards;
+  z-index: 1;
+}
+.menu-part-mobile.close {
+  animation: vanish-block 0.3s ease forwards;
+}
+.menu-part-mobile .title-container {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  padding: 0 3.6rem;
+  align-items: center;
+  height: 7rem;
+  border-bottom: 1px solid var(--red-main);
+  margin-bottom: 0.5rem;
+}
+.menu-part-mobile .title-container h3 {
+  color: var(--red-main);
+  font-size: 1.8rem;
+  font-weight: 600;
+  line-height: 130%;
+}
+.menu-part-mobile .title-container .btn-back {
+  justify-self: start;
+  width: 2.8rem;
+  height: 2.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+}
+.menu-part-mobile .navigation-items {
+  padding: 0 3.6rem;
+}
+.menu-part-mobile .navigation-items .navigation-item {
+  border-bottom: 1px solid var(--red-10, #fbe5ea);
+  display: grid;
+  grid-template-rows: 5.7rem 0fr;
+  transition: 0.3s ease;
+}
+.menu-part-mobile .navigation-items .navigation-item.active {
+  grid-template-rows: 5.7rem 1fr;
+}
+.menu-part-mobile .navigation-items .navigation-item.active .btn-parent svg {
+  rotate: 180deg;
+}
+.menu-part-mobile .navigation-items .navigation-item .btn-parent {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 0;
+  color: var(--red-main);
+  padding-inline-end: 0.6rem;
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 150%;
+}
+.menu-part-mobile .navigation-items .navigation-item .btn-parent svg {
+  transition: 0.3s ease;
+}
+.menu-part-mobile .navigation-items .navigation-item .sub-menu-container {
+  overflow: hidden;
+}
+.menu-part-mobile .navigation-items .navigation-item .sub-menu-container .sub-navigation-items {
+  margin-top: 0.4rem;
+  margin-bottom: 1.6rem;
+  display: grid;
+  gap: 1.3rem;
+}
+.menu-part-mobile .navigation-items .navigation-item .sub-menu-container .sub-navigation-items .sub-navigation-item .category-link-btn {
+  width: 100%;
+  margin-top: 0.7rem;
+}

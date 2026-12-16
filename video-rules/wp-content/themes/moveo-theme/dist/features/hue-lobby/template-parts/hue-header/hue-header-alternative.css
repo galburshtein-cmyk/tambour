@@ -1,0 +1,295 @@
+.hue-lobby-alternative {
+  padding-top: 0;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative {
+    padding-top: 0;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background-color: transparent;
+  border-radius: 0;
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  position: relative;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content {
+    align-items: flex-start;
+    margin-bottom: 5.5rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  padding-bottom: 13.6rem;
+  color: #DB0032;
+  text-transform: uppercase;
+  padding-top: 1.2rem;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header {
+    flex-direction: column-reverse;
+    align-items: flex-end;
+    justify-content: flex-end;
+    width: 100%;
+    padding-inline-end: 2.1rem;
+    gap: 2.6rem;
+    padding-bottom: 0rem;
+    margin-bottom: -1%;
+    padding-top: 1.6rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header .red-color-description {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-transform: uppercase;
+  max-width: 65px;
+  text-align: left;
+  gap: 0.2rem;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header .red-color-description {
+    gap: 0.5rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header .red-color-description .red-color-description-title {
+  font-size: 1.2rem;
+  font-weight: 950;
+  color: #DB0032;
+  line-height: 130%;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header .red-color-description .red-color-description-title {
+    font-size: 1.6rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header .red-color-description .red-color-description-number {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #DB0032;
+  line-height: 100%;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .top-header .red-color-description .red-color-description-number {
+    font-size: 1.3rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-border-container {
+  height: 5.2rem;
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding-left: 3.6rem;
+  padding-right: 3.6rem;
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-border-container .border.top {
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-border-container .border.bottom {
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 1px;
+  background-color: rgba(0, 0, 0, 0.3);
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-border-container .hue-lobby-breadcrumbs {
+  position: relative;
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  z-index: 1;
+  display: flex !important;
+  align-items: center;
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container {
+  display: flex;
+  flex-direction: column;
+  align-self: flex-start;
+  padding-top: 2.1rem;
+  padding-right: 3.6rem;
+  padding: 1.4rem 3.6rem 0 3.6rem;
+  position: relative;
+  margin-bottom: 2.4rem;
+  max-width: var(--title-max-width, 54rem);
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container {
+    padding: 0;
+    align-self: auto;
+    margin-bottom: 0;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .grid-line.bottom {
+  display: block;
+  bottom: 80%;
+  left: 0;
+  width: 100% !important;
+  opacity: 0.2;
+  align-self: stretch;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .grid-line.bottom {
+    display: none;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .hue-lobby-title {
+  color: #DB0032;
+  font-size: 4.6rem;
+  font-weight: 900;
+  line-height: 94%;
+  max-width: none;
+  text-transform: uppercase;
+  text-align: right;
+  margin: 0;
+  position: relative;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .hue-lobby-title {
+    font-size: 12rem;
+    line-height: 83%;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .hue-lobby-ral-disclaimer-wrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 2.4rem;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .hue-lobby-ral-disclaimer-wrapper {
+    position: absolute;
+    right: calc(100% + var(--disclaimer-gap, 28.9rem));
+    bottom: 0;
+    width: 57.6rem;
+    max-width: calc(100vw - 20rem - 100% - var(--disclaimer-gap, 28.9rem));
+    height: auto;
+    min-height: 4.2rem;
+    display: flex;
+    align-items: flex-end;
+    margin-top: 0;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .hue-lobby-ral-disclaimer-wrapper .hue-lobby-ral-disclaimer {
+  color: #000;
+  text-align: right;
+  font-family: Simpler;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 120%; /* 14.4px */
+  margin: 0;
+  width: 100%;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-title-container .hue-lobby-ral-disclaimer-wrapper .hue-lobby-ral-disclaimer {
+    font-family: Simpler, sans-serif;
+    font-size: 1.6rem;
+    line-height: 130%; /* 20.8px */
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  justify-content: space-between;
+  font-size: 1.1rem;
+  color: #DB0032;
+  font-weight: 950;
+  padding-inline: 0.5rem;
+  padding-bottom: var(--subtitle-padding-bottom-mobile, 3.7rem);
+  width: 100%;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container {
+    padding-bottom: var(--subtitle-padding-bottom, 1.6rem);
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .sub-title {
+  color: var(--red-main, #DB0032);
+  text-align: right;
+  font-variant-numeric: lining-nums tabular-nums;
+  font-family: Nexa;
+  font-size: 11px;
+  font-style: normal;
+  font-weight: 950;
+  line-height: 16px; /* 145.455% */
+  letter-spacing: 0.0002rem;
+  text-transform: uppercase;
+  max-width: 90px;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .sub-title {
+    max-width: 100%;
+    color: var(--red-main, #DB0032);
+    text-align: right;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-family: Simpler, sans-serif;
+    font-size: 1.8rem;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 2rem; /* 111.111% */
+    letter-spacing: 0.0004rem;
+    text-transform: uppercase;
+    max-width: 90px;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .sub-title .sub-title-span-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 0.4rem;
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .all-hues-count {
+  display: flex;
+  flex-direction: row;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  color: var(--red-main, #DB0032);
+  text-align: right;
+  font-family: Simpler;
+  font-size: 1.2rem;
+  font-style: normal;
+  font-weight: 900;
+  line-height: 130%; /* 15.6px */
+  text-transform: uppercase;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .all-hues-count {
+    font-size: 2.2rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .all-hues-count .all-hues-count-number {
+  font-size: 1.2rem;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .all-hues-count .all-hues-count-number {
+    font-size: 2.2rem;
+  }
+}
+.hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .all-hues-count .all-hues-count-text {
+  font-size: 1.2rem;
+}
+@media (width > 768px) {
+  .hue-lobby-alternative .hue-lobby-header-alternative-container .hue-lobby-header-alternative-content .hue-lobby-sub-title-container .all-hues-count .all-hues-count-text {
+    font-size: 2.2rem;
+  }
+}
