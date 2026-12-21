@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טמבור · פופ אפ רוחבי · 4 אופציות</title>
+<style>
+@font-face{font-family:Simpler;src:url(assets/fonts/Simpler-Regular.otf) format("opentype");font-weight:400}
+@font-face{font-family:Simpler;src:url(assets/fonts/Simpler-Bold.otf) format("opentype");font-weight:700}
+@font-face{font-family:Simpler;src:url(assets/fonts/Simpler-Black.otf) format("opentype");font-weight:900}
+
+/* Tokens: Tambour site (style.css) + Figma "Tambour - Website 2025" */
+:root{
+  --red-main:#db0032; --red-hover:#c2002c; --red-20:#f8ccd6; --red-10:#fbe5ea; --red-30:#f4b2c1; /* red-30 = the site's pink grid lines */
+  --black-main:#333032; --white-main:#fff; --bg:#edeeef; --grey-line:#d9d9d9; --grey-text:#666;
+}
+html{font-size:10px}
+*{box-sizing:border-box}
+body{margin:0;font-family:Simpler,sans-serif;color:var(--black-main);background:var(--bg);height:100vh;display:flex;flex-direction:column;overflow:hidden}
+button{font-family:inherit;cursor:pointer}
+
+/* ───────── Demo shell (not part of the design) ───────── */
+.bar{display:flex;align-items:center;gap:1.2rem;padding:1.2rem 1.6rem;background:#fff;border-bottom:1px solid var(--red-20);flex:none}
+.bar h1{margin:0;font-size:1.6rem;font-weight:900;white-space:nowrap}
+.bar h1 small{font-weight:400;color:var(--grey-text);font-size:1.4rem;margin-inline-start:.8rem}
+.tabs{display:flex;border:1px solid var(--red-20)}
+.tabs button{border:0;background:#fff;padding:.9rem 1.2rem;font-size:1.4rem;white-space:nowrap;font-weight:700;color:var(--black-main);border-inline-start:1px solid var(--red-20);transition:background .2s,color .2s}
+.tabs button:first-child{border-inline-start:0}
+.tab-kind{display:flex;align-items:center;padding:0 1.2rem;font-size:1.3rem;font-weight:700;color:var(--grey-text);background:var(--bg);border-inline-start:1px solid var(--red-20);white-space:nowrap}
+.tab-kind:first-child{border-inline-start:0}
+.tabs button b{font-weight:900;margin-inline-end:.6rem}
+.tabs button[aria-pressed=true]{background:var(--red-main);color:#fff}
+.spacer{flex:1}
+#optTabs{flex:none}
+#devTabs{flex:none}
+main{flex:1;display:flex;min-height:0}
+.panel{width:34rem;flex:none;background:#fff;border-inline-end:1px solid var(--red-20);overflow:auto;padding:2.4rem 2.4rem 3.2rem}
+.panel h2{font-size:1.3rem;font-weight:700;color:var(--grey-text);margin:2.4rem 0 1rem;letter-spacing:.02em}
+.panel h2:first-child{margin-top:0}
+.opt-desc{font-size:1.6rem;line-height:1.35;margin:0}
+.opt-desc strong{display:block;font-size:2.2rem;font-weight:900;color:var(--red-main);margin-bottom:.4rem}
+.scen{display:grid;gap:.8rem}
+.scen button{text-align:right;background:#fff;border:1px solid var(--grey-line);padding:1.1rem 1.4rem;font-size:1.5rem;line-height:1.25;color:var(--black-main);transition:border-color .2s,background .2s}
+.scen button span{display:block;font-size:1.3rem;color:var(--grey-text);margin-top:.2rem}
+.scen button[aria-pressed=true]{border-color:var(--red-main);background:var(--red-10)}
+.seg{display:flex;flex-wrap:wrap;gap:.6rem}
+.seg button{border:1px solid var(--grey-line);background:#fff;padding:.6rem 1.2rem;font-size:1.4rem;color:var(--black-main);border-radius:10rem;transition:all .2s}
+.seg button[aria-pressed=true]{border-color:var(--black-main);background:var(--black-main);color:#fff}
+.field{margin-bottom:1.4rem}
+.field label{display:block;font-size:1.3rem;margin-bottom:.6rem}
+.a11y-note{font-size:1.3rem;line-height:1.45;color:var(--grey-text);margin:1rem 0 0}
+.replay{width:100%;margin-top:2.4rem;height:4.4rem;border:1px solid var(--black-main);background:#fff;font-size:1.5rem;font-weight:700;transition:background .2s,color .2s}
+.replay:hover{background:var(--black-main);color:#fff}
+.note{margin-top:1.6rem;font-size:1.3rem;line-height:1.4;color:var(--grey-text);border-top:1px solid var(--red-20);padding-top:1.2rem}
+.stage{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:2.4rem;min-width:0}
+.frame{position:relative;flex:none}
+.device{position:absolute;top:0;right:0;transform-origin:top right;background:#fff;overflow:hidden;box-shadow:0 15px 40px #0000001f}
+.device.is-mobile{border-radius:3.2rem;border:1rem solid #1f1e1f}
+.device .shot{position:absolute;inset:0;overflow-y:auto;scrollbar-width:none;background:#fff}
+.device .shot::-webkit-scrollbar{display:none}
+.device .shot img{display:block;width:100%;height:auto}
+.layer{position:absolute;inset:0;pointer-events:none}
+.layer > *{pointer-events:auto}
+.closed-chip{position:absolute;bottom:3.2rem;left:50%;transform:translateX(-50%);background:var(--black-main);color:#fff;border:0;padding:1rem 1.8rem;font-size:1.4rem;border-radius:10rem;display:none}
+.closed-chip.show{display:block}
+
+/* ───────── Shared popup parts ───────── */
+.pp{font-family:Simpler,sans-serif;color:var(--black-main);direction:rtl}
+.pp h3{margin:0;font-weight:900}
+.pp p{margin:0}
+.pp-btn{display:inline-flex;align-items:center;justify-content:center;gap:.4rem;height:5.2rem;padding:0 1.8rem 0 1.2rem;border-radius:4px;
+  background:var(--red-main);color:#fff;font-size:1.8rem;font-weight:700;text-decoration:none;border:0;transition:background .2s}
+.pp-btn:hover{background:var(--red-hover)}
+.pp-btn svg{width:2.4rem;height:2.4rem}
+.pp-x{width:2.8rem;height:2.8rem;display:inline-flex;align-items:center;justify-content:center;background:transparent;border:0;color:var(--black-main);padding:0}
+.pp-x svg{width:2.2rem;height:2.2rem}
+.a-media,.c-media,.d-media,.i-media{position:relative;overflow:hidden;min-height:0}
+.pp img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+
+/* ───────── A · חלון מרכזי (built on the site's existing header-industry-popup) ───────── */
+.a-wrap{position:absolute;top:0;bottom:0;left:var(--sb,0px);right:0;display:flex;align-items:center;justify-content:center}
+.a-ov{position:absolute;inset:0;left:calc(-1 * var(--sb,0px));background:rgba(237,238,239,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .3s ease}
+/* width = the 3 middle columns of the site's 7-column grid (10rem margins), so its sides sit on the site's grid lines */
+.a-dlg{position:relative;width:calc((100% - 20rem) / 7 * 3);max-height:calc(100% - 4rem);background:#fff;display:flex;flex-direction:column;opacity:0;transform:translateY(1.6rem);transition:opacity .3s ease,transform .3s ease}
+.in .a-ov{opacity:1}
+.in .a-dlg{opacity:1;transform:none}
+.a-media{aspect-ratio:56/30;flex:none}
+.a-x{position:absolute;top:2.6rem;left:2.8rem}
+.a-dlg.has-img > .a-x{top:2rem;left:2rem;color:#fff}
+.a-body{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2rem;padding:5.2rem 3.6rem 4.3rem}
+.a-dlg.has-img .a-body{padding-top:3.6rem}
+.a-body h3{color:var(--black-main);font-size:3rem;line-height:1.2}
+.a-body p{font-size:2rem;line-height:1.35;max-width:44rem}
+.a-body .pp-btn{margin-top:.8rem}
+/* grid lines, as in I: the window's edges run to the screen edges */
+.a-line{position:absolute;background:var(--red-30);z-index:2;pointer-events:none;transition:transform .5s ease .1s}
+.a-line.h{height:1px;left:-100vw;right:-100vw;transform:scaleX(0)}
+.a-line.v{width:1px;top:-100vh;bottom:-100vh;transform:scaleY(0)}
+.a-line.top{top:-1px}.a-line.bot{bottom:-1px}.a-line.r{right:-1px}.a-line.l{left:-1px}
+.a-dlg.has-img .a-body::before{content:"";position:absolute;top:0;left:-100vw;right:-100vw;height:1px;background:var(--red-30);transform:scaleX(0);transition:transform .5s ease .1s}
+.in .a-line,.in .a-dlg.has-img .a-body::before{transform:none}
+/* mobile: the site's 3 columns fill the width, so the window is full width, centred */
+.is-mobile .a-dlg{width:100%;max-height:calc(100% - 4rem)}
+.is-mobile .a-line.v,.is-mobile .a-line.bot{display:none}
+/* mobile: opens from the bottom (bottom sheet) */
+.is-mobile .a-wrap{align-items:flex-end}
+.is-mobile .a-dlg{opacity:1;transform:translateY(100%);transition:transform .4s ease}
+.is-mobile .in .a-dlg{transform:none}
+.is-mobile .a-media{aspect-ratio:4/3}
+.is-mobile .a-body{padding:3.2rem 2.8rem 4rem;gap:1.5rem;flex:1}
+.is-mobile .a-body h3{font-size:2.5rem;line-height:1.25}
+.is-mobile .a-body p{font-size:1.7rem;max-width:30rem}
+.is-mobile .a-body .pp-btn{width:100%;margin-top:.8rem}
+
+/* ───────── C · באנר צד (non-blocking, like a cookie notice) ───────── */
+.c-card{position:absolute;left:3.2rem;bottom:3.2rem;width:48rem;display:flex;background:var(--black-main);color:#fff;
+  box-shadow:0 15px 40px #0000001f;opacity:0;transform:translateY(2.4rem);transition:opacity .35s ease,transform .35s ease}
+.in .c-card{opacity:1;transform:none}
+.c-media{width:15.2rem;flex:none;position:relative}
+.c-body{flex:1;padding:2.4rem 2.4rem 2.4rem 5.6rem;display:flex;flex-direction:column;align-items:flex-start;gap:.8rem}
+.c-body h3{font-size:2.2rem;line-height:1.27}
+.c-body p{font-size:1.6rem;line-height:1.3;color:rgba(255,255,255,.8)}
+.c-link{display:inline-flex;align-items:center;gap:.8rem;margin-top:.8rem;color:#fff;font-size:1.6rem;font-weight:700;text-decoration:none}
+.c-link svg{width:2.4rem;height:2.4rem;transition:transform .2s}
+.c-link:hover svg{transform:translate(-.3rem,.3rem)}
+.c-x{position:absolute;top:1.6rem;left:1.6rem;color:#fff;z-index:2}
+.c-x svg{width:1.6rem;height:1.6rem}
+.is-mobile .c-card{left:0;right:0;bottom:0;width:auto}
+.is-mobile .c-media{width:10.4rem}
+.is-mobile .c-body{padding:2rem 2rem 2.4rem 4.8rem}
+.is-mobile .c-body h3{font-size:2rem;line-height:1.2}
+.is-mobile .c-body p{font-size:1.6rem}
+
+/* ───────── D · שורת גריד – sits on the site's own grid ─────────
+   Site grid (homepage .main-layout-desktop): 10rem | 7 equal columns | 10rem; mobile: 3 equal columns, full width.
+   In the demo the row starts after the iframe's scrollbar (--sb); on the site it is position:fixed in the page. */
+.d-row{--d-line:transparent;--col:calc((100% - 20rem) / 7);position:absolute;left:var(--sb,0px);right:0;bottom:0;
+  display:grid;grid-template-columns:10rem repeat(7,1fr) 10rem;background:var(--black-main);color:#fff;border-top:1px solid var(--d-line);
+  transform:translateY(100%);transition:transform .4s ease}
+.in .d-row{transform:none}
+.d-cell{position:relative;display:flex;align-items:center;padding:0 3.2rem;border-inline-start:1px solid var(--d-line);min-width:0}
+.d-margin{grid-column:9;border-inline-start:1px solid var(--d-line)}
+.d-media{grid-column:1 / span 2;padding:0;overflow:hidden;border:0}
+/* the image runs to the screen's right edge (margin + first column); an invisible square in column 2 keeps the row one column tall */
+.d-row::before{content:"";grid-column:2;grid-row:1;aspect-ratio:1/1}
+.d-title{grid-column:3 / span 2}
+.d-title h3{font-size:3.5rem;line-height:1.1}
+.d-text{grid-column:5 / span 2}
+.d-text p{font-size:1.8rem;line-height:1.3}
+.d-cta{grid-column:7 / span 2;justify-content:flex-start}
+.d-close{position:absolute;top:0;bottom:0;left:0;width:10rem;justify-content:center;padding:0;border:0;z-index:2}
+.d-row > *{grid-row:1}
+.is-mobile .d-row{grid-template-columns:repeat(3,1fr)}
+.is-mobile .d-margin{display:none}
+.is-mobile .d-media{grid-column:1;grid-row:1}
+.is-mobile .d-title{grid-column:2 / span 2;grid-row:1;padding:0 1.6rem 0 5.6rem}
+.is-mobile .d-close{bottom:auto;width:5.6rem;height:5.6rem}
+.is-mobile .d-title h3{font-size:2.5rem;line-height:1.2}
+.is-mobile .d-text,.is-mobile .d-cta{grid-column:1 / -1;border-inline-start:0;border-top:1px solid var(--d-line);padding:1.6rem 2rem}
+.is-mobile .d-text{grid-row:2}
+.is-mobile .d-cta{grid-row:3;padding-bottom:2.4rem}
+.is-mobile .d-text p{font-size:1.6rem}
+.is-mobile .d-cta .pp-btn{width:100%}
+.d-row .pp-x{color:#fff}
+.pp.d-row .pp-btn:focus-visible,.a11y-focus .pp.d-row .pp-btn{outline-color:#fff}
+
+/* ───────── I · חצוי עם לוגו (ref: centred brand side + image with caption) ───────── */
+.i-wrap{position:absolute;top:0;bottom:0;left:var(--sb,0px);right:0;display:flex;align-items:center;justify-content:center}
+.i-ov{position:absolute;inset:0;left:calc(-1 * var(--sb,0px));background:rgba(237,238,239,.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);opacity:0;transition:opacity .3s ease}
+.i-card{position:relative;opacity:0;transform:translateY(1.6rem);transition:opacity .3s ease,transform .3s ease}
+.in .i-ov{opacity:1}
+.in .i-card{opacity:1;transform:none}
+/* width = the 5 middle columns of the site's 7-column grid; text on 3 of them, image on 2, so every vertical line is a site grid line */
+.i-card{width:calc((100% - 20rem) / 7 * 5);height:48rem;display:flex;background:#fff}
+.i-text{width:60%;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:2rem;padding:4.8rem 6.4rem}
+.i-text h3{font-size:4.4rem;line-height:.96}
+.i-text p{font-size:1.8rem;line-height:1.3}
+.i-text .pp-btn{width:100%;margin-top:1.2rem}
+.i-media{position:relative;flex:1}
+.i-x{position:absolute;top:2rem;left:2rem;z-index:3;color:#fff}
+.i-card.no-img .i-text{width:100%}
+.i-card.no-img .i-x{color:var(--black-main)}
+.is-mobile .i-card{width:100%;height:auto;flex-direction:column-reverse}
+.is-mobile .i-text{width:100%;padding:2.8rem 2.4rem 3.2rem;gap:1.4rem}
+.is-mobile .i-text h3{font-size:3.4rem}
+.is-mobile .i-text p{font-size:1.6rem}
+.is-mobile .i-media{flex:none;aspect-ratio:4/3}
+/* grid lines (from B): the card's edges run to the screen edges */
+.i-line{position:absolute;background:var(--red-30);z-index:2;pointer-events:none;transition:transform .5s ease .1s}
+.i-line.h{height:1px;left:-100vw;right:-100vw;transform:scaleX(0)}
+.i-line.v{width:1px;top:-100vh;bottom:-100vh;transform:scaleY(0)}
+.i-line.top{top:-1px}.i-line.bot{bottom:-1px}.i-line.r{right:-1px}.i-line.l{left:-1px}.i-line.mid{right:60%}
+.in .i-line{transform:none}
+.i-text{position:relative}
+.is-mobile .i-line.mid,.is-mobile .i-line.v,.is-mobile .i-line.bot{display:none}
+/* mobile: opens from the bottom (bottom sheet) */
+.is-mobile .i-wrap{align-items:flex-end}
+.is-mobile .i-card{opacity:1;transform:translateY(100%);transition:transform .4s ease;max-height:calc(100% - 4rem)}
+.is-mobile .in .i-card{transform:none}
+.is-mobile .i-text::before{content:"";position:absolute;top:0;left:-100vw;right:-100vw;height:1px;background:var(--red-30);transform:scaleX(0);transition:transform .5s ease .1s}
+.is-mobile .in .i-text::before{transform:none}
+.is-mobile .i-card.no-img .i-text::before{display:none}
+
+/* ───────── Accessibility (part of the design) ───────── */
+/* 1. keyboard focus: 2px ring, 3px gap. Black on light surfaces; the X and the link in 3 take their own colour (white on images / dark card) */
+.pp a:focus-visible,.pp button:focus-visible,
+.a11y-focus .pp .pp-btn,.a11y-focus .pp .pp-x,.a11y-focus .pp .c-link{outline:2px solid var(--black-main);outline-offset:3px}
+.pp .pp-x:focus-visible,.pp .c-link:focus-visible,
+.a11y-focus .pp .pp-x,.a11y-focus .pp .c-link{outline-color:currentColor}
+/* 2. the X on a photo: a soft shade in the corner keeps the white X at 3:1 or more even on a pure-white image */
+.a-dlg.has-img .a-media::after,.i-media::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 0 0,rgba(0,0,0,.55) 0,rgba(0,0,0,.45) 6rem,rgba(0,0,0,0) 16rem)}
+/* 3. users who ask for less motion: everything appears in place, no slide, no growing lines, no blur fade */
+@media (prefers-reduced-motion: reduce){ .pp,.pp *,.pp *::before,.pp *::after{transition:none!important;animation:none!important} }
+.a11y-still .pp,.a11y-still .pp *,.a11y-still .pp *::before,.a11y-still .pp *::after{transition:none!important;animation:none!important}
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <h1>טמבור · פופ אפ</h1>
+  <div class="tabs" id="optTabs">
+    <span class="tab-kind">פופ אפ</span>
+    <button data-opt="A" aria-pressed="true"><b>1</b>חלון מרכזי</button>
+    <button data-opt="I" aria-pressed="false"><b>2</b>חצוי</button>
+    <span class="tab-kind">באנר צף</span>
+    <button data-opt="C" aria-pressed="false"><b>3</b>באנר צד</button>
+    <button data-opt="D" aria-pressed="false"><b>4</b>שורת גריד</button>
+  </div>
+  <div class="spacer"></div>
+  <div class="tabs" id="devTabs">
+    <button data-dev="desktop" aria-pressed="true">דסקטופ</button>
+    <button data-dev="mobile" aria-pressed="false">מובייל</button>
+  </div>
+</div>
+
+<main>
+  <aside class="panel">
+    <h2>האופציה</h2>
+    <p class="opt-desc" id="optDesc"></p>
+
+    <h2>תוכן ומיקום</h2>
+    <div class="scen" id="scen"></div>
+
+    <h2>רכיבים</h2>
+    <div class="seg" id="parts">
+      <button data-part="img" aria-pressed="true">תמונה</button>
+      <button data-part="text" aria-pressed="true">מלל</button>
+      <button data-part="btn" aria-pressed="true">כפתור + קישור</button>
+    </div>
+
+    <h2>נגישות</h2>
+    <div class="seg" id="a11y">
+      <button data-a11y="focus" aria-pressed="false">מצב פוקוס</button>
+      <button data-a11y="still" aria-pressed="false">בלי אנימציה</button>
+      <button data-a11y="light" aria-pressed="false">תמונה בהירה</button>
+    </div>
+    <p class="a11y-note">ניגודיות: כפתור אדום 5.2:1, טקסט 13:1 (AA דורש 4.5:1). אזור לחיצה של ה-X: 28px. Esc סוגר, הפוקוס נכנס לחלון כשהוא נפתח (1, 2) וחוזר כשהוא נסגר. באנר צף (3, 4) לא לוקח פוקוס ומוקרא בעדינות.</p>
+
+    <button class="replay" id="replay">הצג שוב את הפופ אפ</button>
+    <p class="note">UNIQUE: הכותרת והמלל לקוחים מדף הנחיתה ומבאנר עמוד הבית של הקולקציה, והתמונה המקורית מהקמפיין. בשאר המקרים גוף ההודעה הוא מלל זמני, להמחשת אורך בלבד.</p>
+  </aside>
+
+  <section class="stage" id="stage">
+    <div class="frame" id="frame">
+      <div class="device" id="device">
+        <div id="page" class="shot" role="img" aria-label="עמוד מהאתר"><img alt=""></div>
+        <div class="layer" id="layer"></div>
+      </div>
+    </div>
+    <button class="closed-chip" id="chip">הפופ אפ נסגר · הצג שוב</button>
+  </section>
+</main>
+
+<script>
+const X = '<svg viewBox="0 0 21 21" fill="none"><path d="M1 1L20 20M20 1L1 20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ARROW = '<svg viewBox="0 0 24 24" fill="none"><path d="M16 7L7 16" stroke="currentColor" stroke-width="2" stroke-linecap="square"/><path d="M15 17H6V8" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></svg>';
+const NUM = {A:'1', I:'2', C:'3', D:'4'};
+const KIND = {A:'פופ אפ', I:'פופ אפ', C:'באנר צף', D:'באנר צף'};
+const PLACEHOLDER = 'כאן יופיע מלל ההודעה. עד שתיים־שלוש שורות קצרות שמסבירות את העדכון.';
+
+const OPTS = {
+  A: {name:'חלון מרכזי', desc:'חלון לבן במרכז, כמו הפופ אפ שכבר קיים באתר (כותרת ומלל ממורכזים). הרוחב שלו הוא בדיוק 3 העמודות האמצעיות של הגריד של האתר, כך שהצדדים שלו יושבים על קווי הגריד. ברקע העמוד מטושטש מתחת לאפור של טמבור, עם הקווים הוורודים, כמו ב-2. במובייל נפתח מלמטה, לכל הרוחב (3 העמודות של האתר).'},
+  C: {name:'באנר צד', desc:'כרטיס כהה בפינה, בלי שכבה על העמוד, כמו אישור קוקיז. לא עוצר את הגלישה, מתאים להודעה שחוזרת בכל כניסה (חגים, נקודות הפצה, תמחור). במובייל פס תחתון ברוחב מלא.'},
+  D: {name:'שורת גריד', desc:'שורה כהה בתחתית המסך, כמו באנר צד, שיושבת בדיוק על הגריד של האתר. התמונה צמודה לקצה הימני, הכותרת, המלל והכפתור על שתי עמודות כל אחד, וה-X בשוליים השמאליים. לא חוסם את הגלישה. במובייל על 3 העמודות של האתר.'},
+  I: {name:'חצוי', desc:'חלון על 5 העמודות האמצעיות של הגריד של האתר: מלל ממורכז וכפתור לכל הרוחב על 3 עמודות, תמונה על 2, כך שכל הקווים האנכיים הם קווי הגריד של האתר. ברקע העמוד מטושטש מתחת לאפור של טמבור, עם הקווים הוורודים שנמשכים עד קצות המסך. במובייל נפתח מלמטה, לכל הרוחב, התמונה מעל המלל.'},
+};
+
+const SCEN = [
+  {id:'unique', label:'קולקציית UNIQUE', sub:'עמוד הבית · הכרזה על הקולקציה', page:'/index.html',
+   title:'קולקציית UNIQUE', img:'assets/img/unique-striding-red-blue.jpg', imgPos:'50% 50%', btn:'למניפה המלאה',
+   text:'צבע הפרימיום החדש מבית טמבור, שנולד כדי להעניק לקירות נוכחות יוצאת דופן ולחללים מראה יוקרתי, עמוק ומלא אופי.',
+   kicker:'צבע הפרימיום החדש מבית טמבור', chip:'82 גוונים ייחודים ל-UNIQUE',
+   listTitle:'הייחודיות של UNIQUE', list:['עומק צבע עצמתי','מראה קיר קטיפתי','כושר הסתרה מעולה'],
+   note:'ניתן לגיוון בכל גווני "המניפה"', logo:'assets/img/unique-logo-white.svg',
+   parts:{img:true,text:true,btn:true}, aud:2, trig:0, freq:0},
+  {id:'contact', label:'צור קשר', sub:'הודעה לקראת פעילות בחגים', page:'/contact-us/',
+   title:'פעילות בחגים', img:'assets/img/house.jpg', btn:'לפרטים נוספים',
+   parts:{img:false,text:true,btn:false}, aud:2, trig:0, freq:1},
+  {id:'catalog', label:'קטלוג מוצרים', sub:'"החדשנו" בעמודי הקטלוג', page:'/קטלוג-מוצרים/צבע-וציפויים/',
+   title:'החדשנו', img:'assets/img/house.jpg', btn:'לכל המוצרים',
+   parts:{img:true,text:true,btn:true}, aud:2, trig:0, freq:0},
+  {id:'samples', label:'הזמנת דוגמאות', sub:'דוגמאות חדשות · נקודות הפצה · תמחור', page:'/המניפה/',
+   title:'דוגמאות חדשות', img:'assets/img/fan.jpg', btn:'הזמנת דוגמא',
+   parts:{img:true,text:true,btn:true}, aud:2, trig:2, freq:1},
+  {id:'course', label:'הרשמה לקורס', sub:'טריגר: מילוי חלק מהפרטים', page:'/מרכז-הידע/',
+   title:'הרשמה לקורס', img:'assets/img/course.jpg', btn:'לפרטים נוספים',
+   parts:{img:true,text:true,btn:true}, aud:0, trig:1, freq:0},
+];
+
+const S = {opt:'A', dev:'desktop', scen:SCEN[0], parts:{...SCEN[0].parts}, a11y:{focus:false, still:false, light:false}};
+const LIGHT_IMG = 'assets/img/fan.jpg';
+const $ = s => document.querySelector(s);
+const layer = $('#layer'), device = $('#device'), frame = $('#frame'), stage = $('#stage'), chip = $('#chip');
+
+function tpl(o, d, p){
+  const img = p.img ? `<img src="${d.img}" alt="" style="object-position:${d.imgPos||'50% 50%'}">` : '';
+  const text = p.text ? `<p>${d.text||PLACEHOLDER}</p>` : '';
+  const btn = p.btn ? `<a class="pp-btn" href="#">${d.btn}${ARROW}</a>` : '';
+  if (o==='A') return `<div class="pp a-wrap"><div class="a-ov" data-close></div>
+      <div class="a-dlg ${p.img?'has-img':''}" role="dialog" aria-modal="true">
+        <span class="a-line h top"></span><span class="a-line h bot"></span><span class="a-line v r"></span><span class="a-line v l"></span>
+        ${p.img?`<div class="a-media">${img}</div>`:''}
+        <button class="pp-x a-x" data-close aria-label="סגור">${X}</button>
+        <div class="a-body"><h3>${d.title}</h3>${text}${btn}</div>
+      </div></div>`;
+  if (o==='C') return `<div class="pp c-card ${p.img?'':'no-img'}" role="dialog" aria-live="polite">
+      ${p.img?`<div class="c-media">${img}</div>`:''}
+      <div class="c-body"><h3>${d.title}</h3>${text}${p.btn?`<a class="c-link" href="#">${d.btn}${ARROW}</a>`:''}</div>
+      <button class="pp-x c-x" data-close aria-label="סגור">${X}</button>
+    </div>`;
+  if (o==='D') return `<div class="pp d-row" role="dialog" aria-live="polite">
+      <div class="d-margin"></div>
+      <div class="d-cell d-media">${img}</div>
+      <div class="d-cell d-title"><h3>${d.title}</h3></div>
+      <div class="d-cell d-text">${text}</div>
+      <div class="d-cell d-cta">${btn}</div>
+      <div class="d-cell d-close"><button class="pp-x" data-close aria-label="סגור">${X}</button></div>
+    </div>`;
+  return `<div class="pp i-wrap"><div class="i-ov" data-close></div>
+      <div class="i-card ${p.img?'':'no-img'}" role="dialog" aria-modal="true">
+        <span class="i-line h top"></span><span class="i-line h bot"></span>
+        <span class="i-line v r"></span><span class="i-line v l"></span>${p.img?'<span class="i-line v mid"></span>':''}
+        <div class="i-text"><h3>${d.title}</h3>${text}${btn}</div>
+        ${p.img?`<div class="i-media">${img}</div>`:''}
+        <button class="pp-x i-x" data-close aria-label="סגור">${X}</button>
+      </div></div>`;
+}
+
+function sb(){ device.style.setProperty('--sb', '0px'); }
+function show(){
+  show.run = (show.run||0) + 1;
+  sb();
+  chip.classList.remove('show');
+  layer.classList.remove('in');
+  const d = S.a11y.light ? {...S.scen, img:LIGHT_IMG, imgPos:'50% 50%'} : S.scen;
+  layer.innerHTML = tpl(S.opt, d, S.parts);
+  layer.querySelectorAll('[data-close]').forEach(b => b.onclick = close);
+  layer.querySelectorAll('a').forEach(a => a.onclick = e => e.preventDefault());
+  clearTimeout(show.t);
+  show.t = setTimeout(() => {
+    layer.classList.add('in');
+    // modal (1, 2): move focus into the window; floating banner (3, 4): leave focus where it is
+    if (S.opt==='A'||S.opt==='I'){ show.back = document.activeElement; const x = layer.querySelector('.pp-x'); x && x.focus({preventScroll:true}); }
+  }, (S.opt==='C'||S.opt==='D') ? 700 : 300);
+}
+function close(){
+  if (show.back && show.back.focus) { show.back.focus({preventScroll:true}); show.back = null; }
+  clearTimeout(show.t);
+  layer.classList.remove('in');
+  // closing plays the opening animation in reverse; clear the layer only once every transition has finished
+  const run = show.run;
+  const done = () => { if (show.run === run && !layer.classList.contains('in')) { layer.innerHTML=''; chip.classList.add('show'); } };
+  // wait for the longest transition in the popup (duration + delay), read from the CSS; 0 when motion is off
+  const sec = v => v.split(',').map(t => parseFloat(t) * (t.includes('ms') ? .001 : 1));
+  let longest = 0;
+  [layer, ...layer.querySelectorAll('*')].forEach(el => {
+    const cs = getComputedStyle(el), d = sec(cs.transitionDuration), l = sec(cs.transitionDelay);
+    d.forEach((x,i) => { longest = Math.max(longest, x + (l[i] ?? l[0] ?? 0)); });
+  });
+  setTimeout(done, longest * 1000 + 30);
+}
+
+const SIZES = {desktop:[1440,860], mobile:[390,780]};
+function fit(){
+  const [w,h] = SIZES[S.dev], pad = S.dev==='mobile' ? 20 : 0;
+  const k = Math.min((stage.clientWidth-48)/(w+pad), (stage.clientHeight-48)/(h+pad), 1);
+  device.style.width = w+'px'; device.style.height = h+'px';
+  if (S.dev==='mobile'){ device.style.width=(w+20)+'px'; device.style.height=(h+20)+'px'; }
+  device.style.transform = `scale(${k})`;
+  frame.style.width = (w+pad)*k+'px'; frame.style.height = (h+pad)*k+'px';
+}
+
+function loadPage(){ const box = $('#page'), im = box.querySelector('img'), src = 'shots/' + S.scen.id + '-' + S.dev + '.jpg';
+  if (box.dataset.src !== src){ box.dataset.src = src; im.src = src; box.scrollTop = 0; } }
+
+function syncPanel(){
+  $('#optDesc').innerHTML = `<strong>${NUM[S.opt]} · ${KIND[S.opt]} · ${OPTS[S.opt].name}</strong>${OPTS[S.opt].desc}`;
+  document.querySelectorAll('#optTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.opt===S.opt));
+  document.querySelectorAll('#devTabs button').forEach(b => b.setAttribute('aria-pressed', b.dataset.dev===S.dev));
+  document.querySelectorAll('#scen button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id===S.scen.id));
+  document.querySelectorAll('#parts button').forEach(b => b.setAttribute('aria-pressed', !!S.parts[b.dataset.part]));
+  device.classList.toggle('is-mobile', S.dev==='mobile');
+}
+function setSettings(){
+  ['aud','trig','freq'].forEach(k => document.querySelectorAll(`[data-set=${k}] button`).forEach((b,i) => b.setAttribute('aria-pressed', i===S.scen[k])));
+}
+
+$('#scen').innerHTML = SCEN.map(s => `<button data-id="${s.id}">${s.label}<span>${s.sub}</span></button>`).join('');
+$('#scen').onclick = e => { const b = e.target.closest('button'); if(!b) return;
+  S.scen = SCEN.find(s => s.id===b.dataset.id); S.parts = {...S.scen.parts}; setSettings(); syncPanel(); loadPage(); show(); };
+$('#optTabs').onclick = e => { const b = e.target.closest('button'); if(!b) return; S.opt = b.dataset.opt; syncPanel(); show(); };
+$('#devTabs').onclick = e => { const b = e.target.closest('button'); if(!b) return; S.dev = b.dataset.dev; syncPanel(); fit(); loadPage(); show(); };
+$('#parts').onclick = e => { const b = e.target.closest('button'); if(!b) return; const k = b.dataset.part;
+  S.parts[k] = !S.parts[k]; if(!S.parts.text && !S.parts.btn && !S.parts.img) S.parts.text = true; syncPanel(); show(); };
+document.querySelectorAll('[data-set]').forEach(g => g.onclick = e => { const b = e.target.closest('button'); if(!b) return;
+  g.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x===b)); });
+$('#replay').onclick = show; chip.onclick = show;
+$('#a11y').onclick = e => { const b = e.target.closest('button'); if(!b) return; const k = b.dataset.a11y;
+  S.a11y[k] = !S.a11y[k]; b.setAttribute('aria-pressed', S.a11y[k]);
+  device.classList.toggle('a11y-focus', S.a11y.focus); device.classList.toggle('a11y-still', S.a11y.still);
+  if (k!=='focus') show(); };
+addEventListener('keydown', e => { if (e.key==='Escape' && layer.classList.contains('in')) close(); });
+addEventListener('resize', fit);
+
+const q = new URLSearchParams(location.search);
+if (q.get('opt') && OPTS[q.get('opt')]) S.opt = q.get('opt');
+if (q.get('dev')==='mobile') S.dev = 'mobile';
+if (q.get('s')) { const f = SCEN.find(s => s.id===q.get('s')); if (f){ S.scen=f; S.parts={...f.parts}; } }
+setSettings(); syncPanel(); fit(); loadPage(); show();
+</script>
+</body>
+</html>
